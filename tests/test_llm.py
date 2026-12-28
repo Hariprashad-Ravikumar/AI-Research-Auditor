@@ -58,8 +58,10 @@ def test_one_retry_then_a_clear_error(server):
     h.answers = [(200, "no json"), (200, '{"x": 1}')]
     assert ChatModel("m", url).ask(ASK, Out)[1].calls == 2
     h.answers = [(200, "no"), (200, "still no")]
-    with pytest.raises(LLMError, match="valid Out"):
+    with pytest.raises(LLMError, match="valid Out") as e:
         ChatModel("m", url).ask(ASK, Out)
+    assert e.value.usage.calls == 2, "a failed call still costs something"
+    assert [b["temperature"] for b in h.seen] == [0, 0.7] * 2
 
 
 def test_cache_replays_with_the_original_timing(server, tmp_path):

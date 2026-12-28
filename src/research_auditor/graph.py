@@ -14,6 +14,7 @@ import re
 import time
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
+from decimal import Decimal
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -123,7 +124,7 @@ class Auditor:
                     "parts": [q],
                     "open": [q],
                     "queries": {q: [q]},
-                    "trace": [*s["trace"], t.event("plan", error=str(e))],
+                    "trace": [*s["trace"], t.event("plan", e.usage, error=str(e))],
                 }
         return {
             "parts": parts,
@@ -226,7 +227,7 @@ class Auditor:
                 "reports": [],
                 "missing": "",
                 "history": msgs,
-                "trace": [*s["trace"], t.event("draft", error=str(e))],
+                "trace": [*s["trace"], t.event("draft", e.usage, error=str(e))],
             }
         claims = [(clean(c.text), c.passages) for c in got.claims]
         gaps = [text for text, _ in claims if NO_ANSWER.search(text)]  # "the passages do not state it" is not a claim
@@ -296,7 +297,7 @@ class Auditor:
         try:
             got, usage = self.llm.ask(prompts.repair(s["history"], problems), prompts.Repair, max_tokens=500)
         except LLMError as e:
-            return {"repairs": s.get("repairs", 0) + 1, "trace": [*s["trace"], t.event("repair", error=str(e))]}
+            return {"repairs": s.get("repairs", 0) + 1, "trace": [*s["trace"], t.event("repair", e.usage, error=str(e))]}
         have = {r.text for r in s["reports"]}
         fresh = [
             ClaimReport(text, _ids(cites, s["labels"]))
@@ -322,7 +323,7 @@ class Auditor:
                 prompts.coverage(s["question"], [self._sourced(r) for r in good]), prompts.Coverage, max_tokens=160
             )
         except LLMError as e:
-            return {"trace": [*s["trace"], t.event("cover", error=str(e))]}
+            return {"trace": [*s["trace"], t.event("cover", e.usage, error=str(e))]}
         state: State = {"trace": [*s["trace"], t.event("cover", usage, answered=got.answered, missing=got.missing)]}
         if not got.answered:
             state["missing"] = _said(got.missing) or missing or "the passages found do not answer the question"
@@ -467,6 +468,8 @@ def _agreement(reports: list[ClaimReport]) -> list[dict[str, Any]]:
         for j, cb, b in found[n + 1 :]:
             if ca != cb or (set(reports[i].cites) == set(reports[j].cites) and a.value == b.value):
                 continue
+            if a.unit is None and b.unit is None and not Decimal("0.02") < abs(a.value / (b.value or 1)) < 50:
+                continue  # one of them was written without its power of ten
             try:
                 t = tension(a, b)
             except ValueError:

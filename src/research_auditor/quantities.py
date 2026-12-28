@@ -51,7 +51,7 @@ _UNIT = re.compile(
     r"[ \u00a0]*(?P<e>\|?e\|?[ ·*]*)?(?P<u>keV|MeV|GeV|TeV|eV|fm|cm|nm)(?![A-Za-z])"
     r"(?:/c(?:\^?2|²)?)?(?:\^?\{?(?P<p>[-−]?\d)\}?|(?P<sup>⁻?[¹²³⁴]))?"
 )
-_PERCENT = re.compile(r"[ \u00a0]*(?:%|percent\b|per cent\b)")
+_PERCENT = re.compile(r"[ \u00a0]*(?:\\?%|percent\b|per cent\b)")
 _SUPERSCRIPT = str.maketrans("⁻¹²³⁴⁵⁶⁷⁸⁹⁰", "-1234567890")
 
 
@@ -151,6 +151,8 @@ _NOT_A_QUANTITY = re.compile(
     r"|\b\d+\^\{?[34]\}?(?:\s*×\s*\d+)?|\b\d+\s*×\s*\d+(?!\^|\d|\.)"
     r"|\b\d{4}\.\d{4,5}(?:v\d+)?\b|\b(?:19[89]\d|20[0-3]\d)\b(?!\s*(?:MeV|GeV|fm|\())"
     r"|(?<=[A-Za-z])\d+|[_^]\{?[-−+]?\d+\}?"
+    r"|\bg\s?[-−–]\s?2\b"  # the muon's g-2 is a name
+    r"|(?<=[a-z] )\(\d{1,3}\)(?=[\s.,;:]|$)"  # "our result (61)" points at an equation
 )
 _SYMBOL_BEFORE = re.compile(
     r"(?P<s>[A-Za-zα-ωΑ-Ωℓ⟨|][^\s=≈≃~<>≤≥±;:,]{0,40}(?:\s?[/_^][^\s=]{1,20})?)\s*(?:=|≈|≃|~|≡|<|>|≤|≥|≲|≳)\s*$"

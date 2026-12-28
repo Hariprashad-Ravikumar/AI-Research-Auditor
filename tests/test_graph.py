@@ -122,3 +122,13 @@ def test_a_passage_with_the_value_outranks_one_that_only_talks_about_it():
     value = small_store().get("2401.00001:S1.p2")
     got = a._score("What is the isovector tensor charge?", [talk, value])
     assert got[1] > got[0]
+
+
+def test_agreement_skips_a_missing_power_of_ten():
+    from research_auditor.gates import ClaimReport
+    from research_auditor.graph import _agreement
+
+    with_power = ClaimReport("The tensor charge g_T is 68.85(14) × 10^-10.", ["a"])
+    without = ClaimReport("The tensor charge g_T is 68.4(5).", ["b"])
+    assert _agreement([with_power, without]) == []
+    assert _agreement([without, ClaimReport("The tensor charge g_T is 68.8(5).", ["c"])])

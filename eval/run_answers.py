@@ -52,6 +52,7 @@ def main() -> None:
     ap.add_argument("--of", type=int, default=1)
     ap.add_argument("--only", default="", help="dev, test or comma-separated question ids")
     ap.add_argument("--set", default="questions", help="questions or injection")
+    ap.add_argument("--trial", action="store_true", help="the workflow keeps the output out of the repository")
     args = ap.parse_args()
     raw = ROOT / "eval/results/raw"
     raw.mkdir(parents=True, exist_ok=True)
@@ -78,7 +79,8 @@ def main() -> None:
                 rec = {"id": r["id"], "system": system, "model": llm.name, "cpu": platform.processor(), **out}
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
-                print(f"{system} {r['id']} {out['status']} {time.perf_counter() - t0:.0f}s", flush=True)
+                failed = [e["error"] for e in out["trace"] if "error" in e]
+                print(system, r["id"], out["status"], f"{time.perf_counter() - t0:.0f}s", *failed, flush=True)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ jobs:
           mkdir -p .cache/hf
           docker run -d --name llm -p 8080:8080 -v "$PWD/.cache/hf:/hf" -e HF_HOME=/hf -e LLAMA_CACHE=/hf/llama \
             ghcr.io/ggml-org/llama.cpp:server -hf "$GGUF" --no-mmproj -c 12288 -np 1 -t 4 \
-            --host 0.0.0.0 --port 8080 --alias "$AUDITOR_MODEL" --jinja
+            --host 0.0.0.0 --port 8080 --alias "$AUDITOR_MODEL" --jinja --reasoning-budget 0
           for i in $(seq 1 120); do curl -sf localhost:8080/health && break; sleep 5; done
           docker logs llm 2>&1 | tail -5; lscpu | grep 'Model name'
       - if: inputs.task == 'smoke'
@@ -68,7 +68,7 @@ jobs:
           path: eval/results/raw
   commit:
     needs: run
-    if: inputs.task != 'smoke'
+    if: inputs.task != 'smoke' && !contains(inputs.args, '--trial')
     runs-on: ubuntu-latest
     permissions:
       contents: write

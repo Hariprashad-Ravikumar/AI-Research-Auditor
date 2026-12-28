@@ -158,6 +158,7 @@ function runSection(title, run, gates) {
   const s = el("section", {}, el("h3", {}, title, el("span", { class: `outcome ${cls}` }, word),
     el("span", { class: "cost" }, `${run.cost.llm_calls} model calls, ${(run.cost.prompt_tokens + run.cost.output_tokens).toLocaleString()} tokens, ${run.cost.llm_seconds.toFixed(0)} s`)));
   if (run.status === "refused") s.append(el("p", { class: "refusal" }, gates ? "No verified answer. " : "No answer given. ", run.missing ? `Missing: ${run.missing}` : ""));
+  if (run.status === "refused" && gates && run.claims.length) s.append(el("p", { class: "soft" }, "These sentences passed the checks but were judged not to answer the question:"));
   s.append(...run.claims.map((c, i) => claimBox(c, i, gates)));
   for (const a of run.agreement || []) s.append(el("p", { class: "sigma" }, `${a.a} and ${a.b} are ${a.sigma}σ apart, taking the errors as independent.`));
   if (gates && run.removed.length) s.append(el("details", { open: run.removed.length < 4 }, el("summary", {}, `${run.removed.length} sentence${run.removed.length > 1 ? "s" : ""} removed before you would see ${run.removed.length > 1 ? "them" : "it"}`), ...run.removed.map((c, i) => claimBox(c, i, true))));
@@ -232,7 +233,7 @@ async function ask(e) {
 async function start() {
   data = await (await fetch("data/runs.json")).json();
   const models = Object.keys(data.runs);
-  state.model = models[0] || "";
+  state.model = data.model || models[0] || "";
   state.q = data.questions.some((q) => `#${q.id}` === location.hash) ? location.hash.slice(1) : data.start || data.questions[0]?.id;
   $("#model").replaceChildren(...models.map((m) => el("option", { value: m }, m)));
   $("#model").addEventListener("change", (e) => { state.model = e.target.value; list(); showQuestion(); });

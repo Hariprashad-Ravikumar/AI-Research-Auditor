@@ -314,7 +314,8 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
         "runs": slim,
         "passages": {i: passages[i].to_json() for i in sorted(used)},
         "papers": {k: v for k, v in papers.items() if any(i.startswith(k) for i in used)},
-        "start": "M03",
+        "start": "L04",
+        "model": "qwen3.5-4b",
     }
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
 

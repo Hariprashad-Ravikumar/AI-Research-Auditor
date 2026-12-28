@@ -146,3 +146,12 @@ def test_symbol_with_two_values_in_the_source():
     assert check("σ_πN = 41.9(8.1) MeV", src)[0].ok
     m = check("σ_πN = 60.9(6.5) MeV", src)[0]
     assert m.verdict is V.WRONG_SYMBOL and "the source gives σ_πN = 41.9(8.1) MeV" in m.explain()
+
+
+def test_an_equation_number_is_not_a_value():
+    assert [q.text for q in parse("Our result (61) agrees with the estimate, a = 68.4(5).")] == ["68.4(5)"]
+    assert parse("the muon g-2 and the muon g − 2") == []
+
+
+def test_escaped_percent():
+    assert all(r.ok for r in check("a precision of 0.7%", r"a relative precision of 0.7\%."))

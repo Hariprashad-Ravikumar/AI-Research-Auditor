@@ -38,7 +38,11 @@ class Usage:
 
 
 class LLMError(RuntimeError):
-    pass
+    """A model call that failed. `usage` is what it cost anyway."""
+
+    def __init__(self, message: str, usage: Usage | None = None) -> None:
+        super().__init__(message)
+        self.usage = usage or Usage()
 
 
 class LLM(Protocol):
@@ -130,15 +134,18 @@ class ChatModel:
         return text, usage
 
     def ask(self, messages: list[Message], schema: type[T], *, max_tokens: int = 700) -> tuple[T, Usage]:
-        """Ask for JSON that fits `schema`. One retry with the validation error, then give up."""
+        """Ask for JSON that fits `schema`. One retry, then give up.
+
+        Small models sometimes fall into a loop at temperature 0, so the retry uses a higher one.
+        """
         total = Usage()
-        msgs = list(messages)
         for attempt in range(2):
             text, usage = self._post(
                 {
                     "model": self.name,
-                    "messages": msgs,
-                    "temperature": 0,
+                    "messages": list(messages),
+                    "temperature": 0.7 if attempt else 0,
+                    **({"seed": 1} if attempt else {}),
                     "max_tokens": max_tokens,
                     "response_format": {
                         "type": "json_schema",
@@ -155,12 +162,7 @@ class ChatModel:
                 return schema.model_validate_json(_json_part(text)), total
             except ValidationError as e:
                 if attempt:
-                    raise LLMError(f"{self.name} did not return valid {schema.__name__} JSON: {text[-160:]!r}") from e
-                msgs = [
-                    *messages,
-                    {"role": "assistant", "content": text[:2000]},
-                    {"role": "user", "content": "That was not valid JSON for the schema. Return only the JSON."},
-                ]
+                    raise LLMError(f"{self.name} did not return valid {schema.__name__} JSON: {text[-160:]!r}", total) from e
         raise AssertionError  # pragma: no cover
 
 

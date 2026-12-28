@@ -18,7 +18,7 @@ services:
   llm:
     profiles: [live]
     image: ghcr.io/ggml-org/llama.cpp:server
-    command: ["-hf", "unsloth/Qwen3.5-4B-GGUF:Q4_K_M", "--no-mmproj", "-c", "12288", "-np", "1", "--jinja", "--host", "0.0.0.0", "--port", "8080"]
+    command: ["-hf", "unsloth/Qwen3.5-4B-GGUF:Q4_K_M", "--no-mmproj", "-c", "12288", "-np", "1", "--jinja", "--reasoning-budget", "0", "--host", "0.0.0.0", "--port", "8080"]
     environment: { LLAMA_CACHE: /models }
     volumes: ["models:/models"]
     healthcheck:
