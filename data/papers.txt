@@ -1,0 +1,27 @@
+# The corpus: lattice QCD papers whose arXiv licence is CC BY 4.0 or CC0.
+# Nucleon charges and sigma terms
+2503.07100  # flavour-diagonal charges, clover on HISQ
+2502.05274  # axial, tensor, scalar charges and sigma terms
+2412.01535  # charges and sigma terms, proceedings
+2511.02326  # isovector scalar and tensor charges at the physical point
+2603.13101  # axial charge, PACS10 superfine
+2401.16614  # isovector axial charge and form factors
+2611.14103  # sigma terms at the physical pion mass
+2412.13138  # sigma terms, variational analysis
+# Neutron electric dipole moment
+2607.10606  # background electric field
+2608.22587  # nEDM from lattice QCD
+2609.04129  # pion-nucleon coupling from the theta term
+# Muon g-2
+2411.07969  # HVP at long distances
+2603.03835  # BMW/DMZ HVP
+2401.11895  # HVP, short distance
+# Form factors and radii
+2507.20910  # proton and neutron electromagnetic form factors
+2603.26591  # strange electromagnetic form factors
+# Scales and masses
+2509.14367  # scale setting with the Omega baryon
+2612.28805  # quark masses, twisted mass
+2603.26623  # light and strange quark masses, Wilson
+# TMDs
+2505.18430  # helicity and unpolarised TMDs

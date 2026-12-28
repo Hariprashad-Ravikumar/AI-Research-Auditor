@@ -2,11 +2,6 @@
 name: ingest
 on:
   workflow_dispatch:
-    inputs:
-      task:
-        type: choice
-        options: [papers, discover]
-        default: papers
 permissions:
   contents: write
 jobs:
@@ -18,10 +13,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with: { python-version: "3.12" }
       - run: uv sync
-      - if: inputs.task == 'discover'
-        run: uv run python scripts/discover.py 2023-12-01 data/open-hep-lat.tsv
-      - if: inputs.task == 'papers'
-        run: uv run python scripts/ingest.py
+      - run: uv run python scripts/ingest.py
       - name: Commit the result
         env:
           AUTHOR: ${{ github.repository_owner }}
@@ -31,5 +23,5 @@ jobs:
           git config user.email "${AUTHOR_ID}+${AUTHOR}@users.noreply.github.com"
           git add data
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh ${{ inputs.task }} from arXiv"
+          git commit -m "Refresh papers from arXiv"
           git pull --rebase && git push
