@@ -23,14 +23,17 @@ def main() -> None:
         if not re.search(r"-(plain|rerank)-", f.stem):
             continue
         for r in map(json.loads, f.read_text().splitlines()):
+            if known[r["id"]]["split"] == "dev":
+                continue
             for c in r["claims"]:
                 key = (c["text"], ",".join(c["cites"]))
                 if key in have or not all(":" in i for i in c["cites"]) or not c["cites"]:
                     continue
                 have.add(key)
-                new.append({"model": r["model"], "question": r["id"], "split": known[r["id"]]["split"],
+                new.append({"model": r["model"], "question": r["id"],
                             "claim": c["text"], "passage": key[1], "label": ""})  # fmt: skip
-    rows = old + [{"id": f"n{len(old) + i:03d}", **r} for i, r in enumerate(new)]
+    start = max((int(r["id"][1:]) + 1 for r in old), default=0)
+    rows = old + [{"id": f"n{start + i:03d}", **r} for i, r in enumerate(new)]
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     print(len(old), "labelled,", len(new), "new")
 

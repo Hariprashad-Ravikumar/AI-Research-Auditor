@@ -173,7 +173,7 @@ def score_claims(name: str) -> Row:
     path = ROOT / f"eval/data/claims_{name}.jsonl"
     if not path.exists():
         return {}
-    gold = {r["id"]: r for r in map(json.loads, path.read_text().splitlines())}
+    gold = {r["id"]: r for r in map(json.loads, path.read_text().splitlines()) if r["label"] in ("true", "false")}
     merged: dict[str, Row] = defaultdict(dict)
     judges = set()
     for f in sorted(RAW.glob(f"claims-{name}-*.jsonl")):

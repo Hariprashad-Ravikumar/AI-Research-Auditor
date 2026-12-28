@@ -87,6 +87,7 @@ def main() -> None:
                 }
                 if hhem is not None:
                     t3 = time.perf_counter()
+                    rec["hhem_revision"] = getattr(hhem.config, "_commit_hash", None)
                     rec["hhem"] = round(float(hhem.predict([(body, r["claim"])])[0]), 4)
                     rec["ms"]["hhem"] = round((time.perf_counter() - t3) * 1000, 1)
                 if llm:
