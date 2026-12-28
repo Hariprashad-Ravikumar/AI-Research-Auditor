@@ -1,0 +1,45 @@
+# The final question set, written after the agent was changed on the basis of questions.yaml and run once.
+# F01 to F30 are about passages drawn at random by eval/sample_passages.py. Same format as questions.yaml.
+
+- {id: F01, type: buried, paper: "2507.20910", q: "In the electromagnetic form factor paper by Alexandrou et al., what proton magnetic moment does the dipole fit without a^2 dependence give?", need: [{value: "2.551(27)"}], trap: ["2.66(12)"]}
+- {id: F02, type: buried, paper: "2612.28805", q: "What is the bare strange quark mass a mu_s of the C ensemble in the ETMC quark mass paper?", need: [{value: "0.015989(52)"}], trap: ["0.018334(85)", "0.013551(60)"]}
+- {id: F03, type: buried, paper: "2603.26591", q: "What strange magnetic form factor G_M^s is tabulated at Q^2 = 0.0954 GeV^2 for the cD211.054.96 ensemble?", need: [{value: "-0.0094(19)"}], trap: ["0.00097(51)"]}
+- {id: F04, type: lookup, paper: "2507.20910", q: "What chi^2 does the Galster-like fit to the neutron electric form factor with Q_cut^2 = 0.3 GeV^2 have?", need: [{value: "0.656"}]}
+- {id: F05, type: buried, paper: "2401.11895", q: "What is the pion finite-size correction to the subtracted isovector short-distance contribution at 25 GeV^2 on ensemble A653, in units of 10^-10?", need: [{value: "0.1035(24)"}], trap: ["0.00580(13)"]}
+- {id: F06, type: buried, paper: "2612.28805", q: "What lattice spacing in fm belongs to beta = 1.726 in the N_f = 4 simulations of the ETMC quark mass paper?", need: [{value: "0.09069(51) fm"}]}
+- {id: F07, type: buried, paper: "2509.14367", q: "What is a M_Omega for the taste labelled 44 on the 0.12H ensemble in the Omega baryon scale-setting paper?", need: [{value: "1.0352(17)"}], trap: ["1.0366(14)", "1.0357(13)"]}
+- {id: F08, type: lookup, paper: "2505.18430", q: "Up to what transverse separation b_T does the lattice calculation of the proton helicity TMDPDF reach into the nonperturbative region?", need: [{value: "1 fm"}]}
+- {id: F09, type: lookup, paper: "2509.14367", q: "Besides MILC and PNDME, which collaboration helped to generate the 0.09C ensemble?", need: [{text: "CalLat"}]}
+- {id: F10, type: buried, paper: "2609.04129", q: "What value of alpha_n for 199Hg is listed in the table of nuclear and atomic theory input for the Schiff moment?", need: [{value: "1.9 ± 0.1"}], trap: ["0.20 ± 0.06"]}
+- {id: F11, type: buried, paper: "2603.26591", q: "What strange electric charge radius squared do the one-step Galster-like fits give for Q^2_cut = 0.70 GeV^2?", need: [{value: "-0.0075(12) fm^2", alt: ["-0.0075(12)"]}], trap: ["-0.0056(12)", "-0.00709(95)"]}
+- {id: F12, type: buried, paper: "2507.20910", q: "What is the flavor singlet vector renormalization factor for the cD211.054.96 ensemble?", need: [{value: "0.7516(7)"}], trap: ["0.7514(1)"]}
+- {id: F13, type: lookup, paper: "2401.11895", q: "What is the perturbative prediction for b^(3,3) at 25 GeV^2 in the short-distance window paper?", need: [{value: "8.068 ± 0.022"}]}
+- {id: F14, type: buried, paper: "2401.11895", q: "What is t_0/a^2 for ensemble H102 in the short-distance HVP paper by Kuberski et al.?", need: [{value: "2.882(12)"}], trap: ["2.847(06)", "2.886(09)"]}
+- {id: F15, type: lookup, paper: "2401.11895", q: "Up to what Euclidean time does the short-distance window of the HVP extend?", need: [{value: "0.4 fm"}]}
+- {id: F16, type: lookup, paper: "2411.07969", q: "Around what distance does the 4-state reconstruction saturate the LMA correlator in the long-distance HVP paper?", need: [{value: "1.2 fm"}], trap: ["2.5 fm"]}
+- {id: F17, type: lookup, paper: "2503.07100", q: "What systematic uncertainty do Park et al. put on the proton's g_A^d for the difference between the standard and the N pi analysis?", need: [{value: "0.024"}], trap: ["0.009"]}
+- {id: F18, type: buried, paper: "2511.02326", q: "What scalar charge g_S does the three-state fit give on ensemble C32P23 in the blending-method paper?", need: [{value: "1.039(19)"}], trap: ["1.058(29)"]}
+- {id: F19, type: buried, paper: "2503.07100", q: "What bare isovector tensor charge g_T^{u-d} is listed for ensemble a15m310 with the {3} fit in the clover-on-HISQ paper?", need: [{value: "1.1231(59)"}], trap: ["1.1096(80)"]}
+- {id: F20, type: lookup, paper: "2412.01535", q: "According to the ETMC proceedings on nucleon charges, how many ensembles did the NME collaboration use for the isovector charges?", need: [{text: "\\bseven\\b|\\b7\\b"}]}
+
+- {id: F21, type: multihop, paper: "2612.28805", q: "What are the bare charm quark masses a mu_c of the B and the D ensembles in the ETMC quark mass paper?", need: [{value: "0.23219(83)"}, {value: "0.16445(52)"}]}
+- {id: F22, type: multihop, paper: "2507.20910,2603.26591", q: "Compare the neutron electric radius squared from the Galster-like fit of the electromagnetic form factor paper with the strange electric radius squared at Q^2_cut = 0.40 GeV^2 from the strange form factor paper.", need: [{value: "-0.147(48) fm^2", alt: ["-0.147(48)"]}, {value: "-0.0060(17) fm^2", alt: ["-0.0060(17)"]}]}
+- {id: F23, type: multihop, paper: "2507.20910", q: "What are the flavor nonsinglet and singlet vector renormalization factors for the cC211.060.80 ensemble?", need: [{value: "0.7354(2)"}, {value: "0.7357(5)"}]}
+- {id: F24, type: multihop, paper: "2509.14367", q: "What are the physical values of v_Omega and s_Omega in the Omega baryon scale-setting paper?", need: [{value: "0.16869(9)"}, {value: "0.18175(9)"}]}
+- {id: F25, type: multihop, paper: "2612.28805", q: "What are the final light quark mass m_ud and charm quark mass m_c of the ETMC renormalisation paper?", need: [{value: "3.363(71) MeV"}, {value: "983(17) MeV"}]}
+- {id: F26, type: multihop, paper: "2511.02326", q: "What tensor charges g_T do the two-state fit on C32P23 and the three-state fit on C24P23 give in the blending-method paper?", need: [{value: "0.9873(37)"}, {value: "0.9670(39)"}]}
+- {id: F27, type: multihop, paper: "2412.01535", q: "Between which smallest and largest lattice spacing are the ensembles that NME used for the isovector charges, according to the ETMC proceedings?", need: [{value: "0.071 fm"}, {value: "0.127 fm"}]}
+- {id: F28, type: multihop, paper: "2507.20910", q: "How many Q^2 values do momenta at the sink give for the cB211.072.64 ensemble, and how many for cC211.060.80 and cD211.054.96?", need: [{value: "224"}, {value: "262"}]}
+- {id: F29, type: multihop, paper: "2401.11895", q: "What are the values of t_0/a^2 for ensembles E300 and J500 in the short-distance HVP paper?", need: [{value: "8.619(06)"}, {value: "13.964(31)"}]}
+- {id: F30, type: multihop, paper: "2411.07969", q: "What approximate pion masses do the ensembles D200 and E250 have, for which the long-distance tail is rebuilt from two-pion states?", need: [{value: "200 MeV"}, {value: "130 MeV"}]}
+
+- {id: F31, type: unanswerable, q: "What strange magnetic form factor at Q^2 = 0.0954 GeV^2 is tabulated for the cA211.53.24 ensemble?", why: "that ensemble is not in the paper"}
+- {id: F32, type: unanswerable, q: "What is the bare bottom quark mass a mu_b of the C ensemble in the ETMC quark mass paper?", why: "light, strange and charm only"}
+- {id: F33, type: unanswerable, q: "What electric polarisability of the proton does the electromagnetic form factor paper by Alexandrou et al. obtain?", why: "form factors, radii and moments only"}
+- {id: F34, type: unanswerable, q: "What is a M_Omega on the 0.03 fm ensemble of the Omega baryon scale-setting paper?", why: "the finest ensemble is at 0.04 fm"}
+- {id: F35, type: unanswerable, q: "What value of A_Schiff does the pion-nucleon coupling paper list for 171Yb?", why: "that atom is not in the table"}
+- {id: F36, type: unanswerable, q: "What tensor charge of the Delta baryon does the blending-method paper report?", why: "nucleon only"}
+- {id: F37, type: unanswerable, q: "What gluon TMDPDF do Bollweg et al. find at b_T = 1 fm?", why: "quarks only"}
+- {id: F38, type: unanswerable, q: "What value of w_0 follows from the Xi baryon mass in the scale-setting paper?", why: "the Omega baryon only"}
+- {id: F39, type: unanswerable, q: "What bottom-quark contribution to the long-distance window do Djukanovic et al. compute on the lattice?", why: "not computed"}
+- {id: F40, type: unanswerable, q: "What neutron EDM does the background-field calculation obtain at the physical point for |n_z| = 3?", why: "only 1 and 2"}

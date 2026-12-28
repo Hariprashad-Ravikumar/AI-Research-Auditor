@@ -35,9 +35,13 @@ def holders(item: dict, passages) -> list[str]:
 
 
 def main() -> int:
+    return check_set("questions") + check_set("final")
+
+
+def check_set(name: str) -> int:
     passages = [p for f in sorted((ROOT / "data/corpus").glob("*.json")) for p in load(f)[1]]
     rows, bad = [], 0
-    for q in yaml.safe_load((ROOT / "eval/data/questions.yaml").read_text()):
+    for q in yaml.safe_load((ROOT / f"eval/data/{name}.yaml").read_text()):
         papers = set(q.get("paper", "").split(","))
         q["evidence"] = [holders(it, [p for p in passages if p.paper in papers]) for it in q.get("need", [])]
         for it in q.get("need", []):  # forms added later have to be printed in the paper
@@ -48,14 +52,14 @@ def main() -> int:
         if q["type"] != "unanswerable" and not all(q["evidence"]):
             bad += 1
             print("NO EVIDENCE", q["id"], [n for n, e in zip(q["need"], q["evidence"], strict=True) if not e])
-        q["split"] = "dev" if q["id"] in DEV else "test"
+        q["split"] = "final" if name == "final" else "dev" if q["id"] in DEV else "test"
         rows.append(q)
-    out = ROOT / "eval/data/questions.jsonl"
+    out = ROOT / f"eval/data/{name}.jsonl"
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     kinds = {k: sum(r["type"] == k for r in rows) for k in ("lookup", "buried", "multihop", "unanswerable")}
-    print(len(rows), "questions", kinds, "problems:", bad)
-    return bool(bad)
+    print(name, len(rows), "questions", kinds, "problems:", bad)
+    return bad
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(bool(main()))
