@@ -74,6 +74,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # the tip now, not the commit the run started from
       - uses: actions/download-artifact@v4
         with: { path: eval/results/raw, merge-multiple: true }
       - env:
@@ -86,4 +87,6 @@ jobs:
           git add eval/results/raw
           git diff --cached --quiet && exit 0
           git commit -m "Benchmark outputs: $WHAT"
-          git pull --rebase && git push
+          git -c merge.renames=false pull --rebase && git push
+          # A result file must arrive exactly as it was written.
+          for f in eval/results/raw/*.jsonl; do jq -e . "$f" > /dev/null; done
