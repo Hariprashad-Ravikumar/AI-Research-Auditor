@@ -152,7 +152,7 @@ _NOT_A_QUANTITY = re.compile(
     r"|\b\d{4}\.\d{4,5}(?:v\d+)?\b|\b(?:19[89]\d|20[0-3]\d)\b(?!\s*(?:MeV|GeV|fm|\())"
     r"|(?<=[A-Za-z])\d+|[_^]\{?[-−+]?\d+\}?"
     r"|\bg\s?[-−–]\s?2\b"  # the muon's g-2 is a name
-    r"|(?<=[a-z] )\(\d{1,3}\)(?=[\s.,;:]|$)"  # "our result (61)" points at an equation
+    r"|(?:(?<=[a-z] )|^)\(\d{1,3}\)(?=[\s.,;:]|$)"  # "our result (61)" points at an equation
 )
 _SYMBOL_BEFORE = re.compile(
     r"(?P<s>[A-Za-zα-ωΑ-Ωℓ⟨|][^\s=≈≃~<>≤≥±;:,]{0,40}(?:\s?[/_^][^\s=]{1,20})?)\s*(?:=|≈|≃|~|≡|<|>|≤|≥|≲|≳)\s*$"
