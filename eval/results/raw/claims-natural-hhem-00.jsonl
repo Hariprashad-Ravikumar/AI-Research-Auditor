@@ -1,0 +1,218 @@
+{"id": "n007", "numbers": true, "why": "2 numbers matched", "nli": 0.9765, "nli_whole": 0.0018, "ms": {"numbers": 7.93, "nli": 1823.1, "hhem": 498.9}, "hhem_revision": null, "hhem": 0.9224}
+{"id": "n008", "numbers": true, "why": "2 numbers matched", "nli": 0.9529, "nli_whole": 0.002, "ms": {"numbers": 2.26, "nli": 673.0, "hhem": 320.1}, "hhem_revision": null, "hhem": 0.9206}
+{"id": "n009", "numbers": true, "why": "1 number matched", "nli": 0.0002, "nli_whole": 0.0002, "ms": {"numbers": 2.96, "nli": 531.2, "hhem": 281.4}, "hhem_revision": null, "hhem": 0.4726}
+{"id": "n010", "numbers": true, "why": "1 number matched", "nli": 0.0016, "nli_whole": 0.0016, "ms": {"numbers": 2.59, "nli": 997.9, "hhem": 426.3}, "hhem_revision": null, "hhem": 0.2739}
+{"id": "n011", "numbers": true, "why": "1 number matched", "nli": 0.0007, "nli_whole": 0.0007, "ms": {"numbers": 1.63, "nli": 650.4, "hhem": 303.3}, "hhem_revision": null, "hhem": 0.0229}
+{"id": "n012", "numbers": true, "why": "1 number matched", "nli": 0.0002, "nli_whole": 0.0002, "ms": {"numbers": 2.82, "nli": 1983.5, "hhem": 575.1}, "hhem_revision": null, "hhem": 0.1348}
+{"id": "n013", "numbers": true, "why": "1 number matched", "nli": 0.9748, "nli_whole": 0.0031, "ms": {"numbers": 1.68, "nli": 862.3, "hhem": 340.8}, "hhem_revision": null, "hhem": 0.9347}
+{"id": "n014", "numbers": true, "why": "2 numbers matched", "nli": 0.9886, "nli_whole": 0.0078, "ms": {"numbers": 3.02, "nli": 2021.0, "hhem": 578.6}, "hhem_revision": null, "hhem": 0.905}
+{"id": "n015", "numbers": true, "why": "2 numbers matched", "nli": 0.987, "nli_whole": 0.987, "ms": {"numbers": 1.8, "nli": 438.9, "hhem": 288.6}, "hhem_revision": null, "hhem": 0.8069}
+{"id": "n018", "numbers": true, "why": "2 numbers matched", "nli": 0.0017, "nli_whole": 0.0017, "ms": {"numbers": 2.49, "nli": 1418.7, "hhem": 404.9}, "hhem_revision": null, "hhem": 0.7798}
+{"id": "n019", "numbers": true, "why": "1 number matched", "nli": 0.1522, "nli_whole": 0.1146, "ms": {"numbers": 1.48, "nli": 1974.1, "hhem": 1669.9}, "hhem_revision": null, "hhem": 0.4504}
+{"id": "n020", "numbers": true, "why": "1 number matched", "nli": 0.5887, "nli_whole": 0.0014, "ms": {"numbers": 2.0, "nli": 1074.8, "hhem": 427.9}, "hhem_revision": null, "hhem": 0.8882}
+{"id": "n021", "numbers": true, "why": "1 number matched", "nli": 0.8102, "nli_whole": 0.0005, "ms": {"numbers": 3.01, "nli": 2183.1, "hhem": 568.9}, "hhem_revision": null, "hhem": 0.9684}
+{"id": "n022", "numbers": true, "why": "2 numbers matched", "nli": 0.9211, "nli_whole": 0.0001, "ms": {"numbers": 2.43, "nli": 1176.9, "hhem": 424.6}, "hhem_revision": null, "hhem": 0.8944}
+{"id": "n023", "numbers": true, "why": "2 numbers matched", "nli": 0.9535, "nli_whole": 0.0003, "ms": {"numbers": 3.37, "nli": 2156.7, "hhem": 511.6}, "hhem_revision": null, "hhem": 0.9232}
+{"id": "n024", "numbers": true, "why": "1 number matched", "nli": 0.7155, "nli_whole": 0.001, "ms": {"numbers": 1.98, "nli": 1033.6, "hhem": 395.9}, "hhem_revision": null, "hhem": 0.8829}
+{"id": "n025", "numbers": true, "why": "1 number matched", "nli": 0.0025, "nli_whole": 0.0025, "ms": {"numbers": 2.19, "nli": 700.0, "hhem": 380.4}, "hhem_revision": null, "hhem": 0.9062}
+{"id": "n026", "numbers": true, "why": "1 number matched", "nli": 0.0015, "nli_whole": 0.0012, "ms": {"numbers": 4.08, "nli": 1501.5, "hhem": 444.5}, "hhem_revision": null, "hhem": 0.8713}
+{"id": "n027", "numbers": true, "why": "1 number matched", "nli": 0.0033, "nli_whole": 0.0033, "ms": {"numbers": 1.41, "nli": 1426.6, "hhem": 704.1}, "hhem_revision": null, "hhem": 0.2656}
+{"id": "n028", "numbers": true, "why": "6 numbers matched", "nli": 0.9937, "nli_whole": 0.9937, "ms": {"numbers": 3.53, "nli": 1107.0, "hhem": 535.3}, "hhem_revision": null, "hhem": 0.8993}
+{"id": "n029", "numbers": true, "why": "6 numbers matched", "nli": 0.9925, "nli_whole": 0.0007, "ms": {"numbers": 4.56, "nli": 2150.2, "hhem": 729.3}, "hhem_revision": null, "hhem": 0.9298}
+{"id": "n030", "numbers": true, "why": "2 numbers matched", "nli": 0.9812, "nli_whole": 0.0746, "ms": {"numbers": 5.73, "nli": 2485.4, "hhem": 1378.1}, "hhem_revision": null, "hhem": 0.428}
+{"id": "n031", "numbers": true, "why": "1 number matched", "nli": 0.0261, "nli_whole": 0.0261, "ms": {"numbers": 2.52, "nli": 1824.0, "hhem": 501.1}, "hhem_revision": null, "hhem": 0.2039}
+{"id": "n032", "numbers": true, "why": "1 number matched", "nli": 0.0042, "nli_whole": 0.0042, "ms": {"numbers": 2.53, "nli": 1861.7, "hhem": 527.7}, "hhem_revision": null, "hhem": 0.26}
+{"id": "n033", "numbers": true, "why": "2 numbers matched", "nli": 0.0046, "nli_whole": 0.0017, "ms": {"numbers": 3.34, "nli": 1543.8, "hhem": 576.9}, "hhem_revision": null, "hhem": 0.6826}
+{"id": "n041", "numbers": true, "why": "1 number matched", "nli": 0.9932, "nli_whole": 0.9911, "ms": {"numbers": 2.18, "nli": 656.9, "hhem": 379.1}, "hhem_revision": null, "hhem": 0.7377}
+{"id": "n042", "numbers": false, "why": "17.4 against (17.4 ± 1.9) × 10^-3: different power of ten; 1.9 is not in the source; 10 is not in the source", "nli": 0.9718, "nli_whole": 0.9335, "ms": {"numbers": 3.65, "nli": 1827.3, "hhem": 495.5}, "hhem_revision": null, "hhem": 0.0491}
+{"id": "n043", "numbers": true, "why": "5 numbers matched", "nli": 0.987, "nli_whole": 0.0062, "ms": {"numbers": 3.7, "nli": 798.8, "hhem": 453.5}, "hhem_revision": null, "hhem": 0.961}
+{"id": "n044", "numbers": true, "why": "1 number matched", "nli": 0.9852, "nli_whole": 0.0012, "ms": {"numbers": 2.05, "nli": 850.4, "hhem": 321.6}, "hhem_revision": null, "hhem": 0.9064}
+{"id": "n045", "numbers": true, "why": "4 numbers matched", "nli": 0.9884, "nli_whole": 0.0005, "ms": {"numbers": 3.05, "nli": 1290.3, "hhem": 455.9}, "hhem_revision": null, "hhem": 0.8955}
+{"id": "n046", "numbers": true, "why": "3 numbers matched", "nli": 0.9958, "nli_whole": 0.9958, "ms": {"numbers": 1.59, "nli": 918.7, "hhem": 384.8}, "hhem_revision": null, "hhem": 0.9277}
+{"id": "n047", "numbers": true, "why": "2 numbers matched", "nli": 0.9975, "nli_whole": 0.9632, "ms": {"numbers": 2.65, "nli": 958.2, "hhem": 423.0}, "hhem_revision": null, "hhem": 0.9133}
+{"id": "n048", "numbers": true, "why": "1 number matched", "nli": 0.994, "nli_whole": 0.6145, "ms": {"numbers": 1.91, "nli": 714.6, "hhem": 347.8}, "hhem_revision": null, "hhem": 0.639}
+{"id": "n049", "numbers": true, "why": "1 number matched", "nli": 0.0007, "nli_whole": 0.0007, "ms": {"numbers": 3.01, "nli": 2004.2, "hhem": 506.2}, "hhem_revision": null, "hhem": 0.1479}
+{"id": "n050", "numbers": true, "why": "1 number matched", "nli": 0.997, "nli_whole": 0.0018, "ms": {"numbers": 1.88, "nli": 1015.4, "hhem": 355.3}, "hhem_revision": null, "hhem": 0.7891}
+{"id": "n051", "numbers": true, "why": "1 number matched", "nli": 0.0036, "nli_whole": 0.0005, "ms": {"numbers": 2.85, "nli": 2247.0, "hhem": 369.4}, "hhem_revision": null, "hhem": 0.8702}
+{"id": "n052", "numbers": true, "why": "1 number matched", "nli": 0.0091, "nli_whole": 0.0008, "ms": {"numbers": 2.35, "nli": 1164.2, "hhem": 371.5}, "hhem_revision": null, "hhem": 0.9225}
+{"id": "n053", "numbers": true, "why": "1 number matched", "nli": 0.0031, "nli_whole": 0.0011, "ms": {"numbers": 3.21, "nli": 1685.6, "hhem": 517.3}, "hhem_revision": null, "hhem": 0.9196}
+{"id": "n054", "numbers": true, "why": "1 number matched", "nli": 0.9966, "nli_whole": 0.4536, "ms": {"numbers": 2.79, "nli": 1076.0, "hhem": 463.3}, "hhem_revision": null, "hhem": 0.9194}
+{"id": "n055", "numbers": true, "why": "4 numbers matched", "nli": 0.9364, "nli_whole": 0.0341, "ms": {"numbers": 2.88, "nli": 765.3, "hhem": 311.0}, "hhem_revision": null, "hhem": 0.9327}
+{"id": "n056", "numbers": true, "why": "1 number matched", "nli": 0.9966, "nli_whole": 0.7539, "ms": {"numbers": 1.4, "nli": 473.0, "hhem": 274.3}, "hhem_revision": null, "hhem": 0.9686}
+{"id": "n059", "numbers": true, "why": "1 number matched", "nli": 0.0006, "nli_whole": 0.0006, "ms": {"numbers": 2.77, "nli": 1162.9, "hhem": 465.2}, "hhem_revision": null, "hhem": 0.0938}
+{"id": "n060", "numbers": true, "why": "1 number matched", "nli": 0.0007, "nli_whole": 0.0007, "ms": {"numbers": 2.68, "nli": 1099.6, "hhem": 454.8}, "hhem_revision": null, "hhem": 0.1022}
+{"id": "n061", "numbers": true, "why": "1 number matched", "nli": 0.9915, "nli_whole": 0.0007, "ms": {"numbers": 3.34, "nli": 1570.6, "hhem": 583.3}, "hhem_revision": null, "hhem": 0.8807}
+{"id": "n062", "numbers": true, "why": "1 number matched", "nli": 0.9957, "nli_whole": 0.9938, "ms": {"numbers": 1.74, "nli": 565.0, "hhem": 291.7}, "hhem_revision": null, "hhem": 0.9052}
+{"id": "n063", "numbers": true, "why": "1 number matched", "nli": 0.997, "nli_whole": 0.0011, "ms": {"numbers": 3.06, "nli": 2045.5, "hhem": 564.5}, "hhem_revision": null, "hhem": 0.9319}
+{"id": "n064", "numbers": true, "why": "no numbers to check", "nli": 0.9899, "nli_whole": 0.0005, "ms": {"numbers": 1.16, "nli": 1867.7, "hhem": 337.4}, "hhem_revision": null, "hhem": 0.9533}
+{"id": "n065", "numbers": true, "why": "1 number matched", "nli": 0.9976, "nli_whole": 0.1136, "ms": {"numbers": 2.54, "nli": 1965.0, "hhem": 414.6}, "hhem_revision": null, "hhem": 0.9508}
+{"id": "n066", "numbers": true, "why": "3 numbers matched", "nli": 0.9957, "nli_whole": 0.1495, "ms": {"numbers": 2.84, "nli": 1463.9, "hhem": 456.6}, "hhem_revision": null, "hhem": 0.922}
+{"id": "n067", "numbers": true, "why": "4 numbers matched", "nli": 0.9933, "nli_whole": 0.0002, "ms": {"numbers": 3.7, "nli": 1913.1, "hhem": 534.7}, "hhem_revision": null, "hhem": 0.952}
+{"id": "n069", "numbers": true, "why": "no numbers to check", "nli": 0.9973, "nli_whole": 0.9929, "ms": {"numbers": 2.35, "nli": 3183.4, "hhem": 466.4}, "hhem_revision": null, "hhem": 0.9501}
+{"id": "n070", "numbers": true, "why": "2 numbers matched", "nli": 0.9961, "nli_whole": 0.5388, "ms": {"numbers": 2.18, "nli": 816.1, "hhem": 456.5}, "hhem_revision": null, "hhem": 0.9587}
+{"id": "n071", "numbers": true, "why": "1 number matched", "nli": 0.001, "nli_whole": 0.0005, "ms": {"numbers": 3.27, "nli": 2337.2, "hhem": 619.0}, "hhem_revision": null, "hhem": 0.292}
+{"id": "n072", "numbers": true, "why": "1 number matched", "nli": 0.0005, "nli_whole": 0.0003, "ms": {"numbers": 3.66, "nli": 2376.5, "hhem": 625.2}, "hhem_revision": null, "hhem": 0.2226}
+{"id": "n073", "numbers": true, "why": "2 numbers matched", "nli": 0.002, "nli_whole": 0.0002, "ms": {"numbers": 2.63, "nli": 1302.5, "hhem": 447.1}, "hhem_revision": null, "hhem": 0.2563}
+{"id": "n074", "numbers": true, "why": "1 number matched", "nli": 0.0003, "nli_whole": 0.0003, "ms": {"numbers": 3.59, "nli": 2261.0, "hhem": 600.0}, "hhem_revision": null, "hhem": 0.4201}
+{"id": "n075", "numbers": true, "why": "no numbers to check", "nli": 0.9862, "nli_whole": 0.0011, "ms": {"numbers": 3.02, "nli": 7252.7, "hhem": 521.5}, "hhem_revision": null, "hhem": 0.9525}
+{"id": "n076", "numbers": true, "why": "no numbers to check", "nli": 0.9821, "nli_whole": 0.0004, "ms": {"numbers": 1.68, "nli": 2254.7, "hhem": 317.9}, "hhem_revision": null, "hhem": 0.9543}
+{"id": "n088", "numbers": true, "why": "2 numbers matched", "nli": 0.9971, "nli_whole": 0.9971, "ms": {"numbers": 2.2, "nli": 1557.3, "hhem": 343.7}, "hhem_revision": null, "hhem": 0.9454}
+{"id": "n089", "numbers": true, "why": "1 number matched", "nli": 0.9953, "nli_whole": 0.9953, "ms": {"numbers": 1.37, "nli": 561.2, "hhem": 251.3}, "hhem_revision": null, "hhem": 0.9606}
+{"id": "n090", "numbers": true, "why": "1 number matched", "nli": 0.9921, "nli_whole": 0.0023, "ms": {"numbers": 1.57, "nli": 630.1, "hhem": 296.0}, "hhem_revision": null, "hhem": 0.9552}
+{"id": "n091", "numbers": true, "why": "1 number matched", "nli": 0.9983, "nli_whole": 0.8232, "ms": {"numbers": 2.65, "nli": 1959.0, "hhem": 511.3}, "hhem_revision": null, "hhem": 0.9738}
+{"id": "n092", "numbers": true, "why": "1 number matched", "nli": 0.9901, "nli_whole": 0.0076, "ms": {"numbers": 2.89, "nli": 1975.1, "hhem": 558.6}, "hhem_revision": null, "hhem": 0.9041}
+{"id": "n093", "numbers": true, "why": "2 numbers matched", "nli": 0.9017, "nli_whole": 0.462, "ms": {"numbers": 1.65, "nli": 389.8, "hhem": 250.6}, "hhem_revision": null, "hhem": 0.9212}
+{"id": "n096", "numbers": true, "why": "1 number matched", "nli": 0.0011, "nli_whole": 0.0006, "ms": {"numbers": 1.49, "nli": 667.6, "hhem": 294.3}, "hhem_revision": null, "hhem": 0.3094}
+{"id": "n097", "numbers": false, "why": "0.7% is not in the source", "nli": 0.0007, "nli_whole": 0.0004, "ms": {"numbers": 3.42, "nli": 1932.5, "hhem": 569.5}, "hhem_revision": null, "hhem": 0.7315}
+{"id": "n098", "numbers": true, "why": "2 numbers matched", "nli": 0.9943, "nli_whole": 0.71, "ms": {"numbers": 2.51, "nli": 1362.0, "hhem": 435.4}, "hhem_revision": null, "hhem": 0.927}
+{"id": "n099", "numbers": true, "why": "1 number matched", "nli": 0.0004, "nli_whole": 0.0004, "ms": {"numbers": 4.03, "nli": 1424.3, "hhem": 388.9}, "hhem_revision": null, "hhem": 0.6938}
+{"id": "n100", "numbers": true, "why": "2 numbers matched", "nli": 0.6794, "nli_whole": 0.6794, "ms": {"numbers": 2.72, "nli": 2467.9, "hhem": 1566.4}, "hhem_revision": null, "hhem": 0.4341}
+{"id": "n101", "numbers": true, "why": "2 numbers matched", "nli": 0.7144, "nli_whole": 0.548, "ms": {"numbers": 2.73, "nli": 2528.0, "hhem": 1610.5}, "hhem_revision": null, "hhem": 0.5128}
+{"id": "n102", "numbers": true, "why": "2 numbers matched", "nli": 0.0002, "nli_whole": 0.0002, "ms": {"numbers": 3.91, "nli": 2605.3, "hhem": 674.3}, "hhem_revision": null, "hhem": 0.231}
+{"id": "n103", "numbers": true, "why": "1 number matched", "nli": 0.0003, "nli_whole": 0.0003, "ms": {"numbers": 3.18, "nli": 2347.7, "hhem": 600.7}, "hhem_revision": null, "hhem": 0.0622}
+{"id": "n104", "numbers": true, "why": "2 numbers matched", "nli": 0.9759, "nli_whole": 0.7438, "ms": {"numbers": 3.37, "nli": 1143.9, "hhem": 507.4}, "hhem_revision": null, "hhem": 0.9199}
+{"id": "n105", "numbers": true, "why": "2 numbers matched", "nli": 0.7896, "nli_whole": 0.2503, "ms": {"numbers": 3.35, "nli": 1138.5, "hhem": 507.3}, "hhem_revision": null, "hhem": 0.8721}
+{"id": "n106", "numbers": true, "why": "2 numbers matched", "nli": 0.9851, "nli_whole": 0.6314, "ms": {"numbers": 3.39, "nli": 1142.5, "hhem": 515.3}, "hhem_revision": null, "hhem": 0.8876}
+{"id": "n107", "numbers": true, "why": "2 numbers matched", "nli": 0.9684, "nli_whole": 0.2138, "ms": {"numbers": 3.34, "nli": 1139.9, "hhem": 525.8}, "hhem_revision": null, "hhem": 0.8796}
+{"id": "n108", "numbers": true, "why": "2 numbers matched", "nli": 0.9903, "nli_whole": 0.9783, "ms": {"numbers": 3.37, "nli": 1135.6, "hhem": 505.7}, "hhem_revision": null, "hhem": 0.8076}
+{"id": "n109", "numbers": false, "why": "0.05199(0) fm against 0.05199: different uncertainty", "nli": 0.0154, "nli_whole": 0.0039, "ms": {"numbers": 5.0, "nli": 5391.6, "hhem": 682.7}, "hhem_revision": null, "hhem": 0.1293}
+{"id": "n110", "numbers": true, "why": "1 number matched", "nli": 0.9739, "nli_whole": 0.9739, "ms": {"numbers": 2.28, "nli": 680.9, "hhem": 390.1}, "hhem_revision": null, "hhem": 0.782}
+{"id": "n111", "numbers": true, "why": "1 number matched", "nli": 0.9952, "nli_whole": 0.9952, "ms": {"numbers": 2.11, "nli": 644.2, "hhem": 410.8}, "hhem_revision": null, "hhem": 0.9723}
+{"id": "n112", "numbers": true, "why": "2 numbers matched", "nli": 0.9812, "nli_whole": 0.0512, "ms": {"numbers": 3.08, "nli": 2345.6, "hhem": 641.3}, "hhem_revision": null, "hhem": 0.7749}
+{"id": "n113", "numbers": true, "why": "1 number matched", "nli": 0.9749, "nli_whole": 0.0133, "ms": {"numbers": 4.66, "nli": 2752.1, "hhem": 893.4}, "hhem_revision": null, "hhem": 0.4177}
+{"id": "n114", "numbers": true, "why": "1 number matched", "nli": 0.3176, "nli_whole": 0.0104, "ms": {"numbers": 4.64, "nli": 2779.3, "hhem": 891.8}, "hhem_revision": null, "hhem": 0.4242}
+{"id": "n115", "numbers": true, "why": "2 numbers matched", "nli": 0.0021, "nli_whole": 0.0007, "ms": {"numbers": 3.39, "nli": 1602.9, "hhem": 578.6}, "hhem_revision": null, "hhem": 0.417}
+{"id": "n126", "numbers": true, "why": "1 number matched", "nli": 0.9938, "nli_whole": 0.9928, "ms": {"numbers": 2.25, "nli": 639.5, "hhem": 394.7}, "hhem_revision": null, "hhem": 0.7501}
+{"id": "n127", "numbers": true, "why": "2 numbers matched", "nli": 0.9958, "nli_whole": 0.0005, "ms": {"numbers": 4.35, "nli": 676.0, "hhem": 400.0}, "hhem_revision": null, "hhem": 0.8217}
+{"id": "n128", "numbers": true, "why": "1 number matched", "nli": 0.9941, "nli_whole": 0.0019, "ms": {"numbers": 1.23, "nli": 764.9, "hhem": 275.7}, "hhem_revision": null, "hhem": 0.9372}
+{"id": "n129", "numbers": true, "why": "1 number matched", "nli": 0.9823, "nli_whole": 0.0004, "ms": {"numbers": 2.41, "nli": 1149.9, "hhem": 376.9}, "hhem_revision": null, "hhem": 0.9414}
+{"id": "n130", "numbers": true, "why": "1 number matched", "nli": 0.9736, "nli_whole": 0.001, "ms": {"numbers": 2.97, "nli": 1164.7, "hhem": 518.1}, "hhem_revision": null, "hhem": 0.9679}
+{"id": "n131", "numbers": true, "why": "1 number matched", "nli": 0.9664, "nli_whole": 0.9493, "ms": {"numbers": 1.14, "nli": 561.4, "hhem": 293.7}, "hhem_revision": null, "hhem": 0.9793}
+{"id": "n132", "numbers": true, "why": "1 number matched", "nli": 0.9852, "nli_whole": 0.9834, "ms": {"numbers": 1.23, "nli": 588.2, "hhem": 286.3}, "hhem_revision": null, "hhem": 0.9648}
+{"id": "n133", "numbers": true, "why": "1 number matched", "nli": 0.9887, "nli_whole": 0.9799, "ms": {"numbers": 1.16, "nli": 517.1, "hhem": 277.5}, "hhem_revision": null, "hhem": 0.9846}
+{"id": "n134", "numbers": true, "why": "3 numbers matched", "nli": 0.9981, "nli_whole": 0.9902, "ms": {"numbers": 3.2, "nli": 1098.3, "hhem": 638.3}, "hhem_revision": null, "hhem": 0.9038}
+{"id": "n135", "numbers": true, "why": "1 number matched", "nli": 0.9733, "nli_whole": 0.8255, "ms": {"numbers": 1.95, "nli": 754.1, "hhem": 353.2}, "hhem_revision": null, "hhem": 0.7806}
+{"id": "n136", "numbers": true, "why": "4 numbers matched", "nli": 0.9966, "nli_whole": 0.005, "ms": {"numbers": 2.92, "nli": 1041.3, "hhem": 439.7}, "hhem_revision": null, "hhem": 0.9197}
+{"id": "n137", "numbers": true, "why": "3 numbers matched", "nli": 0.996, "nli_whole": 0.9408, "ms": {"numbers": 3.97, "nli": 2446.5, "hhem": 570.6}, "hhem_revision": null, "hhem": 0.9663}
+{"id": "n138", "numbers": true, "why": "1 number matched", "nli": 0.9943, "nli_whole": 0.0003, "ms": {"numbers": 2.33, "nli": 1148.6, "hhem": 388.7}, "hhem_revision": null, "hhem": 0.9225}
+{"id": "n139", "numbers": true, "why": "no numbers to check", "nli": 0.9933, "nli_whole": 0.0441, "ms": {"numbers": 2.54, "nli": 4478.3, "hhem": 478.1}, "hhem_revision": null, "hhem": 0.9282}
+{"id": "n140", "numbers": true, "why": "4 numbers matched", "nli": 0.9868, "nli_whole": 0.0012, "ms": {"numbers": 3.67, "nli": 1925.4, "hhem": 585.6}, "hhem_revision": null, "hhem": 0.9651}
+{"id": "n142", "numbers": true, "why": "3 numbers matched", "nli": 0.9977, "nli_whole": 0.8615, "ms": {"numbers": 2.61, "nli": 1046.8, "hhem": 408.1}, "hhem_revision": null, "hhem": 0.9239}
+{"id": "n143", "numbers": true, "why": "4 numbers matched", "nli": 0.9976, "nli_whole": 0.9965, "ms": {"numbers": 3.61, "nli": 2106.2, "hhem": 536.3}, "hhem_revision": null, "hhem": 0.9508}
+{"id": "n144", "numbers": true, "why": "1 number matched", "nli": 0.9845, "nli_whole": 0.0007, "ms": {"numbers": 3.55, "nli": 1690.8, "hhem": 620.1}, "hhem_revision": null, "hhem": 0.9338}
+{"id": "n145", "numbers": true, "why": "1 number matched", "nli": 0.9928, "nli_whole": 0.9925, "ms": {"numbers": 1.87, "nli": 694.9, "hhem": 294.6}, "hhem_revision": null, "hhem": 0.9001}
+{"id": "n146", "numbers": true, "why": "1 number matched", "nli": 0.9927, "nli_whole": 0.002, "ms": {"numbers": 3.14, "nli": 2187.3, "hhem": 594.0}, "hhem_revision": null, "hhem": 0.9341}
+{"id": "n147", "numbers": true, "why": "7 numbers matched", "nli": 0.9929, "nli_whole": 0.0001, "ms": {"numbers": 3.65, "nli": 2662.0, "hhem": 633.9}, "hhem_revision": null, "hhem": 0.9335}
+{"id": "n148", "numbers": true, "why": "2 numbers matched", "nli": 0.9968, "nli_whole": 0.9947, "ms": {"numbers": 3.02, "nli": 2028.7, "hhem": 594.9}, "hhem_revision": null, "hhem": 0.9209}
+{"id": "n149", "numbers": true, "why": "2 numbers matched", "nli": 0.997, "nli_whole": 0.0347, "ms": {"numbers": 2.12, "nli": 831.8, "hhem": 480.4}, "hhem_revision": null, "hhem": 0.914}
+{"id": "n150", "numbers": true, "why": "2 numbers matched", "nli": 0.996, "nli_whole": 0.0006, "ms": {"numbers": 3.51, "nli": 2350.8, "hhem": 564.7}, "hhem_revision": null, "hhem": 0.9601}
+{"id": "n151", "numbers": true, "why": "1 number matched", "nli": 0.0034, "nli_whole": 0.0008, "ms": {"numbers": 3.66, "nli": 2311.8, "hhem": 631.8}, "hhem_revision": null, "hhem": 0.9616}
+{"id": "n152", "numbers": true, "why": "1 number matched", "nli": 0.9848, "nli_whole": 0.0011, "ms": {"numbers": 3.09, "nli": 2288.7, "hhem": 618.5}, "hhem_revision": null, "hhem": 0.9729}
+{"id": "n153", "numbers": true, "why": "1 number matched", "nli": 0.0038, "nli_whole": 0.0008, "ms": {"numbers": 3.13, "nli": 2238.7, "hhem": 603.3}, "hhem_revision": null, "hhem": 0.5494}
+{"id": "n154", "numbers": true, "why": "1 number matched", "nli": 0.0019, "nli_whole": 0.0009, "ms": {"numbers": 3.56, "nli": 2291.2, "hhem": 627.6}, "hhem_revision": null, "hhem": 0.9459}
+{"id": "n155", "numbers": true, "why": "1 number matched", "nli": 0.9911, "nli_whole": 0.9574, "ms": {"numbers": 1.97, "nli": 986.3, "hhem": 321.2}, "hhem_revision": null, "hhem": 0.8652}
+{"id": "n156", "numbers": true, "why": "no numbers to check", "nli": 0.0039, "nli_whole": 0.0039, "ms": {"numbers": 3.1, "nli": 7159.8, "hhem": 526.0}, "hhem_revision": null, "hhem": 0.9583}
+{"id": "n157", "numbers": true, "why": "2 numbers matched", "nli": 0.9887, "nli_whole": 0.0849, "ms": {"numbers": 8.83, "nli": 1621.9, "hhem": 1743.4}, "hhem_revision": null, "hhem": 0.4409}
+{"id": "n162", "numbers": false, "why": "0.17187(56)(38)[68] fm is the gradient flow scale in the source, not the omega mass", "nli": 0.0243, "nli_whole": 0.0028, "ms": {"numbers": 2.46, "nli": 4530.2, "hhem": 444.1}, "hhem_revision": null, "hhem": 0.0795}
+{"id": "n163", "numbers": false, "why": "0.17187(68) fm is the gradient flow scale in the source, not the omega mass", "nli": 0.9956, "nli_whole": 0.9956, "ms": {"numbers": 1.99, "nli": 1789.8, "hhem": 324.3}, "hhem_revision": null, "hhem": 0.4577}
+{"id": "n164", "numbers": true, "why": "1 number matched", "nli": 0.9942, "nli_whole": 0.0036, "ms": {"numbers": 2.53, "nli": 1670.6, "hhem": 1603.6}, "hhem_revision": null, "hhem": 0.911}
+{"id": "n165", "numbers": true, "why": "1 number matched", "nli": 0.0041, "nli_whole": 0.0043, "ms": {"numbers": 4.92, "nli": 5086.3, "hhem": 995.4}, "hhem_revision": null, "hhem": 0.0498}
+{"id": "n166", "numbers": true, "why": "1 number matched", "nli": 0.0008, "nli_whole": 0.0008, "ms": {"numbers": 2.62, "nli": 1029.9, "hhem": 452.9}, "hhem_revision": null, "hhem": 0.2242}
+{"id": "n167", "numbers": true, "why": "1 number matched", "nli": 0.0053, "nli_whole": 0.0015, "ms": {"numbers": 3.46, "nli": 4284.1, "hhem": 700.1}, "hhem_revision": null, "hhem": 0.1724}
+{"id": "n171", "numbers": false, "why": "2 is not in the source", "nli": 0.0007, "nli_whole": 0.0004, "ms": {"numbers": 2.52, "nli": 1342.4, "hhem": 395.0}, "hhem_revision": null, "hhem": 0.0177}
+{"id": "n172", "numbers": true, "why": "1 number matched", "nli": 0.1516, "nli_whole": 0.1516, "ms": {"numbers": 1.61, "nli": 1632.0, "hhem": 1679.6}, "hhem_revision": null, "hhem": 0.3052}
+{"id": "n173", "numbers": true, "why": "2 numbers matched", "nli": 0.9872, "nli_whole": 0.0008, "ms": {"numbers": 3.43, "nli": 2309.5, "hhem": 552.4}, "hhem_revision": null, "hhem": 0.878}
+{"id": "n174", "numbers": true, "why": "1 number matched", "nli": 0.0039, "nli_whole": 0.0039, "ms": {"numbers": 3.53, "nli": 1157.6, "hhem": 429.2}, "hhem_revision": null, "hhem": 0.2365}
+{"id": "n175", "numbers": true, "why": "1 number matched", "nli": 0.0009, "nli_whole": 0.0009, "ms": {"numbers": 2.23, "nli": 707.8, "hhem": 388.8}, "hhem_revision": null, "hhem": 0.7411}
+{"id": "n176", "numbers": true, "why": "1 number matched", "nli": 0.0024, "nli_whole": 0.0024, "ms": {"numbers": 3.06, "nli": 1473.8, "hhem": 447.9}, "hhem_revision": null, "hhem": 0.918}
+{"id": "n177", "numbers": true, "why": "1 number matched", "nli": 0.9279, "nli_whole": 0.9279, "ms": {"numbers": 1.34, "nli": 1396.8, "hhem": 692.2}, "hhem_revision": null, "hhem": 0.6626}
+{"id": "n178", "numbers": true, "why": "1 number matched", "nli": 0.9896, "nli_whole": 0.001, "ms": {"numbers": 3.08, "nli": 1347.6, "hhem": 498.5}, "hhem_revision": null, "hhem": 0.843}
+{"id": "n179", "numbers": true, "why": "1 number matched", "nli": 0.9582, "nli_whole": 0.9582, "ms": {"numbers": 2.14, "nli": 680.2, "hhem": 367.6}, "hhem_revision": null, "hhem": 0.8179}
+{"id": "n180", "numbers": true, "why": "1 number matched", "nli": 0.994, "nli_whole": 0.994, "ms": {"numbers": 2.12, "nli": 682.8, "hhem": 379.4}, "hhem_revision": null, "hhem": 0.9712}
+{"id": "n181", "numbers": true, "why": "1 number matched", "nli": 0.9955, "nli_whole": 0.0017, "ms": {"numbers": 3.07, "nli": 1384.1, "hhem": 510.5}, "hhem_revision": null, "hhem": 0.8748}
+{"id": "n182", "numbers": true, "why": "1 number matched", "nli": 0.0012, "nli_whole": 0.0006, "ms": {"numbers": 2.25, "nli": 1626.4, "hhem": 498.0}, "hhem_revision": null, "hhem": 0.1258}
+{"id": "n183", "numbers": true, "why": "1 number matched", "nli": 0.8423, "nli_whole": 0.9848, "ms": {"numbers": 4.76, "nli": 3196.0, "hhem": 848.2}, "hhem_revision": null, "hhem": 0.4323}
+{"id": "n184", "numbers": true, "why": "2 numbers matched", "nli": 0.976, "nli_whole": 0.0742, "ms": {"numbers": 3.56, "nli": 2584.8, "hhem": 1374.7}, "hhem_revision": null, "hhem": 0.4321}
+{"id": "n185", "numbers": true, "why": "1 number matched", "nli": 0.9656, "nli_whole": 0.0197, "ms": {"numbers": 4.69, "nli": 2657.7, "hhem": 909.0}, "hhem_revision": null, "hhem": 0.3675}
+{"id": "n186", "numbers": true, "why": "1 number matched", "nli": 0.7201, "nli_whole": 0.0157, "ms": {"numbers": 4.53, "nli": 2642.4, "hhem": 902.1}, "hhem_revision": null, "hhem": 0.5642}
+{"id": "n187", "numbers": true, "why": "2 numbers matched", "nli": 0.9942, "nli_whole": 0.9942, "ms": {"numbers": 3.35, "nli": 1507.0, "hhem": 577.4}, "hhem_revision": null, "hhem": 0.8669}
+{"id": "n194", "numbers": true, "why": "1 number matched", "nli": 0.9953, "nli_whole": 0.9934, "ms": {"numbers": 2.21, "nli": 660.1, "hhem": 372.7}, "hhem_revision": null, "hhem": 0.799}
+{"id": "n195", "numbers": true, "why": "2 numbers matched", "nli": 0.4172, "nli_whole": 0.0073, "ms": {"numbers": 11.42, "nli": 11338.8, "hhem": 2691.8}, "hhem_revision": null, "hhem": 0.502}
+{"id": "n196", "numbers": true, "why": "2 numbers matched", "nli": 0.0614, "nli_whole": 0.0614, "ms": {"numbers": 2.6, "nli": 2043.8, "hhem": 426.9}, "hhem_revision": null, "hhem": 0.1024}
+{"id": "n197", "numbers": false, "why": "2 GeV is not in the source", "nli": 0.3275, "nli_whole": 0.3275, "ms": {"numbers": 4.81, "nli": 1626.4, "hhem": 784.5}, "hhem_revision": null, "hhem": 0.063}
+{"id": "n198", "numbers": true, "why": "2 numbers matched", "nli": 0.9787, "nli_whole": 0.9787, "ms": {"numbers": 1.68, "nli": 1027.2, "hhem": 373.9}, "hhem_revision": null, "hhem": 0.8577}
+{"id": "n199", "numbers": true, "why": "1 number matched", "nli": 0.0067, "nli_whole": 0.0024, "ms": {"numbers": 3.56, "nli": 2425.6, "hhem": 497.2}, "hhem_revision": null, "hhem": 0.9322}
+{"id": "n200", "numbers": true, "why": "2 numbers matched", "nli": 0.0069, "nli_whole": 0.0009, "ms": {"numbers": 2.85, "nli": 1193.4, "hhem": 427.2}, "hhem_revision": null, "hhem": 0.3806}
+{"id": "n201", "numbers": true, "why": "1 number matched", "nli": 0.998, "nli_whole": 0.9804, "ms": {"numbers": 2.47, "nli": 2085.1, "hhem": 386.8}, "hhem_revision": null, "hhem": 0.9323}
+{"id": "n202", "numbers": true, "why": "1 number matched", "nli": 0.9793, "nli_whole": 0.0005, "ms": {"numbers": 2.57, "nli": 2272.6, "hhem": 422.4}, "hhem_revision": null, "hhem": 0.8634}
+{"id": "n203", "numbers": true, "why": "1 number matched", "nli": 0.0231, "nli_whole": 0.0231, "ms": {"numbers": 1.1, "nli": 579.4, "hhem": 287.0}, "hhem_revision": null, "hhem": 0.2509}
+{"id": "n204", "numbers": true, "why": "no numbers to check", "nli": 0.0009, "nli_whole": 0.0003, "ms": {"numbers": 2.12, "nli": 3908.4, "hhem": 435.5}, "hhem_revision": null, "hhem": 0.8463}
+{"id": "n205", "numbers": true, "why": "no numbers to check", "nli": 0.0028, "nli_whole": 0.0013, "ms": {"numbers": 2.09, "nli": 3511.9, "hhem": 409.7}, "hhem_revision": null, "hhem": 0.3352}
+{"id": "n206", "numbers": true, "why": "1 number matched", "nli": 0.5303, "nli_whole": 0.0003, "ms": {"numbers": 5.35, "nli": 5067.3, "hhem": 1041.8}, "hhem_revision": null, "hhem": 0.935}
+{"id": "n207", "numbers": true, "why": "1 number matched", "nli": 0.0612, "nli_whole": 0.0004, "ms": {"numbers": 5.35, "nli": 5157.6, "hhem": 1056.4}, "hhem_revision": null, "hhem": 0.9222}
+{"id": "n208", "numbers": true, "why": "1 number matched", "nli": 0.9953, "nli_whole": 0.0013, "ms": {"numbers": 4.25, "nli": 1898.2, "hhem": 671.8}, "hhem_revision": null, "hhem": 0.8448}
+{"id": "n209", "numbers": true, "why": "2 numbers matched", "nli": 0.1038, "nli_whole": 0.1038, "ms": {"numbers": 3.19, "nli": 3305.1, "hhem": 571.0}, "hhem_revision": null, "hhem": 0.0473}
+{"id": "n210", "numbers": true, "why": "1 number matched", "nli": 0.9886, "nli_whole": 0.0036, "ms": {"numbers": 9.31, "nli": 4090.4, "hhem": 1990.6}, "hhem_revision": null, "hhem": 0.7249}
+{"id": "n212", "numbers": true, "why": "4 numbers matched", "nli": 0.0004, "nli_whole": 0.0002, "ms": {"numbers": 1.99, "nli": 833.8, "hhem": 336.6}, "hhem_revision": null, "hhem": 0.5353}
+{"id": "n213", "numbers": true, "why": "1 number matched", "nli": 0.9963, "nli_whole": 0.8801, "ms": {"numbers": 1.36, "nli": 529.3, "hhem": 282.2}, "hhem_revision": null, "hhem": 0.9672}
+{"id": "n215", "numbers": true, "why": "1 number matched", "nli": 0.9835, "nli_whole": 0.9774, "ms": {"numbers": 6.15, "nli": 2449.8, "hhem": 1140.4}, "hhem_revision": null, "hhem": 0.809}
+{"id": "n216", "numbers": true, "why": "1 number matched", "nli": 0.7815, "nli_whole": 0.9916, "ms": {"numbers": 6.19, "nli": 2529.2, "hhem": 1134.6}, "hhem_revision": null, "hhem": 0.8789}
+{"id": "n217", "numbers": true, "why": "1 number matched", "nli": 0.9501, "nli_whole": 0.9846, "ms": {"numbers": 6.14, "nli": 2486.0, "hhem": 1115.3}, "hhem_revision": null, "hhem": 0.8916}
+{"id": "n218", "numbers": true, "why": "1 number matched", "nli": 0.0124, "nli_whole": 0.0029, "ms": {"numbers": 7.01, "nli": 5575.1, "hhem": 1570.2}, "hhem_revision": null, "hhem": 0.7003}
+{"id": "n219", "numbers": true, "why": "1 number matched", "nli": 0.9977, "nli_whole": 0.9856, "ms": {"numbers": 2.49, "nli": 1969.3, "hhem": 433.6}, "hhem_revision": null, "hhem": 0.9617}
+{"id": "n220", "numbers": true, "why": "2 numbers matched", "nli": 0.9958, "nli_whole": 0.4314, "ms": {"numbers": 2.9, "nli": 1418.0, "hhem": 437.6}, "hhem_revision": null, "hhem": 0.9172}
+{"id": "n221", "numbers": true, "why": "3 numbers matched", "nli": 0.9976, "nli_whole": 0.0002, "ms": {"numbers": 3.37, "nli": 1818.2, "hhem": 496.7}, "hhem_revision": null, "hhem": 0.9232}
+{"id": "n224", "numbers": true, "why": "no numbers to check", "nli": 0.9803, "nli_whole": 0.0015, "ms": {"numbers": 2.19, "nli": 2948.0, "hhem": 450.3}, "hhem_revision": null, "hhem": 0.7893}
+{"id": "n225", "numbers": true, "why": "1 number matched", "nli": 0.9947, "nli_whole": 0.001, "ms": {"numbers": 2.35, "nli": 1454.1, "hhem": 463.2}, "hhem_revision": null, "hhem": 0.979}
+{"id": "n226", "numbers": true, "why": "1 number matched", "nli": 0.997, "nli_whole": 0.4359, "ms": {"numbers": 2.38, "nli": 1462.4, "hhem": 458.5}, "hhem_revision": null, "hhem": 0.9302}
+{"id": "n227", "numbers": true, "why": "no numbers to check", "nli": 0.9926, "nli_whole": 0.0013, "ms": {"numbers": 2.27, "nli": 3266.0, "hhem": 483.8}, "hhem_revision": null, "hhem": 0.7841}
+{"id": "n228", "numbers": true, "why": "no numbers to check", "nli": 0.9983, "nli_whole": 0.997, "ms": {"numbers": 2.22, "nli": 3060.3, "hhem": 454.4}, "hhem_revision": null, "hhem": 0.9852}
+{"id": "n229", "numbers": true, "why": "2 numbers matched", "nli": 0.873, "nli_whole": 0.0055, "ms": {"numbers": 2.12, "nli": 835.3, "hhem": 482.1}, "hhem_revision": null, "hhem": 0.6193}
+{"id": "n230", "numbers": true, "why": "1 number matched", "nli": 0.4604, "nli_whole": 0.0008, "ms": {"numbers": 6.02, "nli": 3729.6, "hhem": 1218.7}, "hhem_revision": null, "hhem": 0.9574}
+{"id": "n231", "numbers": true, "why": "1 number matched", "nli": 0.0043, "nli_whole": 0.0011, "ms": {"numbers": 6.08, "nli": 2820.9, "hhem": 1211.6}, "hhem_revision": null, "hhem": 0.9532}
+{"id": "n232", "numbers": true, "why": "no numbers to check", "nli": 0.9893, "nli_whole": 0.0017, "ms": {"numbers": 2.87, "nli": 6875.2, "hhem": 510.5}, "hhem_revision": null, "hhem": 0.9604}
+{"id": "n233", "numbers": true, "why": "1 number matched", "nli": 0.9824, "nli_whole": 0.0078, "ms": {"numbers": 2.33, "nli": 1703.7, "hhem": 485.7}, "hhem_revision": null, "hhem": 0.6052}
+{"id": "n234", "numbers": true, "why": "2 numbers matched", "nli": 0.6715, "nli_whole": 0.9682, "ms": {"numbers": 3.7, "nli": 2659.2, "hhem": 637.5}, "hhem_revision": null, "hhem": 0.963}
+{"id": "n238", "numbers": true, "why": "1 number matched", "nli": 0.9969, "nli_whole": 0.1415, "ms": {"numbers": 2.36, "nli": 1437.6, "hhem": 419.6}, "hhem_revision": null, "hhem": 0.9281}
+{"id": "n239", "numbers": true, "why": "1 number matched", "nli": 0.9931, "nli_whole": 0.9931, "ms": {"numbers": 2.06, "nli": 590.6, "hhem": 295.1}, "hhem_revision": null, "hhem": 0.9505}
+{"id": "n240", "numbers": true, "why": "1 number matched", "nli": 0.0639, "nli_whole": 0.0114, "ms": {"numbers": 9.12, "nli": 8053.8, "hhem": 2651.0}, "hhem_revision": null, "hhem": 0.1191}
+{"id": "n241", "numbers": true, "why": "2 numbers matched", "nli": 0.0021, "nli_whole": 0.001, "ms": {"numbers": 1.87, "nli": 469.4, "hhem": 309.5}, "hhem_revision": null, "hhem": 0.108}
+{"id": "n244", "numbers": false, "why": "2 is not in the source", "nli": 0.0071, "nli_whole": 0.0009, "ms": {"numbers": 2.47, "nli": 1338.9, "hhem": 416.3}, "hhem_revision": null, "hhem": 0.0101}
+{"id": "n245", "numbers": true, "why": "2 numbers matched", "nli": 0.0022, "nli_whole": 0.0003, "ms": {"numbers": 3.0, "nli": 1618.8, "hhem": 502.5}, "hhem_revision": null, "hhem": 0.4549}
+{"id": "n246", "numbers": true, "why": "1 number matched", "nli": 0.0048, "nli_whole": 0.003, "ms": {"numbers": 3.61, "nli": 2405.8, "hhem": 627.5}, "hhem_revision": null, "hhem": 0.8351}
+{"id": "n247", "numbers": true, "why": "1 number matched", "nli": 0.0069, "nli_whole": 0.0004, "ms": {"numbers": 2.98, "nli": 1616.5, "hhem": 483.6}, "hhem_revision": null, "hhem": 0.2744}
+{"id": "n248", "numbers": true, "why": "12 numbers matched", "nli": 0.1146, "nli_whole": 0.1146, "ms": {"numbers": 5.04, "nli": 3613.9, "hhem": 606.3}, "hhem_revision": null, "hhem": 0.8805}
+{"id": "n249", "numbers": true, "why": "1 number matched", "nli": 0.039, "nli_whole": 0.0144, "ms": {"numbers": 1.63, "nli": 414.8, "hhem": 238.5}, "hhem_revision": null, "hhem": 0.677}
+{"id": "n250", "numbers": true, "why": "1 number matched", "nli": 0.0032, "nli_whole": 0.0005, "ms": {"numbers": 2.3, "nli": 1743.7, "hhem": 531.7}, "hhem_revision": null, "hhem": 0.1465}
+{"id": "n251", "numbers": true, "why": "1 number matched", "nli": 0.9645, "nli_whole": 0.9785, "ms": {"numbers": 4.72, "nli": 3389.7, "hhem": 847.6}, "hhem_revision": null, "hhem": 0.4698}
+{"id": "n252", "numbers": true, "why": "2 numbers matched", "nli": 0.1761, "nli_whole": 0.0072, "ms": {"numbers": 2.19, "nli": 1268.7, "hhem": 650.0}, "hhem_revision": null, "hhem": 0.4917}
+{"id": "n257", "numbers": true, "why": "1 number matched", "nli": 0.994, "nli_whole": 0.9922, "ms": {"numbers": 2.18, "nli": 674.7, "hhem": 391.7}, "hhem_revision": null, "hhem": 0.6815}
+{"id": "n258", "numbers": true, "why": "3 numbers matched", "nli": 0.3423, "nli_whole": 0.0066, "ms": {"numbers": 14.09, "nli": 7246.0, "hhem": 1814.2}, "hhem_revision": null, "hhem": 0.4541}
+{"id": "n259", "numbers": false, "why": "2 GeV is not in the source; 2GeV is not in the source", "nli": 0.0723, "nli_whole": 0.0723, "ms": {"numbers": 5.07, "nli": 1666.4, "hhem": 792.1}, "hhem_revision": null, "hhem": 0.127}
+{"id": "n260", "numbers": true, "why": "3 numbers matched", "nli": 0.048, "nli_whole": 0.0981, "ms": {"numbers": 6.23, "nli": 8549.9, "hhem": 1096.3}, "hhem_revision": null, "hhem": 0.9305}
+{"id": "n261", "numbers": true, "why": "1 number matched", "nli": 0.991, "nli_whole": 0.8709, "ms": {"numbers": 1.2, "nli": 513.5, "hhem": 233.7}, "hhem_revision": null, "hhem": 0.9714}
+{"id": "n262", "numbers": true, "why": "1 number matched", "nli": 0.0354, "nli_whole": 0.0267, "ms": {"numbers": 2.55, "nli": 1725.0, "hhem": 593.8}, "hhem_revision": null, "hhem": 0.1328}
+{"id": "n263", "numbers": true, "why": "1 number matched", "nli": 0.0028, "nli_whole": 0.001, "ms": {"numbers": 3.81, "nli": 1530.2, "hhem": 472.3}, "hhem_revision": null, "hhem": 0.442}
+{"id": "n264", "numbers": true, "why": "1 number matched", "nli": 0.9942, "nli_whole": 0.1123, "ms": {"numbers": 5.24, "nli": 4996.7, "hhem": 1012.3}, "hhem_revision": null, "hhem": 0.9346}
+{"id": "n265", "numbers": true, "why": "1 number matched", "nli": 0.9903, "nli_whole": 0.0857, "ms": {"numbers": 5.23, "nli": 4945.9, "hhem": 1007.4}, "hhem_revision": null, "hhem": 0.9365}
+{"id": "n266", "numbers": true, "why": "1 number matched", "nli": 0.0005, "nli_whole": 0.0005, "ms": {"numbers": 0.73, "nli": 208.1, "hhem": 184.5}, "hhem_revision": null, "hhem": 0.0736}
+{"id": "n267", "numbers": true, "why": "1 number matched", "nli": 0.9956, "nli_whole": 0.0027, "ms": {"numbers": 6.48, "nli": 2502.6, "hhem": 1202.3}, "hhem_revision": null, "hhem": 0.7914}
+{"id": "n268", "numbers": true, "why": "2 numbers matched", "nli": 0.065, "nli_whole": 0.065, "ms": {"numbers": 3.07, "nli": 3122.1, "hhem": 535.2}, "hhem_revision": null, "hhem": 0.1119}
+{"id": "n269", "numbers": true, "why": "1 number matched", "nli": 0.9963, "nli_whole": 0.9931, "ms": {"numbers": 2.1, "nli": 1899.9, "hhem": 383.8}, "hhem_revision": null, "hhem": 0.6024}
+{"id": "n270", "numbers": true, "why": "1 number matched", "nli": 0.4725, "nli_whole": 0.0054, "ms": {"numbers": 7.26, "nli": 3470.1, "hhem": 1490.1}, "hhem_revision": null, "hhem": 0.8827}
+{"id": "n271", "numbers": true, "why": "4 numbers matched", "nli": 0.0051, "nli_whole": 0.0011, "ms": {"numbers": 7.67, "nli": 3186.8, "hhem": 696.2}, "hhem_revision": null, "hhem": 0.7777}
+{"id": "n272", "numbers": true, "why": "5 numbers matched", "nli": 0.2847, "nli_whole": 0.0026, "ms": {"numbers": 4.3, "nli": 2997.8, "hhem": 876.1}, "hhem_revision": null, "hhem": 0.913}
+{"id": "n274", "numbers": true, "why": "1 number matched", "nli": 0.9835, "nli_whole": 0.7171, "ms": {"numbers": 4.51, "nli": 2032.1, "hhem": 719.0}, "hhem_revision": null, "hhem": 0.8404}
+{"id": "n275", "numbers": true, "why": "1 number matched", "nli": 0.7815, "nli_whole": 0.9414, "ms": {"numbers": 4.54, "nli": 2114.5, "hhem": 719.6}, "hhem_revision": null, "hhem": 0.8742}
+{"id": "n276", "numbers": true, "why": "1 number matched", "nli": 0.9501, "nli_whole": 0.3406, "ms": {"numbers": 4.53, "nli": 2076.5, "hhem": 723.3}, "hhem_revision": null, "hhem": 0.9035}
+{"id": "n277", "numbers": true, "why": "1 number matched", "nli": 0.0066, "nli_whole": 0.0031, "ms": {"numbers": 8.6, "nli": 6178.4, "hhem": 2084.0}, "hhem_revision": null, "hhem": 0.6983}
+{"id": "n278", "numbers": true, "why": "1 number matched", "nli": 0.9978, "nli_whole": 0.9931, "ms": {"numbers": 4.81, "nli": 4573.1, "hhem": 836.0}, "hhem_revision": null, "hhem": 0.955}
+{"id": "n279", "numbers": true, "why": "3 numbers matched", "nli": 0.9942, "nli_whole": 0.9862, "ms": {"numbers": 5.48, "nli": 2318.4, "hhem": 899.7}, "hhem_revision": null, "hhem": 0.9505}
+{"id": "n281", "numbers": true, "why": "no numbers to check", "nli": 0.998, "nli_whole": 0.9912, "ms": {"numbers": 2.26, "nli": 3241.8, "hhem": 477.4}, "hhem_revision": null, "hhem": 0.9422}
+{"id": "n282", "numbers": true, "why": "1 number matched", "nli": 0.9971, "nli_whole": 0.0055, "ms": {"numbers": 4.8, "nli": 2973.5, "hhem": 840.1}, "hhem_revision": null, "hhem": 0.9775}
+{"id": "n283", "numbers": true, "why": "no numbers to check", "nli": 0.9985, "nli_whole": 0.9897, "ms": {"numbers": 3.17, "nli": 6996.5, "hhem": 669.7}, "hhem_revision": null, "hhem": 0.9744}
+{"id": "n284", "numbers": true, "why": "no numbers to check", "nli": 0.9977, "nli_whole": 0.9961, "ms": {"numbers": 2.19, "nli": 3018.7, "hhem": 454.8}, "hhem_revision": null, "hhem": 0.9849}
+{"id": "n285", "numbers": true, "why": "1 number matched", "nli": 0.0072, "nli_whole": 0.0029, "ms": {"numbers": 8.6, "nli": 3438.3, "hhem": 2111.5}, "hhem_revision": null, "hhem": 0.9064}
+{"id": "n286", "numbers": true, "why": "1 number matched", "nli": 0.9895, "nli_whole": 0.9869, "ms": {"numbers": 7.16, "nli": 3374.7, "hhem": 1607.2}, "hhem_revision": null, "hhem": 0.9565}
+{"id": "n287", "numbers": true, "why": "2 numbers matched", "nli": 0.9828, "nli_whole": 0.2626, "ms": {"numbers": 8.92, "nli": 1686.6, "hhem": 1730.6}, "hhem_revision": null, "hhem": 0.4721}
+{"id": "n288", "numbers": true, "why": "2 numbers matched", "nli": 0.3655, "nli_whole": 0.0856, "ms": {"numbers": 8.15, "nli": 5434.6, "hhem": 1793.4}, "hhem_revision": null, "hhem": 0.8589}
