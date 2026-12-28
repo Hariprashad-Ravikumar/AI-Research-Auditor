@@ -106,6 +106,9 @@ def _segments(node: Tag, segs: list[Segment] | None = None) -> list[Segment]:
             continue
         if "ltx_tabular" in cls:
             continue
+        if ch.name in ("sup", "sub") and re.fullmatch(r"[-−+]?\d{1,2}", ch.get_text(strip=True)):
+            _push(segs, {"sup": "^", "sub": "_"}[ch.name] + ch.get_text(strip=True))
+            continue
         _segments(ch, segs)
         if ch.name in ("p", "li", "div"):
             _push(segs, " ")

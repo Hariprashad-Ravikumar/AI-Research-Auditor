@@ -118,6 +118,9 @@ def test_tension():
         (r"1.23\pm 0.05\times 10^{-26}\,e\cdot\text{cm}", "1.23 ± 0.05 × 10^-26 e·cm"),
         (r"M_{\pi}\approx 135~\text{MeV}", "M_π ≈ 135 MeV"),
         (r"\frac{1}{2}", "1/2"),
+        (r"\phantom{-}0.781(22)", "0.781(22)"),
+        (r"3.363(71)\penalty 10000\ \mathrm{MeV}", "3.363(71) MeV"),
+        (r"\begin{matrix}1.2\\ 1.3\end{matrix}", "1.2 1.3"),
         (r"\left\langle r_{E}^{2}\right\rangle", "⟨r_E^2⟩"),
     ],
 )

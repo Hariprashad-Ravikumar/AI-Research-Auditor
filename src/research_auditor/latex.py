@@ -90,7 +90,17 @@ _SYMBOLS = {
     "chi^2": "χ²",
     "percent": "%",
 }
-_SPACES = {",", ";", ":", "!", " ", "quad", "qquad", "enspace", "thinspace", "hspace"}
+_SPACES = {
+    ",",
+    ";",
+    ":",
+    "!",
+    " ",
+    "quad",
+    "qquad",
+    "enspace",
+    "thinspace",
+}
 _WRAPPERS = {
     "mathrm",
     "text",
@@ -153,10 +163,10 @@ _DROP = {
     "middle",
     "nonumber",
     "notag",
-    "phantom",
     "strut",
     "hfill",
 }
+_INVISIBLE = {"phantom", "hphantom", "vphantom", "label", "ref", "hspace", "vspace", "color"}
 _TOKEN = re.compile(r"\\([A-Za-z]+|.)|([{}^_&~])|(\s+)|([^\\{}^_&~\s])", re.S)
 
 
@@ -224,6 +234,9 @@ class _Reader:
             return " " if val != "!" else ""
         if val in ("\\", "newline"):
             return " "
+        if val in _INVISIBLE:  # \\phantom{-} aligns a column. Reading it would flip a sign.
+            self.group()
+            return ""
         if val in _WRAPPERS:
             return ""
         if val in _DROP:
@@ -236,6 +249,8 @@ class _Reader:
 def to_text(src: str) -> str:
     """Linearise LaTeX math."""
     src = src.replace("\\displaystyle", "").replace("%\n", "")
+    src = re.sub(r"\\(?:penalty\s*-?\d+|[hvm]skip\s*-?[\d.]+\s*(?:pt|em|ex|mu|cm)(?:\s*plus\s*[\d.]+\w+)?)", " ", src)
+    src = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}(?:\[[^\]]*\])?", " ", src)
     out = _Reader(src).run()
     out = re.sub(r"\s+", " ", out)
     out = re.sub(r"([(⟨])\s+", r"\1", out)
