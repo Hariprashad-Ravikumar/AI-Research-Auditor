@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 # Used while the prompts, gates and thresholds were being worked out. Headline results leave them out.
-DEV = frozenset("L01 L08 L12 B01 B07 B13 M01 M03 M07 U01 U08 U14".split())
+DEV = frozenset(["L01", "L08", "L12", "B01", "B07", "B13", "M01", "M03", "M07", "U01", "U08", "U14"])
 
 
 def holders(item: dict, passages) -> list[str]:
