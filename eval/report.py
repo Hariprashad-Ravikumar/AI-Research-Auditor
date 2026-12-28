@@ -59,11 +59,12 @@ def claims(summary: dict[str, Any]) -> str:
         if v not in syn:
             continue
         a, b, ms = syn[v], nat.get(v), syn[v]["ms_median"]
+        time = f"{ms:.0f} ms" if ms and ms < 1000 else f"{ms / 1000:.1f} s" if ms else ""
         if v == "numbers+nli":
-            ms = None
+            time = "2 ms or 1.1 s"  # one of the two checks runs, see the rows around it
         rows.append([label, share(*a["true_kept"]), share(*a["false_caught"]),
                      share(*b["true_kept"]) if b else "", share(*b["false_caught"]) if b else "",
-                     "" if ms is None else f"{ms:.0f} ms" if ms < 1000 else f"{ms / 1000:.1f} s"])  # fmt: skip
+                     time])  # fmt: skip
     head = ["Check", "Edited claims: true kept", "false caught", "Model-written: true kept", "false caught", "Time each"]
     return table(head, rows)
 

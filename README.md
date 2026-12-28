@@ -42,7 +42,7 @@ The number gate can be tested on its own. "Edited claims" are 457 sentences from
 | Check | Edited claims: true kept | false caught | Model-written: true kept | false caught | Time each |
 | --- | --- | --- | --- | --- | --- |
 | Number gate alone | 167 of 170 | 227 of 287 | 197 of 200 | 5 of 14 | 2 ms |
-| Number gate, plus entailment for sentences without a measurement (used here) | 165 of 170 | 248 of 287 | 195 of 200 | 6 of 14 |  |
+| Number gate, plus entailment for sentences without a measurement (used here) | 165 of 170 | 248 of 287 | 195 of 200 | 6 of 14 | 2 ms or 1.1 s |
 | Entailment (DeBERTa NLI, best passage window) | 124 of 170 | 185 of 287 | 131 of 200 | 11 of 14 | 1.1 s |
 | Vectara HHEM-2.1 | 136 of 170 | 62 of 287 | 153 of 200 | 11 of 14 | 436 ms |
 | Gemma 4 E4B as judge | 132 of 170 | 275 of 287 | 192 of 200 | 4 of 14 | 10.1 s |
