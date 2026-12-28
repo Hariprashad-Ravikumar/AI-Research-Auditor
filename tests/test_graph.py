@@ -72,7 +72,7 @@ def test_second_look_finds_what_the_first_missed():
         Draft=[{"claims": [axial], "missing": ""}, {"claims": [tensor], "missing": ""}],
         Coverage=[{"answered": False, "missing": "the twisted mass tensor charge"}, YES],
     )
-    out = auditor(llm, keep=1).ask("What is the isovector axial charge, and the twisted mass one for tensor?")
+    out = auditor(llm, keep=1, max_looks=1).ask("What is the isovector axial charge, and the twisted mass one for tensor?")
     assert out["status"] == "answered" and [c["text"] for c in out["claims"]] == [axial["text"], tensor["text"]]
     second = [m for name, m in llm.seen if name == "Draft"][1][-1]["content"]
     assert "Already established" in second and '"P2"' in second and '"P1"' not in second
@@ -80,7 +80,7 @@ def test_second_look_finds_what_the_first_missed():
 
 def test_second_look_happens_once_and_can_still_refuse():
     llm = ScriptedLLM(Draft=[{"claims": [], "missing": "the scalar charge"}])
-    out = auditor(llm, keep=1).ask("What is the isovector scalar charge?")
+    out = auditor(llm, keep=1, max_looks=1).ask("What is the isovector scalar charge?")
     steps = [e["step"] for e in out["trace"]]
     assert steps.count("look_again") == 1 and steps.count("draft") == 2
     assert out["status"] == "refused" and out["missing"] == "the scalar charge"

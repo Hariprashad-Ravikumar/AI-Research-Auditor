@@ -25,7 +25,7 @@ SYSTEMS = {
     "plain": Config(grade=False, **OFF),
     "rerank": Config(**OFF),
     "loop": Config(),
-    "loop-one-look": Config(max_looks=0),
+    "loop-second-look": Config(max_looks=1),
     "loop-no-numbers": Config(numbers=False),
     "loop-no-entailment": Config(entailment=False),
     "loop-no-cover": Config(cover=False),
@@ -52,7 +52,7 @@ def main() -> None:
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
     ap.add_argument("--only", default="", help="dev, test or comma-separated question ids")
-    ap.add_argument("--set", default="questions", help="questions or injection")
+    ap.add_argument("--set", default="questions", help="questions, final or injection")
     ap.add_argument("--trial", action="store_true", help="the workflow keeps the output out of the repository")
     args = ap.parse_args()
     raw = ROOT / "eval/results/raw"

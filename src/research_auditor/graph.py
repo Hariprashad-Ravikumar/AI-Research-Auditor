@@ -34,7 +34,9 @@ from .tools import Tools
 class Config:
     max_rewrites: int = 2
     max_repairs: int = 2
-    max_looks: int = 1  # further sets of passages to read when the first does not answer the question
+    # Further sets of passages to read when the first does not answer the question. Off, because the two small
+    # models in the benchmark gained one answer from it over 128 questions, for 28% and 47% more tokens.
+    max_looks: int = 0
     pool: int = 40  # passages to grade per part
     keep: int = 6  # passages the writer sees
     relevance: float = 0.05  # calibrated in eval/README.md

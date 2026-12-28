@@ -22,6 +22,7 @@ from research_auditor.quantities import compare, parse
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "eval/results/raw"
 FIRST = ROOT / "eval/results/first_run"  # the agent as first built, and with parts switched off
+DEVELOPMENT = ROOT / "eval/results/development"  # a second look at the papers before refusing
 SECOND = ROOT / "eval/results/second_run"  # after fixing the bugs that reading those outputs turned up
 Row = dict[str, Any]
 
@@ -139,7 +140,7 @@ def paired(a: dict[str, Row], b: dict[str, Row]) -> Row:
 Runs = dict[str, dict[str, dict[str, Row]]]  # model -> system -> question
 
 
-def score_answers(name: str = "questions", folder: Path = RAW, first_key: bool = False) -> tuple[Row, Runs]:
+def score_answers(name: str, folder: Path = RAW, first_key: bool = False) -> tuple[Row, Runs]:
     """Tables for each split of a question set. `questions` has a dev and a test split, `final` only one.
 
     first_key: score with the answer key as it was before the test run, without the `also` forms.
@@ -151,7 +152,8 @@ def score_answers(name: str = "questions", folder: Path = RAW, first_key: bool =
     runs: dict[str, dict[str, dict[str, Row]]] = defaultdict(lambda: defaultdict(dict))
     for r in read(f"{name}-*.jsonl", folder):
         r["outcome"] = outcome(questions[r["id"]], r)
-        runs[r["model"]][r["system"]][r["id"]] = r
+        system = "loop-second-look" if folder == DEVELOPMENT else r["system"]  # it was the default then
+        runs[r["model"]][system][r["id"]] = r
     tables: Row = {}
     for split in ("final",) if name == "final" else ("test", "dev"):
         ids = {i for i, q in questions.items() if q["split"] == split}
@@ -331,13 +333,13 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
 
 def main() -> None:
     final, runs = score_answers("final")
-    dev, dev_runs = score_answers()
-    first, _ = score_answers(folder=FIRST)
-    second, second_runs = score_answers(folder=SECOND)
-    first_key, _ = score_answers(folder=FIRST, first_key=True)
-    for m in dev_runs:  # for the viewer: the agent as it is now, next to plain RAG on the same questions
-        runs[m]["plain"].update(second_runs[m]["plain"])
-        runs[m]["loop"].update(dev_runs[m]["loop"])
+    dev, _ = score_answers("questions", DEVELOPMENT)
+    first, _ = score_answers("questions", FIRST)
+    second, second_runs = score_answers("questions", SECOND)
+    first_key, _ = score_answers("questions", FIRST, first_key=True)
+    for m in second_runs:  # the viewer shows the earlier questions too
+        for system in ("plain", "loop"):
+            runs[m][system].update(second_runs[m][system])
     synthetic, natural = score_claims("synthetic"), score_claims("natural")
     for s in (synthetic, natural):
         s.pop("_rows", None)
