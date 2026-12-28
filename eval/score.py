@@ -14,8 +14,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from research_auditor.gates import Thresholds, number_gate
-from research_auditor.graph import NO_ANSWER
+from research_auditor.gates import ClaimReport, Thresholds, number_gate
+from research_auditor.graph import NO_ANSWER, _agreement
 from research_auditor.ingest.arxiv import load
 from research_auditor.quantities import compare, parse
 
@@ -301,6 +301,9 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
                      if k not in ("sent", "passages")}
                     for e in r["trace"]
                 ]  # fmt: skip
+                # Plain arithmetic, so use the version in this commit.
+                shown = [ClaimReport(c["text"], c["cites"]) for c in r["claims"]]
+                keep["agreement"] = _agreement(shown) if r["status"] == "answered" else []
                 both[s] = keep
                 for c in r["claims"] + r["removed"]:
                     used |= {i for i in c["cites"] if i in passages}

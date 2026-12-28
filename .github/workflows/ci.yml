@@ -16,3 +16,21 @@ jobs:
       - run: uv run ruff check .
       - run: uv run mypy
       - run: uv run pytest -q
+  # What the README promises to a stranger: a clone opens the recorded runs with no key and no model.
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.12" }
+      - name: README commands
+        run: |
+          uv run research-auditor compare "41.9(8.1) MeV" "61(6) MeV"
+          ! uv run research-auditor check "The axial charge is 1.246(11)" "We find g_A = 1.246(28)."
+          uv run research-auditor serve & sleep 5
+          curl -sf --retry 5 --retry-connrefused localhost:8765/data/runs.json | jq -e '.questions | length == 64'
+      - name: Docker
+        run: |
+          kill %1 2>/dev/null || pkill -f research-auditor || true
+          docker compose up -d --build viewer
+          curl -sf --retry 10 --retry-all-errors --retry-delay 1 localhost:8765/ | grep -q "Research Auditor"

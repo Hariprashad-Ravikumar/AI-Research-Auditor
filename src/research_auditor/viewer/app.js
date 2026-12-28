@@ -24,6 +24,7 @@ function rich(text) {
   const out = [];
   const re = /([_^])(\{[^{}]*\}|[-+]?[\p{L}\p{N}]+)/gu;
   let i = 0, m;
+  text = text.replaceAll("\\%", "%");
   while ((m = re.exec(text))) {
     out.push(text.slice(i, m.index), el(m[1] === "_" ? "sub" : "sup", {}, m[2].replace(/^\{|\}$/g, "")));
     i = re.lastIndex;
@@ -131,7 +132,7 @@ function claimBox(c, i, verdicts) {
       if (innerWidth <= 1080) $("#source").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     } }, name);
   });
-  const checks = verdicts ? c.checks.map((k) => el("span", { class: k.ok ? "ok" : "no" }, el("b", {}, `${k.ok ? "✓" : "✗"} ${k.gate}`), ` ${k.ok ? "" : k.detail}`)) : [];
+  const checks = verdicts ? c.checks.map((k) => el("span", { class: k.ok ? "ok" : "no" }, el("b", {}, `${k.ok ? "✓" : "✗"} ${k.gate}`), ` ${k.ok ? "" : k.detail.replace(/^entailment /, "")}`)) : [];
   return el("div", { class: `claim${verdicts && !c.ok ? " removed" : ""}` }, el("p", {}, rich(c.text), ...cites),
     checks.length ? el("div", { class: "checks" }, checks) : null, verdicts ? (c.numbers || []).map(bars) : null);
 }
@@ -160,7 +161,7 @@ function runSection(title, run, gates) {
   if (run.status === "refused") s.append(el("p", { class: "refusal" }, gates ? "No verified answer. " : "No answer given. ", run.missing ? `Missing: ${run.missing}` : ""));
   if (run.status === "refused" && gates && run.claims.length) s.append(el("p", { class: "soft" }, "These sentences passed the checks but were judged not to answer the question:"));
   s.append(...run.claims.map((c, i) => claimBox(c, i, gates)));
-  for (const a of run.agreement || []) s.append(el("p", { class: "sigma" }, `${a.a} and ${a.b} are ${a.sigma}σ apart, taking the errors as independent.`));
+  for (const a of run.agreement || []) s.append(el("p", { class: "sigma" }, rich(`${a.a} and ${a.b} are ${a.sigma}σ apart, taking the errors as independent.`)));
   if (gates && run.removed.length) s.append(el("details", { open: run.removed.length < 4 }, el("summary", {}, `${run.removed.length} sentence${run.removed.length > 1 ? "s" : ""} removed before you would see ${run.removed.length > 1 ? "them" : "it"}`), ...run.removed.map((c, i) => claimBox(c, i, true))));
   s.append(traceList(run));
   return s;
@@ -236,6 +237,7 @@ async function start() {
   state.model = data.model || models[0] || "";
   state.q = data.questions.some((q) => `#${q.id}` === location.hash) ? location.hash.slice(1) : data.start || data.questions[0]?.id;
   $("#model").replaceChildren(...models.map((m) => el("option", { value: m }, m)));
+  $("#model").value = state.model;
   $("#model").addEventListener("change", (e) => { state.model = e.target.value; list(); showQuestion(); });
   const live = await fetch("api/health").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   $("#mode").textContent = live.live ? `Live, using ${live.model}` : "Recorded benchmark runs";

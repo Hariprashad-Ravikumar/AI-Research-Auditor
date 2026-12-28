@@ -1,0 +1,19 @@
+# Brings up the whole stack with a local model and asks it one question, as a stranger would.
+name: live
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile live up -d --build
+      - run: |
+          curl -sf --retry 60 --retry-all-errors --retry-delay 5 localhost:8766/ > /dev/null
+          curl -sfN -m 1200 localhost:8766/api/ask -H 'content-type: application/json' \
+            -d '{"question": "What are the up and down quark tensor charges of the proton in Park et al.?"}' | tee out.jsonl | cut -c1-300
+          grep -q '"answer"' out.jsonl && grep -q '0.782(28)' out.jsonl
+      - if: always()
+        run: docker compose --profile live logs live | tail -20
