@@ -42,7 +42,7 @@ jobs:
         with:
           path: .cache/hf
           key: hf-${{ inputs.name }}-v1
-      - run: uv sync --all-extras
+      - run: uv sync --all-extras && rm -rf eval/results/raw  # so that the upload holds only what this job wrote
       - name: Start llama.cpp
         run: |
           mkdir -p .cache/hf

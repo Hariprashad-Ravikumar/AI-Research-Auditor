@@ -34,6 +34,7 @@ from .tools import Tools
 class Config:
     max_rewrites: int = 2
     max_repairs: int = 2
+    max_looks: int = 1  # further sets of passages to read when the first does not answer the question
     pool: int = 40  # passages to grade per part
     keep: int = 6  # passages the writer sees
     relevance: float = 0.05  # calibrated in eval/README.md
@@ -62,6 +63,7 @@ class State(TypedDict, total=False):
     dropped: list[ClaimReport]
     rewrites: int
     repairs: int
+    looks: int
     answer: dict[str, Any]
     trace: list[dict[str, Any]]
 
@@ -197,7 +199,8 @@ class Auditor:
 
     def _pick(self, s: State) -> list[str]:
         """The passages the writer sees: the best for each part in turn, so no part is crowded out."""
-        rel, ids = s["relevance"], list(s["evidence"])
+        read = set(s.get("labels", {}).values())
+        rel, ids = s["relevance"], [i for i in s["evidence"] if i not in read]
         if self.relevance is None or not self.cfg.grade or len(s["parts"]) == 1:
             return sorted(ids, key=lambda i: -rel.get(i, 0))[: self.cfg.keep]
         lists = []
@@ -214,28 +217,33 @@ class Auditor:
     def _draft(self, s: State) -> State:
         t = _Timer()
         chosen = self._pick(s)
-        labels = {f"P{n + 1}": pid for n, pid in enumerate(chosen)}
+        before = s.get("labels", {})
+        new = {f"P{len(before) + n + 1}": pid for n, pid in enumerate(chosen)}
+        labels, kept = {**before, **new}, [r for r in s.get("reports", []) if r.ok]
         shown = "\n\n".join(
-            prompts.show(s["evidence"][pid], lab, self.titles.get(s["evidence"][pid].paper, "")) for lab, pid in labels.items()
+            prompts.show(s["evidence"][pid], lab, self.titles.get(s["evidence"][pid].paper, "")) for lab, pid in new.items()
         )
-        msgs = prompts.draft(s["question"], s["parts"], shown)
+        msgs = prompts.draft(s["question"], s["parts"], shown, [r.text for r in kept])
         try:
             got, usage = self.llm.ask(msgs, prompts.Draft)
         except LLMError as e:
             return {
                 "labels": labels,
-                "reports": [],
-                "missing": "",
+                "reports": kept,
+                "missing": s.get("missing", ""),
                 "history": msgs,
                 "trace": [*s["trace"], t.event("draft", e.usage, error=str(e))],
             }
         claims = [(clean(c.text), c.passages) for c in got.claims]
         gaps = [text for text, _ in claims if NO_ANSWER.search(text)]  # "the passages do not state it" is not a claim
-        reports = [ClaimReport(text, _ids(cites, labels)) for text, cites in claims if text and text not in gaps][:8]
+        have = {r.text for r in kept}
+        reports = [
+            ClaimReport(text, _ids(cites, labels)) for text, cites in claims if text and text not in gaps and text not in have
+        ]
         return {
             "labels": labels,
-            "reports": reports,
-            "missing": _said(got.missing) or " ".join(gaps),
+            "reports": kept + reports[:8],
+            "missing": _said(got.missing) or " ".join(gaps) or ("" if reports else s.get("missing", "")),
             "history": [*msgs, {"role": "assistant", "content": got.model_dump_json()}],
             "trace": [
                 *s["trace"],
@@ -316,7 +324,8 @@ class Auditor:
         t = _Timer()
         good = [r for r in s["reports"] if r.ok]
         missing = s.get("missing", "")
-        if not good or not self.cfg.cover:
+        asked = next((e.get("facts") for e in reversed(s["trace"]) if e["step"] == "cover"), None)
+        if not good or not self.cfg.cover or asked == len(good):  # nothing new since the last time
             return {"trace": s["trace"]}
         try:
             got, usage = self.helper.ask(
@@ -324,13 +333,36 @@ class Auditor:
             )
         except LLMError as e:
             return {"trace": [*s["trace"], t.event("cover", e.usage, error=str(e))]}
-        state: State = {"trace": [*s["trace"], t.event("cover", usage, answered=got.answered, missing=got.missing)]}
+        state: State = {
+            "trace": [*s["trace"], t.event("cover", usage, answered=got.answered, missing=got.missing, facts=len(good))]
+        }
         if not got.answered:
             state["missing"] = _said(got.missing) or missing or "the passages found do not answer the question"
             state["reports"] = s["reports"]
         else:
             state["missing"] = ""
         return state
+
+    def _look_again(self, s: State) -> State:
+        """The passages read so far do not answer the question, so search for what is missing. The next draft
+        gets the best passages it has not seen yet, and keeps the claims that already passed."""
+        t = _Timer()
+        query = f"{s['question']} {s.get('missing', '')}"[:500]
+        hits = self.tools.search(query, self.cfg.pool)
+        evidence = {**s["evidence"], **{p.id: p for p in hits}}
+        relevance = dict(s["relevance"])
+        fresh = [p for p in hits if p.id not in relevance]
+        got = self._score(s["question"], fresh) if self.relevance and self.cfg.grade and fresh else [0.0] * len(fresh)
+        relevance.update({p.id: v for p, v in zip(fresh, got, strict=True)})
+        return {
+            "evidence": evidence,
+            "relevance": relevance,
+            "looks": s.get("looks", 0) + 1,
+            "repairs": 0,
+            "dropped": [*s.get("dropped", []), *(r for r in s["reports"] if not r.ok)],
+            "reports": [r for r in s["reports"] if r.ok],
+            "trace": [*s["trace"], t.event("look_again", query=query, new=len(fresh))],
+        }
 
     def _sourced(self, r: ClaimReport) -> str:
         """The claim with the paper it cites, so the check can see whose result it is."""
@@ -373,9 +405,29 @@ class Auditor:
             return "repair"
         return "cover"
 
+    def _after_cover(self, s: State) -> str:
+        last = s["trace"][-1]
+        answered = last["step"] == "cover" and last.get("answered", True)
+        unread = len(s["evidence"]) > len(s["labels"])
+        if self.cfg.cover and not answered and unread and s.get("looks", 0) < self.cfg.max_looks:
+            return "look_again"
+        return "finish"
+
     def _build(self) -> Any:
         g = StateGraph(State)
-        for name in ("route", "plan", "retrieve", "grade", "rewrite", "draft", "verify", "repair", "cover", "finish"):
+        for name in (
+            "route",
+            "plan",
+            "retrieve",
+            "grade",
+            "rewrite",
+            "draft",
+            "verify",
+            "repair",
+            "cover",
+            "look_again",
+            "finish",
+        ):
             g.add_node(name, getattr(self, f"_{name}"))
         g.add_edge(START, "route")
         for a, b in (
@@ -385,12 +437,13 @@ class Auditor:
             ("rewrite", "retrieve"),
             ("draft", "verify"),
             ("repair", "verify"),
-            ("cover", "finish"),
+            ("look_again", "draft"),
             ("finish", END),
         ):
             g.add_edge(a, b)
         g.add_conditional_edges("grade", self._after_grade, ["rewrite", "draft"])
         g.add_conditional_edges("verify", self._after_verify, ["repair", "cover"])
+        g.add_conditional_edges("cover", self._after_cover, ["look_again", "finish"])
         return g.compile()
 
     # ---- entry points
@@ -400,7 +453,7 @@ class Auditor:
         question = question.strip()[:1000]
         if not question:
             raise ValueError("empty question")
-        limit = 12 + 2 * self.cfg.max_rewrites + 2 * self.cfg.max_repairs
+        limit = 12 + 2 * self.cfg.max_rewrites + (1 + self.cfg.max_looks) * (4 + 2 * self.cfg.max_repairs)
         for step in self.graph.stream({"question": question, "trace": []}, {"recursion_limit": limit}, stream_mode="updates"):
             yield from step.items()
 

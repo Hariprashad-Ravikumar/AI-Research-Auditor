@@ -20,11 +20,12 @@ from research_auditor.models.llm import ChatModel
 from research_auditor.pipeline import build, load_scorers, load_store
 
 ROOT = Path(__file__).resolve().parent.parent
-OFF = {"max_rewrites": 0, "max_repairs": 0, "plan": False, "cover": False}
+OFF = {"max_rewrites": 0, "max_looks": 0, "max_repairs": 0, "plan": False, "cover": False}
 SYSTEMS = {
     "plain": Config(grade=False, **OFF),
     "rerank": Config(**OFF),
     "loop": Config(),
+    "loop-one-look": Config(max_looks=0),
     "loop-no-numbers": Config(numbers=False),
     "loop-no-entailment": Config(entailment=False),
     "loop-no-cover": Config(cover=False),

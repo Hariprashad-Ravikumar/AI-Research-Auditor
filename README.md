@@ -2,13 +2,13 @@
 
 [![ci](https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor/actions/workflows/ci.yml)
 
-Ask a question about a set of physics papers. The agent looks up the passages, writes an answer, and then checks each sentence against the passage it cites. Sentences that fail are sent back or removed. If nothing survives, it says what is missing and does not guess.
+Ask a question about a set of physics papers. The agent looks up the passages, writes an answer, and checks each sentence against the passage it cites. Sentences that fail are sent back or removed. If what is left doesn't answer the question, it says what is missing and does not guess.
 
-The check that matters most here is on numbers. `1.246(28)` and `1.246(11)` are different results, 0.84 fm is not 0.84 fm², and 1.25 is not what a paper reported just because it falls inside 1.23 ± 0.05. Language models blur all of these. So do the small entailment models people use to police them. This project does that part with arithmetic.
+Numbers get their own check. `1.246(28)` and `1.246(11)` are different results, 0.84 fm is not 0.84 fm², and 1.25 is not what a paper reported just because it falls inside 1.23 ± 0.05. The small entailment models people use to police language models blur all of these. This project does that part with arithmetic.
 
-![The viewer: an audited answer on the left, and the cited table with the matching row highlighted on the right](docs/viewer.png)
+![The viewer: an audited answer in the middle, what plain RAG said below it, and the cited paragraph with the supporting sentence highlighted on the right](docs/viewer.png)
 
-<!-- RESULTS -->
+RESULTS_PROSE
 
 ## Try it
 

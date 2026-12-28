@@ -85,8 +85,10 @@ def rewrite(part: str, tried: list[str], seen: list[str]) -> list[Message]:
     ]
 
 
-def draft(question: str, parts: list[str], shown: str) -> list[Message]:
+def draft(question: str, parts: list[str], shown: str, known: list[str] | None = None) -> list[Message]:
     asks = "" if parts == [question] else "\nIt has these parts:\n" + "\n".join(f"- {p}" for p in parts)
+    if known:
+        asks += "\n\nAlready established, do not repeat:\n" + "\n".join(f"- {c}" for c in known)
     return [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"{shown}\n\nQuestion: {question}{asks}\n\nAnswer with claims from the passages."},
@@ -113,7 +115,8 @@ def coverage(question: str, claims: list[str]) -> list[Message]:
             "content": "Decide whether a list of facts answers a question. Each fact starts with the paper it was "
             "taken from. The facts must be about "
             "the same quantity, particle, collaboration and conditions that the question asks about. Related facts "
-            "are not an answer. If part of the question is unanswered, say which part.",
+            "are not an answer, but the same thing in other words or notation is. "
+            "If part of the question is unanswered, say which part.",
         },
         {"role": "user", "content": f"Question: {question}\n\nFacts:\n{listed}"},
     ]

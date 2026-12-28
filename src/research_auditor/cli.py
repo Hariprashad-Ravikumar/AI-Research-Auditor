@@ -20,6 +20,7 @@ STATUS = {
     "verify": "checking claims",
     "repair": "sending failed claims back",
     "cover": "checking that the question is answered",
+    "look_again": "looking for what is missing",
 }
 
 

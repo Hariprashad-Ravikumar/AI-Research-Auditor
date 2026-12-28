@@ -147,10 +147,11 @@ function traceList(run) {
     draft: (e) => `${(e.claims || []).length} claims`,
     verify: (e) => `${(e.claims || []).filter((c) => c.ok).length} of ${(e.claims || []).length} pass`,
     repair: (e) => `${(e.returned || []).length} rewritten claims came back`,
+    look_again: () => "searched for what was missing and read the next passages",
     cover: (e) => (e.answered ? "the claims answer the question" : `not answered: ${e.missing}`),
   };
   return el("details", {}, el("summary", {}, "What it did"), el("ol", { class: "trace" }, run.trace.map((e) =>
-    el("li", {}, el("b", {}, e.step), el("span", {}, e.error ? `failed: ${e.error}` : (say[e.step]?.(e) ?? "")),
+    el("li", {}, el("b", {}, e.step.replace("_", " ")), el("span", {}, e.error ? `failed: ${e.error}` : (say[e.step]?.(e) ?? "")),
       el("span", { class: "n" }, e.llm ? `${e.llm.seconds.toFixed(0)} s, ${e.llm.prompt_tokens + e.llm.output_tokens} tokens` : e.wall ? `${e.wall.toFixed(1)} s` : "")))));
 }
 
@@ -217,7 +218,7 @@ async function ask(e) {
     buf = lines.pop();
     for (const line of lines.filter(Boolean)) {
       const msg = JSON.parse(line);
-      if (msg.step) log.append(el("li", {}, el("b", {}, msg.step), el("span", {}, msg.note || ""), el("span", {})));
+      if (msg.step) log.append(el("li", {}, el("b", {}, msg.step.replace("_", " ")), el("span", {}, msg.note || ""), el("span", {})));
       if (msg.error) log.append(el("li", {}, el("b", {}, "error"), el("span", {}, msg.error)));
       if (msg.answer) {
         const id = `live-${Date.now()}`;
