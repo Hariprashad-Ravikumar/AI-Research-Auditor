@@ -34,9 +34,9 @@ class Spec:
 
 
 # Revisions are pinned: a model that changes under you changes every number in the results.
-EMBED = Spec("BAAI/bge-small-en-v1.5", "main")
-RELEVANCE = Spec("cross-encoder/ms-marco-MiniLM-L6-v2", "main")
-ENTAILMENT = Spec("cross-encoder/nli-deberta-v3-base", "main")
+EMBED = Spec("BAAI/bge-small-en-v1.5", "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a")
+RELEVANCE = Spec("cross-encoder/ms-marco-MiniLM-L6-v2", "233902d25c440f23af6f7d6e94d2946bac0bee0a")
+ENTAILMENT = Spec("cross-encoder/nli-deberta-v3-base", "6c749ce3425cd33b46d187e45b92bbf96ee12ec7")
 
 
 class _Onnx:
