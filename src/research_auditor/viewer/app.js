@@ -68,10 +68,13 @@ function showSource(id, span) {
     const rows = p.grid.map((row, i) => {
       const [a, b] = spans[i] || [0, 0];
       const hit = here.start >= 0 && b > a && here.start < b && here.end > a && here.end - here.start < b - a + 5;
-      return el("tr", { class: hit ? "hit" : null }, row.map((c) => el("td", {}, segments(c))));
+      return el("tr", { class: hit ? "hit" : null }, row.map((c) => {
+        const t = c.map((x) => x.at(-1)).join("");
+        return el("td", { class: hit && here.values?.some((v) => t.includes(v)) ? "value" : null }, segments(c));
+      }));
     });
     box.append(el("div", { class: "passage" }, segments(trimCaption(caption, spans))), el("div", { class: "scroll", tabindex: 0 }, el("table", {}, el("tbody", {}, rows))));
-    box.querySelector("tr.hit")?.scrollIntoView({ block: "nearest" });
+    (box.querySelector("td.value") || box.querySelector("tr.hit"))?.scrollIntoView({ block: "nearest", inline: "center" });
   } else box.append(el("div", { class: "passage" }, segments(p.segs, here.start, here.end)));
   if (href) box.append(el("p", {}, el("a", { href, target: "_blank", rel: "noopener noreferrer" }, "Read this paragraph on arXiv")));
   box.append(el("p", { class: "license" }, `Reproduced under ${/zero/.test(paper.license) ? "CC0 1.0" : "CC BY 4.0"}.`));
@@ -240,7 +243,8 @@ async function start() {
   $("#model").replaceChildren(...models.map((m) => el("option", { value: m }, m)));
   $("#model").value = state.model;
   $("#model").addEventListener("change", (e) => { state.model = e.target.value; list(); showQuestion(); });
-  const live = await fetch("api/health").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const exported = "static" in document.documentElement.dataset;  // no server behind a static copy
+  const live = exported ? {} : await fetch("api/health").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   $("#mode").textContent = live.live ? `Live, using ${live.model}` : "Recorded benchmark runs";
   if (live.live) { $("#ask").hidden = false; $("#ask").addEventListener("submit", ask); }
   addEventListener("hashchange", () => { if (data.questions.some((q) => `#${q.id}` === location.hash)) { state.q = location.hash.slice(1); showQuestion(); } });

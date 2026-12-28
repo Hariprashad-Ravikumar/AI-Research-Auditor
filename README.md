@@ -6,7 +6,9 @@ Ask a question about a set of physics papers. The agent looks up the passages, w
 
 Numbers get their own check. `1.246(28)` and `1.246(11)` are different results, 0.84 fm is not 0.84 fm², and 1.25 is not what a paper reported just because it falls inside 1.23 ± 0.05. The small entailment models people use to police language models often miss such differences. This project does that part with arithmetic.
 
-![The viewer: an audited answer in the middle, what plain RAG said below it, and the cited paragraph with the supporting sentence highlighted on the right](docs/viewer.png)
+![The viewer: an audited answer in the middle with one removed sentence, and the cited table with the matching row highlighted on the right](docs/viewer.png)
+
+In this recorded run the model first wrote 0.9873(39), a right value with the wrong error bar. The number gate sent it back, and it returned with 0.9873(37). Plain RAG, with the same model, gave another ensemble's value for that question.
 
 ## Results
 

@@ -114,6 +114,8 @@ def _export(args: argparse.Namespace) -> int:
     shutil.copytree(VIEWER, out, dirs_exist_ok=True)
     (out / "data").mkdir()
     shutil.copy(RUNS, out / "data/runs.json")
+    page = out / "index.html"
+    page.write_text(page.read_text().replace('<html lang="en">', '<html lang="en" data-static>'))
     print(f"wrote {out}, ready for any static host")
     return 0
 

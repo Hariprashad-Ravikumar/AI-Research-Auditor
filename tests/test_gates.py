@@ -58,3 +58,16 @@ def test_entailment_can_veto_when_numbers_pass():
 
 def test_no_citation():
     assert audit_claim("Something.", [], {}).problems == ["no citation"]
+
+
+def test_highlight_is_the_row_with_the_measurement():
+    from pathlib import Path
+
+    from research_auditor.gates import locate, number_gate
+    from research_auditor.ingest.arxiv import load
+
+    corpus = Path(__file__).resolve().parent.parent / "data/corpus/2511.02326.json"
+    table = next(p for p in load(corpus)[1] if p.id == "2511.02326:Sx2.T5~2")
+    span = locate([table], number_gate("The two-state fit on C32P23 gives a tensor charge g_T of 0.9873(37).", [table])[1])
+    row = table.text[span["start"] : span["end"]]
+    assert row.startswith("Ensemble: C32P23") and "0.9873(37)" in row and span["values"] == ["0.9873(37)"]

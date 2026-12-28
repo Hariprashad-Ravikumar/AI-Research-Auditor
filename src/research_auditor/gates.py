@@ -215,6 +215,22 @@ def best_window(
     return max(scores), {"passage": p.id, "start": a, "end": b}
 
 
+def locate(passages: list[Passage], results: list[NumberResult]) -> dict[str, Any] | None:
+    """The shortest window that holds the matched measurements. Bare counts are everywhere, so they don't decide."""
+    found = [m.match.source for m in results if m.ok and m.match.source]
+    texts = {q.text for q in found if q.errors or q.unit or q.quantum < 1}
+    if not texts:
+        return None
+    best = max(
+        ((sum(t in p.text[a:b] for t in texts), a - b, p.id, a, b) for p in passages for a, b in windows(p)),
+        default=None,
+    )
+    if best is None or not best[0]:
+        return None
+    _, _, pid, a, b = best
+    return {"passage": pid, "start": a, "end": b, "values": sorted(texts)}
+
+
 @dataclass(frozen=True)
 class Thresholds:
     """Set on the development split of the claim benchmark. See eval/README.md."""
@@ -261,6 +277,7 @@ def audit_claim(
     measured = num.ok and any(q.errors or q.unit or q.quantum < 1 for q in (r.match.claim for r in results))
     bar = th.entail_with_numbers if measured else th.entail
     rep.entailment, rep.span = best_window(text, passages, scorer if bar > 0 else None, results)
+    rep.span = locate(passages, results) or rep.span
     if rep.entailment is not None:
         rep.checks.append(Check("entailment", rep.entailment >= bar, f"entailment {rep.entailment:.2f}, needs {bar:.2f}"))
     return rep

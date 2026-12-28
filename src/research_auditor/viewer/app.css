@@ -75,6 +75,7 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; box-
 table { border-collapse: collapse; font: 12.5px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 td, th { padding: 5px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; font-weight: 400; }
 tr.hit td { background: var(--mark); color: var(--mark-ink); }
+tr.hit td.value { font-weight: 700; }
 .license { font-size: 12.5px; color: var(--soft); margin-top: 14px; }
 @media (max-width: 1080px) { main { grid-template-columns: 250px minmax(0, 1fr); } aside { grid-column: 2; position: static; max-height: none; } }
 @media (max-width: 720px) {

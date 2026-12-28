@@ -14,7 +14,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from research_auditor.gates import ClaimReport, Thresholds, number_gate
+from research_auditor.gates import ClaimReport, Thresholds, locate, number_gate
 from research_auditor.graph import NO_ANSWER, _agreement
 from research_auditor.ingest.arxiv import load
 from research_auditor.quantities import compare, parse
@@ -314,6 +314,8 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
                 keep["agreement"] = _agreement(shown) if r["status"] == "answered" else []
                 both[s] = keep
                 for c in r["claims"] + r["removed"]:
+                    cited = [passages[i] for i in c["cites"] if i in passages]
+                    c["span"] = locate(cited, number_gate(c["text"], cited)[1]) or c.get("span")
                     used |= {i for i in c["cites"] if i in passages}
                     if c.get("span"):
                         used.add(c["span"]["passage"])
