@@ -70,9 +70,11 @@ def claims(summary: dict[str, Any]) -> str:
 
 def render(summary: dict[str, Any]) -> dict[str, str]:
     return {
-        "answers": answers(summary["answers"]["test"], SYSTEMS),
+        "final": answers(summary["final"], SYSTEMS),
         "claims": claims(summary),
         "first-run": answers(summary["first_run"]["test"], SYSTEMS),
+        "second-run": answers(summary["second_run"]["test"], SYSTEMS),
+        "development": answers(summary["development"]["test"], SYSTEMS),
         "ablations": answers(summary["first_run"]["test"], ABLATIONS),
     }
 

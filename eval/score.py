@@ -21,7 +21,8 @@ from research_auditor.quantities import compare, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "eval/results/raw"
-FIRST = ROOT / "eval/results/first_run"  # before the bugs that reading its outputs turned up were fixed
+FIRST = ROOT / "eval/results/first_run"  # the agent as first built, and with parts switched off
+SECOND = ROOT / "eval/results/second_run"  # after fixing the bugs that reading those outputs turned up
 Row = dict[str, Any]
 
 # "The passages do not state X" is a refusal written as a sentence. It counts as one for every system.
@@ -135,22 +136,25 @@ def paired(a: dict[str, Row], b: dict[str, Row]) -> Row:
     }  # fmt: skip
 
 
-def score_answers(folder: Path = RAW, first_key: bool = False) -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
-    """Tables for the 52 test questions, the 12 dev questions and both.
+Runs = dict[str, dict[str, dict[str, Row]]]  # model -> system -> question
+
+
+def score_answers(name: str = "questions", folder: Path = RAW, first_key: bool = False) -> tuple[Row, Runs]:
+    """Tables for each split of a question set. `questions` has a dev and a test split, `final` only one.
 
     first_key: score with the answer key as it was before the test run, without the `also` forms.
     """
-    questions = {q["id"]: q for q in map(json.loads, (ROOT / "eval/data/questions.jsonl").read_text().splitlines())}
+    questions = {q["id"]: q for q in map(json.loads, (ROOT / f"eval/data/{name}.jsonl").read_text().splitlines())}
     if first_key:
         for q in questions.values():
             q["need"] = [{k: v for k, v in n.items() if k != "also"} for n in q.get("need", [])]
     runs: dict[str, dict[str, dict[str, Row]]] = defaultdict(lambda: defaultdict(dict))
-    for r in read("questions-*.jsonl", folder):
+    for r in read(f"{name}-*.jsonl", folder):
         r["outcome"] = outcome(questions[r["id"]], r)
         runs[r["model"]][r["system"]][r["id"]] = r
     tables: Row = {}
-    for split in ("test", "dev", "all"):
-        ids = {i for i, q in questions.items() if split in (q["split"], "all")}
+    for split in ("final",) if name == "final" else ("test", "dev"):
+        ids = {i for i, q in questions.items() if q["split"] == split}
         tables[split] = {}
         for model, systems in runs.items():
             part = {s: {i: r for i, r in by_id.items() if i in ids} for s, by_id in systems.items()}
@@ -286,7 +290,8 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
         papers[p.id] = {"title": p.title, "authors": ", ".join(p.authors[:3]) + (" and others" if len(p.authors) > 3 else ""),
                         "short": p.short, "url": p.url, "license": p.license}  # fmt: skip
         passages.update({x.id: x for x in ps})
-    questions = [json.loads(x) for x in (ROOT / "eval/data/questions.jsonl").read_text().splitlines()]
+    sets = [(ROOT / f"eval/data/{n}.jsonl").read_text().splitlines() for n in ("final", "questions")]
+    questions = [json.loads(x) for lines in sets for x in lines]
     used: set[str] = set()
     slim: Row = {}
     for model, systems in runs.items():
@@ -325,15 +330,22 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
 
 
 def main() -> None:
-    first, _ = score_answers(FIRST)
-    first_key, _ = score_answers(FIRST, first_key=True)
-    answers, runs = score_answers()
+    final, runs = score_answers("final")
+    dev, dev_runs = score_answers()
+    first, _ = score_answers(folder=FIRST)
+    second, second_runs = score_answers(folder=SECOND)
+    first_key, _ = score_answers(folder=FIRST, first_key=True)
+    for m in dev_runs:  # for the viewer: the agent as it is now, next to plain RAG on the same questions
+        runs[m]["plain"].update(second_runs[m]["plain"])
+        runs[m]["loop"].update(dev_runs[m]["loop"])
     synthetic, natural = score_claims("synthetic"), score_claims("natural")
     for s in (synthetic, natural):
         s.pop("_rows", None)
     summary = {
-        "answers": answers,
+        "final": final["final"],
+        "development": dev,
         "first_run": first,
+        "second_run": second,
         "first_run_first_key": {
             m: {k: {x: r[x] for x in ("right", "partial", "wrong", "refused")} for k, r in v.items() if k != "paired"}
             for m, v in first_key["test"].items()
@@ -344,7 +356,7 @@ def main() -> None:
     }
     (ROOT / "eval/results/summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     viewer_data(runs)
-    for split, models in [*answers.items(), ("1st", first["test"])]:
+    for split, models in [("1st", first["test"]), ("2nd", second["test"]), ("dev", dev["test"]), ("fin", final["final"])]:
         for model, systems in models.items():
             for name, r in systems.items():
                 if name != "paired":

@@ -28,7 +28,7 @@ jobs:
           uv run research-auditor compare "41.9(8.1) MeV" "61(6) MeV"
           ! uv run research-auditor check "The axial charge is 1.246(11)" "We find g_A = 1.246(28)."
           uv run research-auditor serve & sleep 5
-          curl -sf --retry 5 --retry-connrefused localhost:8765/data/runs.json | jq -e '.questions | length == 64'
+          curl -sf --retry 5 --retry-connrefused localhost:8765/data/runs.json | jq -e '.questions | length == 104'
       - name: Docker
         run: |
           kill %1 2>/dev/null || pkill -f research-auditor || true
