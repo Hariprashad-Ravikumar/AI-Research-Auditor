@@ -19,6 +19,10 @@ written or checked by a second physicist, and 64 questions is a small set, so th
 confidence intervals. `check_questions.py` confirms that every expected value can be found in the paper
 it is said to come from.
 
+Twelve questions, three of each kind, are the `dev` split. They were used while the prompts, gates and
+thresholds were being worked out, and headline numbers leave them out. The other 52 are the `test` split.
+Every system was run on them once, after the code was frozen.
+
 An answer counts as
 
 * **right** when every needed value is in the sentences the reader sees, tied to the right name where the

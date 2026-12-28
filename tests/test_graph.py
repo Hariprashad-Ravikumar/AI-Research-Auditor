@@ -1,7 +1,8 @@
 import pytest
 
 from fakes import Overlap, ScriptedLLM, small_store
-from research_auditor.graph import Auditor, Config, route_question
+from research_auditor.graph import Auditor, Config, clean, route_question
+from research_auditor.passages import Passage
 from research_auditor.tools import LocalTools
 
 GOOD = {"text": "The isovector axial charge is 1.246(28).", "passages": ["P1"]}
@@ -99,3 +100,21 @@ def test_router(q, route):
 def test_model_failure_is_a_refusal_not_a_crash():
     out = auditor(ScriptedLLM()).ask("What is the isovector axial charge?")
     assert out["status"] == "refused"
+
+
+def test_labels_and_latex_are_cleaned_out_of_claims():
+    assert clean(r"PNDME finds $\sigma_{\pi N} = 59.6(7.4)$ MeV [P1, P2].") == "PNDME finds σ_{π N} = 59.6(7.4) MeV."
+
+
+def test_saying_nothing_is_not_a_claim():
+    say = {"text": "The passages do not state the scalar charge.", "passages": []}
+    out = auditor(ScriptedLLM(Draft=[{"claims": [say], "missing": ""}])).ask("What is the scalar charge?")
+    assert out["status"] == "refused" and "scalar charge" in out["missing"] and out["removed"] == []
+
+
+def test_a_passage_with_the_value_outranks_one_that_only_talks_about_it():
+    a = auditor(ScriptedLLM())
+    talk = Passage("p:1", "p", "S1", "Methods", "text", [["t", "The isovector tensor charge g_T needs renormalization."]])
+    value = small_store().get("2401.00001:S1.p2")
+    got = a._score("What is the isovector tensor charge?", [talk, value])
+    assert got[1] > got[0]

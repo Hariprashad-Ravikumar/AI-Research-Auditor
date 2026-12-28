@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from research_auditor.gates import Thresholds
+from research_auditor.graph import NO_ANSWER
 from research_auditor.ingest.arxiv import load
 from research_auditor.quantities import compare, parse
 
@@ -23,11 +24,6 @@ RAW = ROOT / "eval/results/raw"
 Row = dict[str, Any]
 
 # "The passages do not state X" is a refusal written as a sentence. It counts as one for every system.
-_NO_ANSWER = re.compile(
-    r"\b(?:not (?:stated|state|provided|provide|given|give|mention(?:ed)?|report(?:ed)?|contain|include|specif\w+|available|"
-    r"discuss\w*|present\w*|list\w*)|no passage|cannot be (?:determined|answered)|does not appear)\b",
-    re.I,
-)
 
 
 def read(pattern: str) -> list[Row]:
@@ -61,7 +57,7 @@ def met(need: Row, sentences: list[str]) -> bool:
 
 
 def outcome(q: Row, run: Row) -> str:
-    said = [c["text"] for c in run["claims"] if not (_NO_ANSWER.search(c["text"]))]
+    said = [c["text"] for c in run["claims"] if not (NO_ANSWER.search(c["text"]))]
     if run["status"] == "refused" or not said:
         return "right-refusal" if q["type"] == "unanswerable" else "refused"
     if q["type"] == "unanswerable":

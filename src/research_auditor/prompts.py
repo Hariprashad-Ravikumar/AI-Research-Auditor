@@ -110,7 +110,8 @@ def coverage(question: str, claims: list[str]) -> list[Message]:
     return [
         {
             "role": "system",
-            "content": "Decide whether a list of facts answers a question. The facts must be about "
+            "content": "Decide whether a list of facts answers a question. Each fact starts with the paper it was "
+            "taken from. The facts must be about "
             "the same quantity, particle, collaboration and conditions that the question asks about. Related facts "
             "are not an answer. If part of the question is unanswered, say which part.",
         },

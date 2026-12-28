@@ -19,7 +19,8 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from . import prompts
-from .gates import ClaimReport, Thresholds, audit_claim
+from .gates import ClaimReport, Thresholds, audit_claim, states_value
+from .latex import to_text
 from .lexicon import Lexicon
 from .models.llm import LLM, LLMError, Usage
 from .models.scorers import PairScorer
@@ -69,6 +70,9 @@ _MULTI = re.compile(
     r"and (?:what|which|how|the)|as well as|which of|each|combine|ratio)\b",
     re.I,
 )
+
+
+_VALUE = re.compile(r"\b(?:what|which|give|compare|how (?:much|many|does|do|large|big))\b", re.I)
 
 
 def route_question(q: str) -> str:
@@ -151,7 +155,7 @@ class Auditor:
                 for r, pid in enumerate(ids):
                     scores[pid] = max(scores.get(pid, 0), 1 / (1 + r))
                 continue
-            got = self.relevance.score([(part, self._context(s["evidence"][i])) for i in ids])
+            got = self._score(part, [s["evidence"][i] for i in ids])
             best = max(got, default=0.0)
             if best < self.cfg.relevance:
                 still_open.append(part)
@@ -163,6 +167,16 @@ class Auditor:
             "open": still_open,
             "trace": [*s["trace"], t.event("grade", best=rows, open=still_open)],
         }
+
+    def _score(self, part: str, passages: list[Passage]) -> list[float]:
+        """Cross-encoder relevance. If the question wants a value of a known quantity, half of the score
+        depends on the passage giving one: a paragraph about g_T is not a paragraph that reports g_T."""
+        assert self.relevance is not None
+        got = self.relevance.score([(part, self._context(p)) for p in passages])
+        wanted = {c for *_, c in self.lex.mentions(part)} if _VALUE.search(part) else set()
+        if not wanted:
+            return got
+        return [v if states_value(p.text, wanted, self.lex) else v / 2 for v, p in zip(got, passages, strict=True)]
 
     def _context(self, p: Passage) -> str:
         return f"{self.titles.get(p.paper, '')}. {p.section_title}. {p.text}"[:2400]
@@ -190,7 +204,7 @@ class Auditor:
             return sorted(ids, key=lambda i: -rel.get(i, 0))[: self.cfg.keep]
         lists = []
         for part in s["parts"]:
-            got = self.relevance.score([(part, self._context(s["evidence"][i])) for i in ids])
+            got = self._score(part, [s["evidence"][i] for i in ids])
             lists.append([i for _, i in sorted(zip(got, ids, strict=True), key=lambda x: -x[0])])
         out: list[str] = []
         for tier in zip(*lists, strict=True):
@@ -217,15 +231,17 @@ class Auditor:
                 "history": msgs,
                 "trace": [*s["trace"], t.event("draft", error=str(e))],
             }
+        claims = [(clean(c.text), c.passages) for c in got.claims]
+        gaps = [text for text, _ in claims if NO_ANSWER.search(text)]  # "the passages do not state it" is not a claim
         reports = [
-            ClaimReport(c.text.strip(), [labels.get(x.strip("[] "), x) for x in c.passages])
-            for c in got.claims
-            if c.text.strip()
+            ClaimReport(text, [labels.get(x.strip("[] "), x) for x in cites])
+            for text, cites in claims
+            if text and text not in gaps
         ][:8]
         return {
             "labels": labels,
             "reports": reports,
-            "missing": _said(got.missing),
+            "missing": _said(got.missing) or " ".join(gaps),
             "history": [*msgs, {"role": "assistant", "content": got.model_dump_json()}],
             "trace": [
                 *s["trace"],
@@ -290,9 +306,9 @@ class Auditor:
             return {"repairs": s.get("repairs", 0) + 1, "trace": [*s["trace"], t.event("repair", error=str(e))]}
         have = {r.text for r in s["reports"]}
         fresh = [
-            ClaimReport(c.text.strip(), [s["labels"].get(x.strip("[] "), x) for x in c.passages])
-            for c in got.claims
-            if c.text.strip() and c.text.strip() not in have
+            ClaimReport(text, [s["labels"].get(x.strip("[] "), x) for x in cites])
+            for text, cites in ((clean(c.text), c.passages) for c in got.claims)
+            if text and text not in have and not NO_ANSWER.search(text)
         ]
         return {
             "reports": kept + fresh[: len(bad) + 1],
@@ -310,7 +326,7 @@ class Auditor:
             return {"trace": s["trace"]}
         try:
             got, usage = self.helper.ask(
-                prompts.coverage(s["question"], [r.text for r in good]), prompts.Coverage, max_tokens=160
+                prompts.coverage(s["question"], [self._sourced(r) for r in good]), prompts.Coverage, max_tokens=160
             )
         except LLMError as e:
             return {"trace": [*s["trace"], t.event("cover", error=str(e))]}
@@ -321,6 +337,11 @@ class Auditor:
         else:
             state["missing"] = ""
         return state
+
+    def _sourced(self, r: ClaimReport) -> str:
+        """The claim with the paper it cites, so the check can see whose result it is."""
+        names = dict.fromkeys(self.titles.get(c.split(":")[0], c) for c in r.cites)
+        return f"[{'; '.join(names)}] {r.text}"
 
     def _finish(self, s: State) -> State:
         good = [r for r in s["reports"] if r.ok]
@@ -401,6 +422,23 @@ class Auditor:
 
 
 # --------------------------------------------------------------------------- helpers
+
+
+NO_ANSWER = re.compile(
+    r"\b(?:(?:do|does|did|is|are|was|were) not (?:explicitly |directly )?(?:state|provide|give|mention|report|contain|include|"
+    r"specif|available|discuss|present|list)\w*|not (?:stated|provided|given|mentioned|reported|specified|available)|"
+    r"no passage|cannot be (?:determined|answered)|does not appear)\b",
+    re.I,
+)
+
+
+def clean(text: str) -> str:
+    """Drop passage labels the model copied into its sentence, and turn stray LaTeX into plain text."""
+    text = re.sub(r"\s*[\[(]\s*P\d+(?:\s*(?:,|and|;)\s*P\d+)*\s*[\])]", "", text)
+    text = re.sub(r"\$([^$]{1,200})\$", lambda m: to_text(m[1]), text)
+    if re.search(r"\\[A-Za-z]+", text):
+        text = to_text(text)
+    return re.sub(r"\s+([.,;])", r"\1", re.sub(r"\s+", " ", text)).strip()
 
 
 def _said(missing: str) -> str:

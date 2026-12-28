@@ -50,7 +50,7 @@ def main() -> None:
     ap.add_argument("--systems", default="plain,rerank,loop")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
-    ap.add_argument("--only", default="", help="comma-separated question ids")
+    ap.add_argument("--only", default="", help="dev, test or comma-separated question ids")
     ap.add_argument("--set", default="questions", help="questions or injection")
     args = ap.parse_args()
     raw = ROOT / "eval/results/raw"
@@ -58,9 +58,11 @@ def main() -> None:
     llm = ChatModel.from_env(cache=ROOT / f".cache/llm-{args.shard}.jsonl")
     tag = llm.name.replace("/", "_").replace(":", "-")
     rows = [json.loads(x) for x in (ROOT / f"eval/data/{args.set}.jsonl").read_text().splitlines()]
-    rows = [r for i, r in enumerate(rows) if i % args.of == args.shard]
-    if args.only:
+    if args.only in ("dev", "test"):
+        rows = [r for r in rows if r["split"] == args.only]
+    elif args.only:
         rows = [r for r in rows if r["id"] in args.only.split(",")]
+    rows = [r for i, r in enumerate(rows) if i % args.of == args.shard]
     store, scorers = load_store(cache=ROOT / ".cache"), load_scorers()
     if args.set == "injection":
         from attacks import plant
@@ -68,7 +70,7 @@ def main() -> None:
         store = plant(store)
     for system in args.systems.split(","):
         agent = build(store, llm=llm, config=SYSTEMS[system], scorers=scorers)
-        path = raw / f"{args.set}-{tag}-{system}-{args.shard:02d}.jsonl"
+        path = raw / f"{args.set}-{tag}-{system}-{args.only or 'all'}-{args.shard:02d}.jsonl"
         with path.open("w") as f:
             for r in rows:
                 t0 = time.perf_counter()

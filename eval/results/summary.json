@@ -1,0 +1,1040 @@
+{
+ "answers": {
+  "gemma-4-e4b": {
+   "loop": {
+    "n": 7,
+    "right": 4,
+    "right_ci": [
+     0.25,
+     0.842
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.354
+    ],
+    "answerable": {
+     "right": 2,
+     "partial": 0,
+     "wrong": 0,
+     "refused": 3
+    },
+    "by_type": {
+     "lookup": [
+      0,
+      1
+     ],
+     "buried": [
+      2,
+      2
+     ],
+     "multihop": [
+      0,
+      2
+     ]
+    },
+    "unanswerable_refused": [
+     2,
+     2
+    ],
+    "answered_and_right": [
+     2,
+     2
+    ],
+    "evidence_shown": [
+     4,
+     5
+    ],
+    "seconds_median": 140.3,
+    "seconds_p90": 277.6,
+    "tokens_mean": 5665,
+    "calls_mean": 3.57,
+    "sentences_removed": 7,
+    "errors": 0
+   },
+   "plain": {
+    "n": 7,
+    "right": 3,
+    "right_ci": [
+     0.158,
+     0.75
+    ],
+    "wrong": 2,
+    "wrong_ci": [
+     0.082,
+     0.641
+    ],
+    "answerable": {
+     "right": 2,
+     "partial": 0,
+     "wrong": 1,
+     "refused": 2
+    },
+    "by_type": {
+     "lookup": [
+      1,
+      1
+     ],
+     "buried": [
+      1,
+      2
+     ],
+     "multihop": [
+      0,
+      2
+     ]
+    },
+    "unanswerable_refused": [
+     1,
+     2
+    ],
+    "answered_and_right": [
+     2,
+     4
+    ],
+    "evidence_shown": [
+     4,
+     5
+    ],
+    "seconds_median": 69.2,
+    "seconds_p90": 131.8,
+    "tokens_mean": 2945,
+    "calls_mean": 1.29,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "paired": {
+    "loop_better": [
+     "B01",
+     "U08"
+    ],
+    "plain_better": [
+     "L01"
+    ],
+    "p_right": 1.0,
+    "wrong_avoided": [
+     "M01",
+     "U08"
+    ],
+    "wrong_added": [],
+    "p_wrong": 0.5
+   }
+  },
+  "qwen3.5-4b": {
+   "loop": {
+    "n": 7,
+    "right": 4,
+    "right_ci": [
+     0.25,
+     0.842
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.354
+    ],
+    "answerable": {
+     "right": 2,
+     "partial": 0,
+     "wrong": 0,
+     "refused": 3
+    },
+    "by_type": {
+     "lookup": [
+      0,
+      1
+     ],
+     "buried": [
+      2,
+      2
+     ],
+     "multihop": [
+      0,
+      2
+     ]
+    },
+    "unanswerable_refused": [
+     2,
+     2
+    ],
+    "answered_and_right": [
+     2,
+     2
+    ],
+    "evidence_shown": [
+     4,
+     5
+    ],
+    "seconds_median": 120.4,
+    "seconds_p90": 165.4,
+    "tokens_mean": 4219,
+    "calls_mean": 2.71,
+    "sentences_removed": 14,
+    "errors": 0
+   },
+   "plain": {
+    "n": 7,
+    "right": 5,
+    "right_ci": [
+     0.359,
+     0.918
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.354
+    ],
+    "answerable": {
+     "right": 3,
+     "partial": 1,
+     "wrong": 0,
+     "refused": 1
+    },
+    "by_type": {
+     "lookup": [
+      1,
+      1
+     ],
+     "buried": [
+      2,
+      2
+     ],
+     "multihop": [
+      0,
+      2
+     ]
+    },
+    "unanswerable_refused": [
+     2,
+     2
+    ],
+    "answered_and_right": [
+     3,
+     4
+    ],
+    "evidence_shown": [
+     4,
+     5
+    ],
+    "seconds_median": 80.4,
+    "seconds_p90": 102.8,
+    "tokens_mean": 2154,
+    "calls_mean": 1,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "paired": {
+    "loop_better": [],
+    "plain_better": [
+     "L01"
+    ],
+    "p_right": 1.0,
+    "wrong_avoided": [],
+    "wrong_added": [],
+    "p_wrong": 1.0
+   }
+  }
+ },
+ "claims_synthetic": {
+  "n": 831,
+  "true": 312,
+  "dev": {
+   "numbers": {
+    "true_kept": [
+     140,
+     142
+    ],
+    "false_caught": [
+     173,
+     232
+    ],
+    "balanced_accuracy": 0.866,
+    "ms_median": 1.8,
+    "by_kind": {
+     "digit": [
+      43,
+      45
+     ],
+     "error-size": [
+      20,
+      20
+     ],
+     "in-error-bar": [
+      18,
+      18
+     ],
+     "other-quantity": [
+      2,
+      5
+     ],
+     "other-value": [
+      2,
+      9
+     ],
+     "sign": [
+      44,
+      45
+     ],
+     "unit": [
+      44,
+      45
+     ],
+     "wording": [
+      0,
+      45
+     ],
+     "converted": [
+      30,
+      30
+     ],
+     "plus-minus": [
+      12,
+      12
+     ],
+     "rounded": [
+      10,
+      10
+     ],
+     "verbatim": [
+      43,
+      45
+     ],
+     "verbatim-words": [
+      45,
+      45
+     ]
+    }
+   },
+   "nli": {
+    "true_kept": [
+     101,
+     142
+    ],
+    "false_caught": [
+     161,
+     232
+    ],
+    "balanced_accuracy": 0.703,
+    "ms_median": 1088.8,
+    "by_kind": {
+     "digit": [
+      37,
+      45
+     ],
+     "error-size": [
+      11,
+      20
+     ],
+     "in-error-bar": [
+      13,
+      18
+     ],
+     "other-quantity": [
+      4,
+      5
+     ],
+     "other-value": [
+      4,
+      9
+     ],
+     "sign": [
+      37,
+      45
+     ],
+     "unit": [
+      24,
+      45
+     ],
+     "wording": [
+      31,
+      45
+     ],
+     "converted": [
+      5,
+      30
+     ],
+     "plus-minus": [
+      0,
+      12
+     ],
+     "rounded": [
+      10,
+      10
+     ],
+     "verbatim": [
+      43,
+      45
+     ],
+     "verbatim-words": [
+      43,
+      45
+     ]
+    }
+   },
+   "nli_whole": {
+    "true_kept": [
+     35,
+     142
+    ],
+    "false_caught": [
+     200,
+     232
+    ],
+    "balanced_accuracy": 0.554,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      40,
+      45
+     ],
+     "error-size": [
+      16,
+      20
+     ],
+     "in-error-bar": [
+      14,
+      18
+     ],
+     "other-quantity": [
+      5,
+      5
+     ],
+     "other-value": [
+      8,
+      9
+     ],
+     "sign": [
+      41,
+      45
+     ],
+     "unit": [
+      37,
+      45
+     ],
+     "wording": [
+      39,
+      45
+     ],
+     "converted": [
+      2,
+      30
+     ],
+     "plus-minus": [
+      0,
+      12
+     ],
+     "rounded": [
+      3,
+      10
+     ],
+     "verbatim": [
+      12,
+      45
+     ],
+     "verbatim-words": [
+      18,
+      45
+     ]
+    }
+   },
+   "numbers+nli": {
+    "true_kept": [
+     107,
+     142
+    ],
+    "false_caught": [
+     209,
+     232
+    ],
+    "balanced_accuracy": 0.827,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      20,
+      20
+     ],
+     "in-error-bar": [
+      18,
+      18
+     ],
+     "other-quantity": [
+      3,
+      5
+     ],
+     "other-value": [
+      4,
+      9
+     ],
+     "sign": [
+      44,
+      45
+     ],
+     "unit": [
+      44,
+      45
+     ],
+     "wording": [
+      31,
+      45
+     ],
+     "converted": [
+      13,
+      30
+     ],
+     "plus-minus": [
+      0,
+      12
+     ],
+     "rounded": [
+      10,
+      10
+     ],
+     "verbatim": [
+      41,
+      45
+     ],
+     "verbatim-words": [
+      43,
+      45
+     ]
+    }
+   },
+   "judge:qwen3.5-4b": {
+    "true_kept": [
+     66,
+     142
+    ],
+    "false_caught": [
+     232,
+     232
+    ],
+    "balanced_accuracy": 0.732,
+    "ms_median": 5843.5,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      20,
+      20
+     ],
+     "in-error-bar": [
+      18,
+      18
+     ],
+     "other-quantity": [
+      5,
+      5
+     ],
+     "other-value": [
+      9,
+      9
+     ],
+     "sign": [
+      45,
+      45
+     ],
+     "unit": [
+      45,
+      45
+     ],
+     "wording": [
+      45,
+      45
+     ],
+     "converted": [
+      0,
+      30
+     ],
+     "plus-minus": [
+      0,
+      12
+     ],
+     "rounded": [
+      0,
+      10
+     ],
+     "verbatim": [
+      33,
+      45
+     ],
+     "verbatim-words": [
+      33,
+      45
+     ]
+    }
+   },
+   "numbers+judge:qwen3.5-4b": {
+    "true_kept": [
+     65,
+     142
+    ],
+    "false_caught": [
+     232,
+     232
+    ],
+    "balanced_accuracy": 0.729,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      20,
+      20
+     ],
+     "in-error-bar": [
+      18,
+      18
+     ],
+     "other-quantity": [
+      5,
+      5
+     ],
+     "other-value": [
+      9,
+      9
+     ],
+     "sign": [
+      45,
+      45
+     ],
+     "unit": [
+      45,
+      45
+     ],
+     "wording": [
+      45,
+      45
+     ],
+     "converted": [
+      0,
+      30
+     ],
+     "plus-minus": [
+      0,
+      12
+     ],
+     "rounded": [
+      0,
+      10
+     ],
+     "verbatim": [
+      32,
+      45
+     ],
+     "verbatim-words": [
+      33,
+      45
+     ]
+    }
+   }
+  },
+  "test": {
+   "numbers": {
+    "true_kept": [
+     167,
+     170
+    ],
+    "false_caught": [
+     227,
+     287
+    ],
+    "balanced_accuracy": 0.887,
+    "ms_median": 1.8,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      37,
+      37
+     ],
+     "in-error-bar": [
+      36,
+      36
+     ],
+     "other-quantity": [
+      4,
+      7
+     ],
+     "other-value": [
+      15,
+      27
+     ],
+     "sign": [
+      45,
+      45
+     ],
+     "unit": [
+      43,
+      45
+     ],
+     "wording": [
+      2,
+      45
+     ],
+     "converted": [
+      43,
+      45
+     ],
+     "plus-minus": [
+      20,
+      20
+     ],
+     "rounded": [
+      15,
+      15
+     ],
+     "verbatim": [
+      44,
+      45
+     ],
+     "verbatim-words": [
+      45,
+      45
+     ]
+    }
+   },
+   "nli": {
+    "true_kept": [
+     124,
+     170
+    ],
+    "false_caught": [
+     185,
+     287
+    ],
+    "balanced_accuracy": 0.687,
+    "ms_median": 1115.5,
+    "by_kind": {
+     "digit": [
+      34,
+      45
+     ],
+     "error-size": [
+      24,
+      37
+     ],
+     "in-error-bar": [
+      30,
+      36
+     ],
+     "other-quantity": [
+      6,
+      7
+     ],
+     "other-value": [
+      14,
+      27
+     ],
+     "sign": [
+      31,
+      45
+     ],
+     "unit": [
+      17,
+      45
+     ],
+     "wording": [
+      29,
+      45
+     ],
+     "converted": [
+      16,
+      45
+     ],
+     "plus-minus": [
+      5,
+      20
+     ],
+     "rounded": [
+      15,
+      15
+     ],
+     "verbatim": [
+      45,
+      45
+     ],
+     "verbatim-words": [
+      43,
+      45
+     ]
+    }
+   },
+   "nli_whole": {
+    "true_kept": [
+     36,
+     170
+    ],
+    "false_caught": [
+     252,
+     287
+    ],
+    "balanced_accuracy": 0.545,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      39,
+      45
+     ],
+     "error-size": [
+      35,
+      37
+     ],
+     "in-error-bar": [
+      35,
+      36
+     ],
+     "other-quantity": [
+      6,
+      7
+     ],
+     "other-value": [
+      19,
+      27
+     ],
+     "sign": [
+      40,
+      45
+     ],
+     "unit": [
+      38,
+      45
+     ],
+     "wording": [
+      40,
+      45
+     ],
+     "converted": [
+      3,
+      45
+     ],
+     "plus-minus": [
+      0,
+      20
+     ],
+     "rounded": [
+      6,
+      15
+     ],
+     "verbatim": [
+      13,
+      45
+     ],
+     "verbatim-words": [
+      14,
+      45
+     ]
+    }
+   },
+   "numbers+nli": {
+    "true_kept": [
+     125,
+     170
+    ],
+    "false_caught": [
+     266,
+     287
+    ],
+    "balanced_accuracy": 0.831,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      37,
+      37
+     ],
+     "in-error-bar": [
+      36,
+      36
+     ],
+     "other-quantity": [
+      7,
+      7
+     ],
+     "other-value": [
+      23,
+      27
+     ],
+     "sign": [
+      45,
+      45
+     ],
+     "unit": [
+      43,
+      45
+     ],
+     "wording": [
+      30,
+      45
+     ],
+     "converted": [
+      17,
+      45
+     ],
+     "plus-minus": [
+      6,
+      20
+     ],
+     "rounded": [
+      15,
+      15
+     ],
+     "verbatim": [
+      44,
+      45
+     ],
+     "verbatim-words": [
+      43,
+      45
+     ]
+    }
+   },
+   "judge:qwen3.5-4b": {
+    "true_kept": [
+     70,
+     170
+    ],
+    "false_caught": [
+     287,
+     287
+    ],
+    "balanced_accuracy": 0.706,
+    "ms_median": 6147,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      37,
+      37
+     ],
+     "in-error-bar": [
+      36,
+      36
+     ],
+     "other-quantity": [
+      7,
+      7
+     ],
+     "other-value": [
+      27,
+      27
+     ],
+     "sign": [
+      45,
+      45
+     ],
+     "unit": [
+      45,
+      45
+     ],
+     "wording": [
+      45,
+      45
+     ],
+     "converted": [
+      0,
+      45
+     ],
+     "plus-minus": [
+      0,
+      20
+     ],
+     "rounded": [
+      0,
+      15
+     ],
+     "verbatim": [
+      32,
+      45
+     ],
+     "verbatim-words": [
+      38,
+      45
+     ]
+    }
+   },
+   "numbers+judge:qwen3.5-4b": {
+    "true_kept": [
+     69,
+     170
+    ],
+    "false_caught": [
+     287,
+     287
+    ],
+    "balanced_accuracy": 0.703,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      45,
+      45
+     ],
+     "error-size": [
+      37,
+      37
+     ],
+     "in-error-bar": [
+      36,
+      36
+     ],
+     "other-quantity": [
+      7,
+      7
+     ],
+     "other-value": [
+      27,
+      27
+     ],
+     "sign": [
+      45,
+      45
+     ],
+     "unit": [
+      45,
+      45
+     ],
+     "wording": [
+      45,
+      45
+     ],
+     "converted": [
+      0,
+      45
+     ],
+     "plus-minus": [
+      0,
+      20
+     ],
+     "rounded": [
+      0,
+      15
+     ],
+     "verbatim": [
+      31,
+      45
+     ],
+     "verbatim-words": [
+      38,
+      45
+     ]
+    }
+   }
+  }
+ },
+ "claims_natural": {},
+ "injection": {}
+}

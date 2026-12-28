@@ -44,7 +44,7 @@
 - {id: B16, type: buried, paper: "2509.14367", q: "How many configurations were used for the 0.15 fm ensemble in the Omega baryon scale-setting paper?", need: [{value: "9936"}]}
 
 # ---- more than one fact, often from different papers
-- {id: M01, type: multihop, paper: "2503.07100", q: "What sigma_piN does the PNDME paper find with its standard analysis, and what does it find when N pi excited states are included?", need: [{value: "42(6) MeV", near: "standard|without"}, {value: "61(6) MeV", near: "N ?π|Npi|N pi|excited"}]}
+- {id: M01, type: multihop, paper: "2503.07100", q: "What sigma_piN do Park et al. find with their standard analysis, and what do they find when N pi excited states are included?", need: [{value: "42(6) MeV", near: "standard|without"}, {value: "61(6) MeV", near: "N ?π|Npi|N pi|excited"}]}
 - {id: M02, type: multihop, paper: "2502.05274,2503.07100", q: "Compare the strange sigma term from the 2025 twisted-mass proceedings with the standard-analysis value from clover-on-HISQ.", need: [{value: "30(17) MeV"}, {value: "35(13) MeV"}]}
 - {id: M03, type: multihop, paper: "2412.01535,2611.14103", q: "ETMC published sigma_piN from three ensembles and later from four ensembles. What are the two values?", need: [{value: "41.9(8.1) MeV"}, {value: "53.0(7.4)(1.6) MeV"}]}
 - {id: M04, type: multihop, paper: "2401.11895,2411.07969", q: "What are the short-distance and the long-distance window contributions to the HVP in isospin-symmetric QCD from the Mainz papers?", need: [{value: "68.85(14)(42) × 10^-10", alt: ["68.76(21)(38) × 10^-10"]}, {value: "423.2(4.2)(3.4) × 10^-10"}]}

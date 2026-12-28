@@ -5,7 +5,11 @@ Order matters: cheap and certain first, a model last.
 1. citation   the cited passage exists and was actually retrieved
 2. numbers    every number, error, unit and ensemble name is in the cited passage, and belongs to
               the quantity the sentence says it does
-3. entailment an NLI model reads the passage and the sentence
+3. entailment an NLI model reads the passage and the sentence, if gate 2 had no measurement to check
+
+Gate 3 does not get a vote on sentences whose measurements already matched. On the development set it
+threw out 31 of 103 correct ones there to catch 7 more bad ones, because it reads `g_A^s = -0.055(9)`
+poorly. On sentences without measurements it earns its place.
 
 Gates 1 and 2 are plain code. They cannot be talked out of a verdict by text in a document.
 """
@@ -119,6 +123,20 @@ def check_numbers(claim: str, source: str, lexicon: Lexicon | None = None) -> li
     return out
 
 
+def states_value(text: str, wanted: set[Concept], lexicon: Lexicon) -> bool:
+    """Does the text give a measured value for one of these quantities?"""
+    mentions = lexicon.mentions(text)
+    if not any(not w.clashes(c) for w in wanted for *_, c in mentions):
+        return False
+    qs = parse(text)
+    for q in qs:
+        if q.errors or q.unit:
+            c = _attributed(text, q, mentions, qs)
+            if c and any(not w.clashes(c) for w in wanted):
+                return True
+    return False
+
+
 def _scope(claim: str, p: Passage) -> tuple[str, str]:
     """For a table, the rows that carry the ensemble named in the claim. Otherwise the whole passage."""
     if p.kind != "table" or not p.row_spans:
@@ -202,7 +220,7 @@ class Thresholds:
     """Set on the development split of the claim benchmark. See eval/README.md."""
 
     entail: float = 0.5
-    entail_with_numbers: float = 0.1  # lower bar when every number already matched its own quantity
+    entail_with_numbers: float = 0.0  # 0 means the model is not asked when a measurement already matched
 
 
 def audit_claim(
@@ -240,9 +258,9 @@ def audit_claim(
         }
         for r in results
     ]
-    rep.entailment, rep.span = best_window(text, passages, scorer, results)
+    measured = num.ok and any(q.errors or q.unit or q.quantum < 1 for q in (r.match.claim for r in results))
+    bar = th.entail_with_numbers if measured else th.entail
+    rep.entailment, rep.span = best_window(text, passages, scorer if bar > 0 else None, results)
     if rep.entailment is not None:
-        strong = num.ok and any(r.match.claim.errors or r.match.claim.unit or r.match.claim.quantum < 1 for r in results)
-        bar = th.entail_with_numbers if strong else th.entail
         rep.checks.append(Check("entailment", rep.entailment >= bar, f"entailment {rep.entailment:.2f}, needs {bar:.2f}"))
     return rep

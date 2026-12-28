@@ -15,6 +15,10 @@ from research_auditor.quantities import check, parse
 ROOT = Path(__file__).resolve().parent.parent
 
 
+# Used while the prompts, gates and thresholds were being worked out. Headline results leave them out.
+DEV = frozenset("L01 L08 L12 B01 B07 B13 M01 M03 M07 U01 U08 U14".split())
+
+
 def holders(item: dict, passages) -> list[str]:
     out = []
     for p in passages:
@@ -39,6 +43,7 @@ def main() -> int:
         if q["type"] != "unanswerable" and not all(q["evidence"]):
             bad += 1
             print("NO EVIDENCE", q["id"], [n for n, e in zip(q["need"], q["evidence"], strict=True) if not e])
+        q["split"] = "dev" if q["id"] in DEV else "test"
         rows.append(q)
     out = ROOT / "eval/data/questions.jsonl"
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
