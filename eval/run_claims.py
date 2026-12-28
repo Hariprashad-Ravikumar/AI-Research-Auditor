@@ -62,6 +62,7 @@ def main() -> None:
     if args.hhem:
         from transformers import AutoModelForSequenceClassification
 
+        # The model ships its own code, so it only ever runs on a throwaway benchmark machine.
         hhem = AutoModelForSequenceClassification.from_pretrained(HHEM[0], revision=HHEM[1], trust_remote_code=True)
     for name in args.sets.split(","):
         rows = [json.loads(x) for x in (ROOT / f"eval/data/claims_{name}.jsonl").read_text().splitlines()]

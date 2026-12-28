@@ -190,7 +190,21 @@ def score_claims(name: str) -> Row:
     for j in sorted(judges):
         verifiers[f"judge:{j}"] = lambda r, j=j: bool(r.get(f"judge:{j}"))
         verifiers[f"numbers+judge:{j}"] = lambda r, j=j: bool(r["numbers"]) and bool(r.get(f"judge:{j}"))
-    out: Row = {"n": len(rows), "true": sum(r["label"] == "true" for r in rows)}
+    # A fixed 0.5 may be unfair to a model, so also use the threshold that did best on the dev papers.
+    dev = [r for r in rows if r.get("split") == "dev"]
+    best: Row = {}
+    for v in ("nli", "hhem"):
+        if dev and all(v in r for r in rows):
+            cuts = sorted({r[v] for r in dev})
+
+            def balance(cut: float, v: str = v) -> float:
+                yes = [r[v] >= cut for r in dev if r["label"] == "true"]
+                no = [r[v] < cut for r in dev if r["label"] == "false"]
+                return (sum(yes) / len(yes) + sum(no) / len(no)) / 2
+
+            best[v] = max(cuts, key=balance)
+            verifiers[f"{v} (tuned)"] = lambda r, v=v: r[v] >= best[v]
+    out: Row = {"tuned": best, "n": len(rows), "true": sum(r["label"] == "true" for r in rows)}
     for split in sorted({r.get("split", "all") for r in rows}):
         part = [r for r in rows if r.get("split", "all") == split]
         kinds = sorted({(r["label"], r.get("kind", "claim")) for r in part})

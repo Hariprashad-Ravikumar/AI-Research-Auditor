@@ -1,113 +1,10 @@
 {
- "answers": {
-  "gemma-4-e4b": {
-   "loop": {
-    "n": 12,
-    "right": 10,
-    "right_ci": [
-     0.552,
-     0.953
-    ],
-    "wrong": 0,
-    "wrong_ci": [
-     0.0,
-     0.243
-    ],
-    "answerable": {
-     "right": 7,
-     "partial": 1,
-     "wrong": 0,
-     "refused": 1
-    },
-    "by_type": {
-     "lookup": [
-      3,
-      3
-     ],
-     "buried": [
-      3,
-      3
-     ],
-     "multihop": [
-      1,
-      3
-     ]
-    },
-    "unanswerable_refused": [
-     3,
-     3
-    ],
-    "answered_and_right": [
-     7,
-     8
-    ],
-    "evidence_shown": [
-     8,
-     9
-    ],
-    "seconds_median": 129.0,
-    "seconds_p90": 162.6,
-    "tokens_mean": 3384,
-    "calls_mean": 2.67,
-    "sentences_removed": 0,
-    "errors": 0
-   }
-  },
-  "qwen3.5-4b": {
-   "loop": {
-    "n": 12,
-    "right": 10,
-    "right_ci": [
-     0.552,
-     0.953
-    ],
-    "wrong": 0,
-    "wrong_ci": [
-     0.0,
-     0.243
-    ],
-    "answerable": {
-     "right": 7,
-     "partial": 0,
-     "wrong": 0,
-     "refused": 2
-    },
-    "by_type": {
-     "lookup": [
-      3,
-      3
-     ],
-     "buried": [
-      3,
-      3
-     ],
-     "multihop": [
-      1,
-      3
-     ]
-    },
-    "unanswerable_refused": [
-     3,
-     3
-    ],
-    "answered_and_right": [
-     7,
-     7
-    ],
-    "evidence_shown": [
-     7,
-     9
-    ],
-    "seconds_median": 79.2,
-    "seconds_p90": 154.9,
-    "tokens_mean": 3929,
-    "calls_mean": 2.5,
-    "sentences_removed": 13,
-    "errors": 0
-   }
-  }
- },
+ "answers": {},
  "claims_synthetic": {
+  "tuned": {
+   "nli": 0.9492,
+   "hhem": 0.9008
+  },
   "n": 831,
   "true": 312,
   "dev": {
@@ -704,6 +601,138 @@
       45
      ]
     }
+   },
+   "nli (tuned)": {
+    "true_kept": [
+     98,
+     142
+    ],
+    "false_caught": [
+     180,
+     232
+    ],
+    "balanced_accuracy": 0.733,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      40,
+      45
+     ],
+     "error-size": [
+      13,
+      20
+     ],
+     "in-error-bar": [
+      15,
+      18
+     ],
+     "other-quantity": [
+      5,
+      5
+     ],
+     "other-value": [
+      5,
+      9
+     ],
+     "sign": [
+      40,
+      45
+     ],
+     "unit": [
+      29,
+      45
+     ],
+     "wording": [
+      33,
+      45
+     ],
+     "converted": [
+      4,
+      30
+     ],
+     "plus-minus": [
+      0,
+      12
+     ],
+     "rounded": [
+      8,
+      10
+     ],
+     "verbatim": [
+      43,
+      45
+     ],
+     "verbatim-words": [
+      43,
+      45
+     ]
+    }
+   },
+   "hhem (tuned)": {
+    "true_kept": [
+     86,
+     142
+    ],
+    "false_caught": [
+     156,
+     232
+    ],
+    "balanced_accuracy": 0.639,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      38,
+      45
+     ],
+     "error-size": [
+      19,
+      20
+     ],
+     "in-error-bar": [
+      14,
+      18
+     ],
+     "other-quantity": [
+      4,
+      5
+     ],
+     "other-value": [
+      4,
+      9
+     ],
+     "sign": [
+      19,
+      45
+     ],
+     "unit": [
+      26,
+      45
+     ],
+     "wording": [
+      32,
+      45
+     ],
+     "converted": [
+      1,
+      30
+     ],
+     "plus-minus": [
+      2,
+      12
+     ],
+     "rounded": [
+      5,
+      10
+     ],
+     "verbatim": [
+      38,
+      45
+     ],
+     "verbatim-words": [
+      40,
+      45
+     ]
+    }
    }
   },
   "test": {
@@ -1297,6 +1326,138 @@
      ],
      "verbatim-words": [
       38,
+      45
+     ]
+    }
+   },
+   "nli (tuned)": {
+    "true_kept": [
+     112,
+     170
+    ],
+    "false_caught": [
+     212,
+     287
+    ],
+    "balanced_accuracy": 0.699,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      39,
+      45
+     ],
+     "error-size": [
+      26,
+      37
+     ],
+     "in-error-bar": [
+      31,
+      36
+     ],
+     "other-quantity": [
+      6,
+      7
+     ],
+     "other-value": [
+      20,
+      27
+     ],
+     "sign": [
+      35,
+      45
+     ],
+     "unit": [
+      22,
+      45
+     ],
+     "wording": [
+      33,
+      45
+     ],
+     "converted": [
+      5,
+      45
+     ],
+     "plus-minus": [
+      5,
+      20
+     ],
+     "rounded": [
+      15,
+      15
+     ],
+     "verbatim": [
+      44,
+      45
+     ],
+     "verbatim-words": [
+      43,
+      45
+     ]
+    }
+   },
+   "hhem (tuned)": {
+    "true_kept": [
+     87,
+     170
+    ],
+    "false_caught": [
+     210,
+     287
+    ],
+    "balanced_accuracy": 0.622,
+    "ms_median": null,
+    "by_kind": {
+     "digit": [
+      41,
+      45
+     ],
+     "error-size": [
+      33,
+      37
+     ],
+     "in-error-bar": [
+      29,
+      36
+     ],
+     "other-quantity": [
+      6,
+      7
+     ],
+     "other-value": [
+      12,
+      27
+     ],
+     "sign": [
+      24,
+      45
+     ],
+     "unit": [
+      30,
+      45
+     ],
+     "wording": [
+      35,
+      45
+     ],
+     "converted": [
+      3,
+      45
+     ],
+     "plus-minus": [
+      6,
+      20
+     ],
+     "rounded": [
+      11,
+      15
+     ],
+     "verbatim": [
+      32,
+      45
+     ],
+     "verbatim-words": [
+      35,
       45
      ]
     }
