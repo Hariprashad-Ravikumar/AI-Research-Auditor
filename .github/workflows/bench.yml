@@ -41,7 +41,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache/hf
-          key: hf-${{ inputs.gguf }}-v1
+          key: hf-${{ inputs.name }}-v1
       - run: uv sync --all-extras
       - name: Start llama.cpp
         run: |
@@ -54,7 +54,9 @@ jobs:
       - if: inputs.task == 'smoke'
         run: uv run python scripts/smoke_models.py
       - if: inputs.task == 'claims'
-        run: uv run python eval/run_claims.py $EXTRA
+        run: |
+          case "$EXTRA" in *--hhem*) uv pip install torch transformers --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple;; esac
+          uv run --no-sync python eval/run_claims.py --shard ${{ matrix.shard }} --of ${{ strategy.job-total }} $EXTRA
       - if: inputs.task == 'answers'
         run: uv run python eval/run_answers.py --shard ${{ matrix.shard }} --of ${{ strategy.job-total }} $EXTRA
       - if: always()
