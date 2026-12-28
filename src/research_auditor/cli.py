@@ -1,4 +1,4 @@
-"""Command line: ask, check, compare, serve, mcp."""
+"""Command line: ask, check, compare, serve, export, mcp."""
 
 from __future__ import annotations
 
@@ -101,6 +101,22 @@ def _serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def _export(args: argparse.Namespace) -> int:
+    import shutil
+
+    from .server import RUNS, VIEWER
+
+    out = Path(args.folder)
+    if out.exists() and any(out.iterdir()):
+        print(f"error: {out} is not empty", file=sys.stderr)
+        return 2
+    shutil.copytree(VIEWER, out, dirs_exist_ok=True)
+    (out / "data").mkdir()
+    shutil.copy(RUNS, out / "data/runs.json")
+    print(f"wrote {out}, ready for any static host")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     from .pipeline import CORPUS
 
@@ -129,6 +145,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
     p.set_defaults(fn=_serve)
+
+    p = sub.add_parser("export", help="write the viewer and the recorded runs as a static site")
+    p.add_argument("folder")
+    p.set_defaults(fn=_export)
 
     p = sub.add_parser("mcp", help="run the MCP server on stdin and stdout")
     p.set_defaults(fn=_mcp)
