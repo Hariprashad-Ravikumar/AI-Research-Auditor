@@ -230,11 +230,7 @@ class Auditor:
             }
         claims = [(clean(c.text), c.passages) for c in got.claims]
         gaps = [text for text, _ in claims if NO_ANSWER.search(text)]  # "the passages do not state it" is not a claim
-        reports = [
-            ClaimReport(text, [labels.get(x.strip("[] "), x) for x in cites])
-            for text, cites in claims
-            if text and text not in gaps
-        ][:8]
+        reports = [ClaimReport(text, _ids(cites, labels)) for text, cites in claims if text and text not in gaps][:8]
         return {
             "labels": labels,
             "reports": reports,
@@ -303,7 +299,7 @@ class Auditor:
             return {"repairs": s.get("repairs", 0) + 1, "trace": [*s["trace"], t.event("repair", error=str(e))]}
         have = {r.text for r in s["reports"]}
         fresh = [
-            ClaimReport(text, [s["labels"].get(x.strip("[] "), x) for x in cites])
+            ClaimReport(text, _ids(cites, s["labels"]))
             for text, cites in ((clean(c.text), c.passages) for c in got.claims)
             if text and text not in have and not NO_ANSWER.search(text)
         ]
@@ -431,11 +427,17 @@ NO_ANSWER = re.compile(
 
 def clean(text: str) -> str:
     """Drop passage labels the model copied into its sentence, and turn stray LaTeX into plain text."""
+    text = re.sub(r",?\s*(?:according to|as (?:stated|given) in|in) P\d+\b", "", text)
     text = re.sub(r"\s*[\[(]\s*P\d+(?:\s*(?:,|and|;)\s*P\d+)*\s*[\])]", "", text)
     text = re.sub(r"\$([^$]{1,200})\$", lambda m: to_text(m[1]), text)
     if re.search(r"\\[A-Za-z]+", text):
         text = to_text(text)
     return re.sub(r"\s+([.,;])", r"\1", re.sub(r"\s+", " ", text)).strip()
+
+
+def _ids(cites: list[str], labels: dict[str, str]) -> list[str]:
+    """Turn the labels the model saw into passage ids. An invented label stays as it is and fails gate 2."""
+    return list(dict.fromkeys(labels.get(x.strip("[] "), x) for x in cites))
 
 
 def _said(missing: str) -> str:

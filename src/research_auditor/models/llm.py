@@ -155,7 +155,7 @@ class ChatModel:
                 return schema.model_validate_json(_json_part(text)), total
             except ValidationError as e:
                 if attempt:
-                    raise LLMError(f"{self.name} did not return valid {schema.__name__} JSON") from e
+                    raise LLMError(f"{self.name} did not return valid {schema.__name__} JSON: {text[-160:]!r}") from e
                 msgs = [
                     *messages,
                     {"role": "assistant", "content": text[:2000]},

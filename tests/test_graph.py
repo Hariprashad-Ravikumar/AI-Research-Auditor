@@ -106,6 +106,10 @@ def test_labels_and_latex_are_cleaned_out_of_claims():
     assert clean(r"PNDME finds $\sigma_{\pi N} = 59.6(7.4)$ MeV [P1, P2].") == "PNDME finds σ_{π N} = 59.6(7.4) MeV."
 
 
+def test_copied_labels_go():
+    assert clean("The run has 523 configurations according to P3.") == "The run has 523 configurations."
+
+
 def test_saying_nothing_is_not_a_claim():
     say = {"text": "The passages do not state the scalar charge.", "passages": []}
     out = auditor(ScriptedLLM(Draft=[{"claims": [say], "missing": ""}])).ask("What is the scalar charge?")
