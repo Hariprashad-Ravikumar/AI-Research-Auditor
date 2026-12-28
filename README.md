@@ -1,5 +1,7 @@
 # AI Research Auditor
 
+**[Browse the recorded runs](https://hariprashad-ravikumar.github.io/demos/research-auditor/)** · [Project page](https://hariprashad-ravikumar.github.io/projects/ai-research-auditor/)
+
 [![ci](https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Hariprashad-Ravikumar/AI-Research-Auditor/actions/workflows/ci.yml)
 
 Ask a question about a set of physics papers. The agent looks up the passages, writes an answer, and checks each sentence against the passage it cites. Sentences that fail are sent back or removed. If what is left doesn't answer the question, it says what is missing and does not guess.
