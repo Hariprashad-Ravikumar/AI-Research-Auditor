@@ -68,9 +68,7 @@ class ChatModel:
         """
 
         def env(key: str, default: str = "") -> str:
-            return (role and os.environ.get(f"AUDITOR_{role.upper()}_{key}")) or os.environ.get(
-                f"AUDITOR_{key}", default
-            )
+            return (role and os.environ.get(f"AUDITOR_{role.upper()}_{key}")) or os.environ.get(f"AUDITOR_{key}", default)
 
         url = env("BASE_URL", "http://localhost:11434/v1")
         local = bool(re.match(r"https?://(localhost|127\.|host\.docker\.internal|llm\b)", url))
@@ -128,9 +126,7 @@ class ChatModel:
         text = data["choices"][0]["message"].get("content") or ""
         u = data.get("usage") or {}
         usage = Usage(1, u.get("prompt_tokens", 0), u.get("completion_tokens", 0), round(time.perf_counter() - t0, 3))
-        self._remember(
-            {"key": key, "text": text, "in": usage.prompt_tokens, "out": usage.output_tokens, "s": usage.seconds}
-        )
+        self._remember({"key": key, "text": text, "in": usage.prompt_tokens, "out": usage.output_tokens, "s": usage.seconds})
         return text, usage
 
     def ask(self, messages: list[Message], schema: type[T], *, max_tokens: int = 700) -> tuple[T, Usage]:

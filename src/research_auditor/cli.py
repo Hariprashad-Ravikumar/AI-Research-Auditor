@@ -32,9 +32,7 @@ def _ask(args: argparse.Namespace) -> int:
     if args.mcp:
         from mcp import StdioServerParameters
 
-        target = StdioServerParameters(
-            command=sys.executable, args=["-m", "research_auditor", "mcp", "--corpus", args.corpus]
-        )
+        target = StdioServerParameters(command=sys.executable, args=["-m", "research_auditor", "mcp", "--corpus", args.corpus])
     agent = build(store, mcp=target, scorers={} if args.no_models else load_scorers())
     state: dict = {}
     try:

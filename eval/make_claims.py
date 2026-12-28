@@ -131,11 +131,7 @@ def other_value(s: str, q: Quantity, p: Passage, r: random.Random) -> str | None
     pool = [
         o
         for o in parse(p.text)
-        if o.errors
-        and o.text != q.text
-        and (o.unit is None) == (q.unit is None)
-        and o.value != q.value
-        and o.text not in s
+        if o.errors and o.text != q.text and (o.unit is None) == (q.unit is None) and o.value != q.value and o.text not in s
     ]
     return _swap(s, q, r.choice(pool).text) if pool else None
 
@@ -239,9 +235,7 @@ def build(per_kind: int = 45, seed: int = 7) -> list[dict[str, str]]:
                 item = {"passage": p.id, "split": split[f.stem], "original": s}
 
                 def put(kind: str, label: str, claim: str, item: dict[str, str] = item) -> None:
-                    buckets.setdefault((item["split"], kind), []).append(
-                        {**item, "kind": kind, "label": label, "claim": claim}
-                    )
+                    buckets.setdefault((item["split"], kind), []).append({**item, "kind": kind, "label": label, "claim": claim})
 
                 qs = [q for q in parse(s) if q.errors or q.unit or q.quantum < 1]
                 if w := wording(s, None, p, r):

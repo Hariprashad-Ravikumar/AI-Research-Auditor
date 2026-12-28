@@ -204,8 +204,7 @@ class Auditor:
         chosen = self._pick(s)
         labels = {f"P{n + 1}": pid for n, pid in enumerate(chosen)}
         shown = "\n\n".join(
-            prompts.show(s["evidence"][pid], lab, self.titles.get(s["evidence"][pid].paper, ""))
-            for lab, pid in labels.items()
+            prompts.show(s["evidence"][pid], lab, self.titles.get(s["evidence"][pid].paper, "")) for lab, pid in labels.items()
         )
         msgs = prompts.draft(s["question"], s["parts"], shown)
         try:
@@ -258,9 +257,7 @@ class Auditor:
                 *s["trace"],
                 t.event(
                     "verify",
-                    claims=[
-                        {"text": r.text, "ok": r.ok, "problems": r.problems, "entailment": r.entailment} for r in out
-                    ],
+                    claims=[{"text": r.text, "ok": r.ok, "problems": r.problems, "entailment": r.entailment} for r in out],
                 ),
             ],
         }
@@ -389,9 +386,7 @@ class Auditor:
         if not question:
             raise ValueError("empty question")
         limit = 12 + 2 * self.cfg.max_rewrites + 2 * self.cfg.max_repairs
-        for step in self.graph.stream(
-            {"question": question, "trace": []}, {"recursion_limit": limit}, stream_mode="updates"
-        ):
+        for step in self.graph.stream({"question": question, "trace": []}, {"recursion_limit": limit}, stream_mode="updates"):
             yield from step.items()
 
     def ask(self, question: str) -> dict[str, Any]:
@@ -438,9 +433,7 @@ def _agreement(reports: list[ClaimReport]) -> list[dict[str, Any]]:
                 t = tension(a, b)
             except ValueError:
                 continue
-            out.append(
-                {"claims": [i, j], "quantity": str(ca), "a": a.text, "b": b.text, "sigma": round(float(t.sigma), 2)}
-            )
+            out.append({"claims": [i, j], "quantity": str(ca), "a": a.text, "b": b.text, "sigma": round(float(t.sigma), 2)})
     return out
 
 

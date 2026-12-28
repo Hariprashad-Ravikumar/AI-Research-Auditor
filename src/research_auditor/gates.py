@@ -24,9 +24,7 @@ from .quantities import Match, Quantity, Verdict, check, parse
 
 # Names like a09m130 or cB211.072.64. Letters and digits together, not a number with a unit.
 _IDENT = re.compile(r"\b(?=[A-Za-z.\-]*\d)(?=[\d.\-]*[A-Za-z])[A-Za-z][A-Za-z0-9]*(?:[.\-][A-Za-z0-9]+)*\b")
-_NOT_IDENT = re.compile(
-    r"^(?:SU|SO|U|O|N|Nf|Q|x|L|T|b|P|Eq|Fig|Table|Ref|Sec|p|v|e|E|K|S|g|m|a|r|c|d|z|t)[\d.\-]*$|^\w\d$"
-)
+_NOT_IDENT = re.compile(r"^(?:SU|SO|U|O|N|Nf|Q|x|L|T|b|P|Eq|Fig|Table|Ref|Sec|p|v|e|E|K|S|g|m|a|r|c|d|z|t)[\d.\-]*$|^\w\d$")
 
 
 @dataclass
@@ -244,11 +242,7 @@ def audit_claim(
     ]
     rep.entailment, rep.span = best_window(text, passages, scorer, results)
     if rep.entailment is not None:
-        strong = num.ok and any(
-            r.match.claim.errors or r.match.claim.unit or r.match.claim.quantum < 1 for r in results
-        )
+        strong = num.ok and any(r.match.claim.errors or r.match.claim.unit or r.match.claim.quantum < 1 for r in results)
         bar = th.entail_with_numbers if strong else th.entail
-        rep.checks.append(
-            Check("entailment", rep.entailment >= bar, f"entailment {rep.entailment:.2f}, needs {bar:.2f}")
-        )
+        rep.checks.append(Check("entailment", rep.entailment >= bar, f"entailment {rep.entailment:.2f}, needs {bar:.2f}"))
     return rep

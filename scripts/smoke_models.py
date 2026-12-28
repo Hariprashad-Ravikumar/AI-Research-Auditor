@@ -33,7 +33,5 @@ if os.environ.get("AUDITOR_BASE_URL"):
     llm = ChatModel.from_env()
     passage = '<passage label="P1" source="demo">\n' + "The axial charge is g_A = 1.246(28). " * 60 + "\n</passage>"
     for _ in range(2):
-        got, usage = llm.ask(
-            prompts.draft("What is the axial charge?", ["What is the axial charge?"], passage), prompts.Draft
-        )
+        got, usage = llm.ask(prompts.draft("What is the axial charge?", ["What is the axial charge?"], passage), prompts.Draft)
         print(llm.name, got, usage)

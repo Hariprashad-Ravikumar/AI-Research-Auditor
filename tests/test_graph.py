@@ -9,9 +9,7 @@ YES = {"answered": True, "missing": ""}
 
 
 def auditor(llm, **cfg):
-    return Auditor(
-        LocalTools(small_store()), llm, relevance=Overlap(flip=True), entailment=Overlap(), config=Config(**cfg)
-    )
+    return Auditor(LocalTools(small_store()), llm, relevance=Overlap(flip=True), entailment=Overlap(), config=Config(**cfg))
 
 
 def test_verified_answer():
@@ -61,17 +59,13 @@ def test_invented_citation_never_ships():
 
 
 def test_true_but_beside_the_point_is_a_refusal():
-    llm = ScriptedLLM(
-        Draft=[{"claims": [GOOD], "missing": ""}], Coverage=[{"answered": False, "missing": "the scalar charge"}]
-    )
+    llm = ScriptedLLM(Draft=[{"claims": [GOOD], "missing": ""}], Coverage=[{"answered": False, "missing": "the scalar charge"}])
     out = auditor(llm).ask("What is the isovector scalar charge?")
     assert out["status"] == "refused" and out["missing"] == "the scalar charge"
 
 
 def test_rewrites_are_bounded():
-    llm = ScriptedLLM(
-        Plan=[{"parts": ["zzz qqqq"]}], Rewrite=[{"query": "yyyy wwww"}], Draft=[{"claims": [], "missing": "x"}]
-    )
+    llm = ScriptedLLM(Plan=[{"parts": ["zzz qqqq"]}], Rewrite=[{"query": "yyyy wwww"}], Draft=[{"claims": [], "missing": "x"}])
     out = auditor(llm, relevance=0.9).ask("Compare zzz and qqqq?")
     assert out["rewrites"] == 2 and out["status"] == "refused" and out["missing"] == "x"
 

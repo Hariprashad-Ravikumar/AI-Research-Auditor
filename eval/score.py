@@ -43,7 +43,7 @@ def has_value(gold: str, text: str) -> bool:
     for q in parse(text):
         if compare(q, want).ok:
             factor = want.unit.scale / q.unit.scale if want.unit and q.unit else 1
-            if q.is_count or abs(q.value - want.value * factor) <= abs(want.value * factor) * 2 / 100:
+            if abs(q.value - want.value * factor) <= abs(want.value * factor) * 2 / 100:
                 return True
     return False
 
@@ -103,9 +103,7 @@ def score_answers() -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
             good = sum(r["outcome"] in ("right", "right-refusal") for _, r in rows)
             wrong = sum(r["outcome"] == "wrong" for _, r in rows)
             answered = [r for _, r in rows if r["outcome"] in ("right", "partial", "wrong")]
-            found = [
-                all(set(e) & set(r["shown"]) for e in q["evidence"]) for q, r in real if len(q["evidence"][0]) < 40
-            ]
+            found = [all(set(e) & set(r["shown"]) for e in q["evidence"]) for q, r in real if len(q["evidence"][0]) < 40]
             secs = sorted(r["cost"]["llm_seconds"] for _, r in rows)
             table[model][system] = {
                 "n": len(rows),
@@ -113,9 +111,7 @@ def score_answers() -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
                 "right_ci": wilson(good, len(rows)),
                 "wrong": wrong,
                 "wrong_ci": wilson(wrong, len(rows)),
-                "answerable": {
-                    k: sum(r["outcome"] == k for _, r in real) for k in ("right", "partial", "wrong", "refused")
-                },
+                "answerable": {k: sum(r["outcome"] == k for _, r in real) for k in ("right", "partial", "wrong", "refused")},
                 "by_type": {
                     t: [
                         sum(r["outcome"] == "right" for q, r in real if q["type"] == t),
@@ -128,9 +124,7 @@ def score_answers() -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
                 "evidence_shown": [sum(found), len(found)],
                 "seconds_median": round(statistics.median(secs), 1) if secs else 0,
                 "seconds_p90": round(secs[int(0.9 * (len(secs) - 1))], 1) if secs else 0,
-                "tokens_mean": round(
-                    statistics.mean(r["cost"]["prompt_tokens"] + r["cost"]["output_tokens"] for _, r in rows)
-                ),
+                "tokens_mean": round(statistics.mean(r["cost"]["prompt_tokens"] + r["cost"]["output_tokens"] for _, r in rows)),
                 "calls_mean": round(statistics.mean(r["cost"]["llm_calls"] for _, r in rows), 2),
                 "sentences_removed": sum(len(r["removed"]) for _, r in rows),
                 "errors": sum(any("error" in e for e in r["trace"]) for _, r in rows),

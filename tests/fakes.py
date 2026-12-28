@@ -47,9 +47,7 @@ class Overlap:
 
 def small_store():
     papers = [
-        Paper(
-            "2401.00001", "v1", "Nucleon charges from clover fermions", ["Ada One", "Bo Two"], "cc-by", "https://x/1"
-        ),
+        Paper("2401.00001", "v1", "Nucleon charges from clover fermions", ["Ada One", "Bo Two"], "cc-by", "https://x/1"),
         Paper("2401.00002", "v1", "Tensor charge with twisted mass", ["Cy Three"], "cc-by", "https://x/2"),
     ]
 

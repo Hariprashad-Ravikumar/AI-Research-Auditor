@@ -35,9 +35,7 @@ def client() -> httpx.Client:
 
 def fetch_metadata(arxiv_id: str, http: httpx.Client) -> dict[str, Any]:
     """Title, authors and licence from arXiv's OAI-PMH interface, the only one that states the licence."""
-    r = http.get(
-        OAI, params={"verb": "GetRecord", "identifier": f"oai:arXiv.org:{arxiv_id}", "metadataPrefix": "arXiv"}
-    )
+    r = http.get(OAI, params={"verb": "GetRecord", "identifier": f"oai:arXiv.org:{arxiv_id}", "metadataPrefix": "arXiv"})
     r.raise_for_status()
     soup = BeautifulSoup(r.content, "xml")
     meta = soup.find("arXiv")
