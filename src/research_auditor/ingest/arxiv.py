@@ -312,6 +312,21 @@ def parse_html(html: str | bytes, paper: Paper) -> list[Passage]:
                 )
             )
         abstract.decompose()
+    elif paper.abstract:  # some HTML versions lose it, so take the one from the metadata
+        parts = re.split(r"\$([^$]+)\$", paper.abstract)
+        segs: list[Segment] = [["m", t, to_text(t)] if i % 2 else ["t", t] for i, t in enumerate(parts)]
+        pieces = _split(_join_numbers(segs))
+        for i, piece in enumerate(pieces):
+            out.append(
+                Passage(
+                    f"{paper.id}:abstract" + (f"~{i + 1}" if i else ""),
+                    paper.id,
+                    "abstract",
+                    "Abstract",
+                    "abstract",
+                    piece,
+                )
+            )
 
     seen: set[str] = set()
     for el in doc.find_all(["div", "figure"]):

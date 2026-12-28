@@ -124,15 +124,16 @@ class Quantity:
 _NUM = r"\d+(?:[,\u2009 ](?=\d{3}(?!\d)))?\d*(?:\.\d+)?|\.\d+"
 _SIGN = r"(?:(?<![\w)\]}.])[-−–+]\s?)?"
 _LABEL = (
-    r"(?:\s*[_^](?:\{{\(?(?P<l{n}>[A-Za-z][A-Za-z ,.+/ε-]*)\)?\}}|(?P<k{n}>[A-Za-z]{{1,12}}))"
+    r"(?:\s*[_^](?:\{{\(?(?P<l{n}>[A-Za-zχ][A-Za-z ,.+/ε-]*)\)?\}}|(?P<k{n}>[A-Za-zχ]{{1,12}}))"
     r"|\s*\[(?P<m{n}>[A-Za-z]{{3,5}})\]|\s*\((?P<n{n}>stat|sys|syst|total|tot)\.?\))?"
 )
-_PAREN = "".join(rf"(?:\s?\((?P<e{n}>\d+(?:\.\d+)?)\)" + _LABEL.format(n=n) for n in range(1, 6)) + ")?" * 5
+_PAREN = "".join(rf"(?:\s?\((?P<e{n}>\d+(?:\.\d+)?)\)" + _LABEL.format(n=n) for n in range(1, 8)) + ")?" * 7
 _POW = r"(?:\s*(?:[×x*]|·)\s*10\^?\{?(?P<x>[-−+]?\s?\d+|[⁻]?[¹²³⁴⁵⁶⁷⁸⁹⁰]+)\}?)"
 
 # Some papers append the total in square brackets, as in 1.4555(47)(32)[57].
 _TOTAL = r"(?:(?<=[)a-z}])\s?\[(?P<total>\d+(?:\.\d+)?)\](?!\s*[,;.]?\s*\[))?"
-_PLAIN = re.compile(rf"(?P<v>{_SIGN}(?:{_NUM})){_PAREN}{_TOTAL}{_POW}?")
+_TOTAL_FIRST = r"(?:\s?\[(?P<total0>\d+(?:\.\d+)?)\]\s?_\{?tot\}?(?=\s?\())?"
+_PLAIN = re.compile(rf"(?P<v>{_SIGN}(?:{_NUM})){_TOTAL_FIRST}{_PAREN}{_TOTAL}{_POW}?")
 _PMS = "".join(rf"(?:\s*(?:±|\+/-|\+-)\s*(?P<e{n}>{_NUM})" + _LABEL.format(n=n) for n in range(1, 4)) + ")?" * 2 + ")"
 _PM = re.compile(rf"(?P<open>[(\[]\s*)?(?P<v>{_SIGN}(?:{_NUM})){_PMS}(?(open)\s*[)\]])(?:{_POW})?")
 _ASYM = re.compile(
@@ -248,12 +249,12 @@ def parse(text: str) -> list[Quantity]:
         if prev.isalpha() or prev in "_^" or (prev == "." and m.start("v") > 1 and text[m.start("v") - 2].isdigit()):
             continue
         errs_ = []
-        for n in range(1, 6):
+        for n in range(1, 8):
             if (e := m[f"e{n}"]) is None:
                 break
             size = _dec(e) if "." in e else _dec(e) * _quantum(m["v"])
             errs_.append(Err(size, size, _labels(m, n)))
-        total = m["total"] if has_err else None
+        total = (m["total0"] or m["total"]) if has_err else None
         add(
             m,
             tuple(errs_),

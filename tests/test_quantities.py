@@ -135,6 +135,12 @@ def test_total_error_in_brackets():
     assert check("0.1409(60)_{stat}(38)_{syst}[69]", "0.1409(60)_{stat}(38)_{syst}[69]")[0].verdict is V.EXACT
 
 
+def test_total_error_first():
+    q = one("g_T = 1.0264[77]_tot(53)_stat(13)_a(46)_FV(01)_χ(28)_ex(04)_re")
+    assert q.total_error == D("0.0077") and len(q.errors) == 6
+    assert check("1.0264(77)", q.text)[0].ok
+
+
 def test_symbol_with_two_values_in_the_source():
     src = "We find σ_πN = 41.9(8.1) MeV. An earlier review quotes 60.9(6.5) MeV."
     assert check("σ_πN = 41.9(8.1) MeV", src)[0].ok

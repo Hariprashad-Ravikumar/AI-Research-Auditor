@@ -249,7 +249,7 @@ class _Reader:
 def to_text(src: str) -> str:
     """Linearise LaTeX math."""
     src = src.replace("\\displaystyle", "").replace("%\n", "")
-    src = re.sub(r"\\(?:penalty\s*-?\d+|[hvm]skip\s*-?[\d.]+\s*(?:pt|em|ex|mu|cm)(?:\s*plus\s*[\d.]+\w+)?)", " ", src)
+    src = re.sub(r"\\(?:penalty\s*-?\d*|[hvm]skip\s*-?[\d.]+\s*(?:pt|em|ex|mu|cm)(?:\s*plus\s*[\d.]+\w+)?)", " ", src)
     src = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}(?:\[[^\]]*\])?", " ", src)
     out = _Reader(src).run()
     out = re.sub(r"\s+", " ", out)
