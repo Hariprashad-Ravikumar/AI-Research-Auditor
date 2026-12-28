@@ -1,0 +1,138 @@
+{"id": "dev-converted-04", "numbers": true, "why": "1 number matched", "nli": 0.0039, "nli_whole": 0.0012, "ms": {"numbers": 3.96, "nli": 869.7, "judge": 5764}, "judge": 0.0}
+{"id": "dev-converted-10", "numbers": true, "why": "2 numbers matched", "nli": 0.0025, "nli_whole": 0.0025, "ms": {"numbers": 2.04, "nli": 1037.0, "judge": 5385}, "judge": 0.0}
+{"id": "dev-converted-16", "numbers": true, "why": "3 numbers matched", "nli": 0.1078, "nli_whole": 0.0277, "ms": {"numbers": 1.26, "nli": 455.0, "judge": 3798}, "judge": 0.0}
+{"id": "dev-converted-22", "numbers": true, "why": "1 number matched", "nli": 0.0061, "nli_whole": 0.0031, "ms": {"numbers": 0.79, "nli": 353.6, "judge": 3668}, "judge": 0.0}
+{"id": "dev-converted-28", "numbers": true, "why": "3 numbers matched", "nli": 0.0008, "nli_whole": 0.0, "ms": {"numbers": 0.79, "nli": 194.2, "judge": 2865}, "judge": 0.0}
+{"id": "dev-digit-04", "numbers": false, "why": "0.50 fm is not in the source", "nli": 0.0002, "nli_whole": 0.0002, "ms": {"numbers": 1.29, "nli": 818.6, "judge": 3475}, "judge": 0.0}
+{"id": "dev-digit-10", "numbers": false, "why": "-0.60 is not in the source", "nli": 0.9862, "nli_whole": 0.0, "ms": {"numbers": 2.19, "nli": 1089.4, "judge": 6364}, "judge": 0.0}
+{"id": "dev-digit-16", "numbers": false, "why": "202 MeV is not in the source", "nli": 0.1223, "nli_whole": 0.0183, "ms": {"numbers": 1.77, "nli": 483.6, "judge": 4916}, "judge": 0.0}
+{"id": "dev-digit-22", "numbers": false, "why": "3.0 is not in the source", "nli": 0.0332, "nli_whole": 0.0012, "ms": {"numbers": 1.72, "nli": 1676.2, "judge": 5311}, "judge": 0.0}
+{"id": "dev-digit-28", "numbers": false, "why": "193 MeV is not in the source", "nli": 0.9751, "nli_whole": 0.9751, "ms": {"numbers": 2.4, "nli": 903.5, "judge": 5806}, "judge": 0.0}
+{"id": "dev-digit-34", "numbers": false, "why": ".121 is not in the source; cE211.044.121 is not named in the cited passage", "nli": 0.0026, "nli_whole": 0.0012, "ms": {"numbers": 1.17, "nli": 406.3, "judge": 4419}, "judge": 0.0}
+{"id": "dev-digit-40", "numbers": false, "why": "5.92 is not in the source", "nli": 0.064, "nli_whole": 0.064, "ms": {"numbers": 2.3, "nli": 697.7, "judge": 6034}, "judge": 0.0}
+{"id": "dev-error-size-01", "numbers": false, "why": "-0.01792(260)(18) against -0.01792(195)(18): different uncertainty", "nli": 0.2856, "nli_whole": 0.1496, "ms": {"numbers": 1.25, "nli": 335.3, "judge": 4014}, "judge": 0.0}
+{"id": "dev-error-size-07", "numbers": false, "why": "-0.0050(2)^stat(8)^sys against -0.0050(4)^stat(8)^sys: different uncertainty", "nli": 0.9685, "nli_whole": 0.0006, "ms": {"numbers": 1.1, "nli": 745.9, "judge": 3784}, "judge": 0.0}
+{"id": "dev-error-size-13", "numbers": false, "why": "-0.0050(6)^stat(8)^sys against -0.0050(4)^stat(8)^sys: different uncertainty", "nli": 0.0327, "nli_whole": 0.0077, "ms": {"numbers": 1.52, "nli": 1708.3, "judge": 4409}, "judge": 0.0}
+{"id": "dev-error-size-19", "numbers": false, "why": "11.766(61) against 11.766(30): different uncertainty", "nli": 0.9834, "nli_whole": 0.0064, "ms": {"numbers": 1.41, "nli": 881.5, "judge": 4694}, "judge": 0.0}
+{"id": "dev-in-error-bar-05", "numbers": false, "why": "-0.0052(4)^stat(8)^sys against -0.0050(4)^stat(8)^sys: inside the error bar, but not the reported value", "nli": 0.0067, "nli_whole": 0.0067, "ms": {"numbers": 1.51, "nli": 2768.0, "judge": 4538}, "judge": 0.0}
+{"id": "dev-in-error-bar-11", "numbers": false, "why": "1.260(24) against 1.250(24): inside the error bar, but not the reported value", "nli": 0.0062, "nli_whole": 0.0003, "ms": {"numbers": 1.62, "nli": 3331.5, "judge": 4541}, "judge": 0.0}
+{"id": "dev-in-error-bar-17", "numbers": false, "why": "1671.34(43) MeV against 1671.01(43) MeV: inside the error bar, but not the reported value", "nli": 0.0038, "nli_whole": 0.0038, "ms": {"numbers": 1.57, "nli": 965.7, "judge": 4972}, "judge": 0.0}
+{"id": "dev-other-value-00", "numbers": true, "why": "1 number matched", "nli": 0.018, "nli_whole": 0.018, "ms": {"numbers": 1.66, "nli": 1092.3, "judge": 4242}, "judge": 0.0}
+{"id": "dev-other-value-06", "numbers": true, "why": "2 numbers matched", "nli": 0.9922, "nli_whole": 0.0013, "ms": {"numbers": 2.1, "nli": 3000.1, "judge": 6176}, "judge": 0.0}
+{"id": "dev-plus-minus-03", "numbers": true, "why": "1 number matched", "nli": 0.0012, "nli_whole": 0.0003, "ms": {"numbers": 0.97, "nli": 462.7, "judge": 3642}, "judge": 0.0}
+{"id": "dev-plus-minus-09", "numbers": true, "why": "9 numbers matched", "nli": 0.0072, "nli_whole": 0.0072, "ms": {"numbers": 2.34, "nli": 1208.2, "judge": 6352}, "judge": 0.0}
+{"id": "dev-rounded-03", "numbers": true, "why": "1 number matched", "nli": 0.989, "nli_whole": 0.0022, "ms": {"numbers": 1.49, "nli": 612.5, "judge": 4399}, "judge": 0.0}
+{"id": "dev-rounded-09", "numbers": true, "why": "9 numbers matched", "nli": 0.9883, "nli_whole": 0.8059, "ms": {"numbers": 2.23, "nli": 1148.3, "judge": 6339}, "judge": 0.0}
+{"id": "dev-sign-05", "numbers": false, "why": "-1.62 GeV against 1.62 GeV: opposite sign", "nli": 0.0164, "nli_whole": 0.0164, "ms": {"numbers": 0.89, "nli": 261.5, "judge": 3322}, "judge": 0.0}
+{"id": "dev-sign-11", "numbers": false, "why": "-0.75 fm against 0.75 fm: opposite sign", "nli": 0.0052, "nli_whole": 0.0052, "ms": {"numbers": 1.23, "nli": 284.2, "judge": 3654}, "judge": 0.0}
+{"id": "dev-sign-17", "numbers": false, "why": "-36.135 is not in the source; hskip is not named in the cited passage", "nli": 0.9206, "nli_whole": 0.9206, "ms": {"numbers": 3.32, "nli": 1166.1, "judge": 11640}, "judge": 0.0}
+{"id": "dev-sign-23", "numbers": false, "why": "-0.049 fm against 0.049 fm: opposite sign", "nli": 0.0039, "nli_whole": 0.001, "ms": {"numbers": 1.46, "nli": 600.6, "judge": 4654}, "judge": 0.0}
+{"id": "dev-sign-29", "numbers": false, "why": "-0.2 against 0.2: opposite sign", "nli": 0.0228, "nli_whole": 0.001, "ms": {"numbers": 1.33, "nli": 931.3, "judge": 5527}, "judge": 0.0}
+{"id": "dev-sign-35", "numbers": false, "why": "-0.40% against 0.40%: opposite sign", "nli": 0.0137, "nli_whole": 0.0137, "ms": {"numbers": 1.32, "nli": 304.9, "judge": 3914}, "judge": 0.0}
+{"id": "dev-sign-41", "numbers": false, "why": "-0.020 against 0.020: opposite sign", "nli": 0.0034, "nli_whole": 0.0034, "ms": {"numbers": 1.0, "nli": 249.1, "judge": 2953}, "judge": 0.0}
+{"id": "dev-unit-02", "numbers": false, "why": "0.049 fm^2 against 0.049 fm: different unit", "nli": 0.1064, "nli_whole": 0.0055, "ms": {"numbers": 2.32, "nli": 652.1, "judge": 4837}, "judge": 0.0}
+{"id": "dev-unit-08", "numbers": false, "why": "0.09 fm^2 against 0.09 fm: different unit", "nli": 0.9952, "nli_whole": 0.978, "ms": {"numbers": 4.1, "nli": 1673.8, "judge": 8596}, "judge": 0.0}
+{"id": "dev-unit-14", "numbers": false, "why": "1 fm^2 against 1 fm: different unit", "nli": 0.0044, "nli_whole": 0.0014, "ms": {"numbers": 1.39, "nli": 3190.1, "judge": 5054}, "judge": 0.0}
+{"id": "dev-unit-20", "numbers": false, "why": "220 GeV against 220 MeV: different power of ten", "nli": 0.9871, "nli_whole": 0.0285, "ms": {"numbers": 2.49, "nli": 871.5, "judge": 6161}, "judge": 0.0}
+{"id": "dev-unit-26", "numbers": false, "why": "0.057 fm^2 against 0.057 fm: different unit", "nli": 0.008, "nli_whole": 0.008, "ms": {"numbers": 1.16, "nli": 317.9, "judge": 3985}, "judge": 0.0}
+{"id": "dev-unit-32", "numbers": false, "why": "340 GeV against 340 MeV: different power of ten", "nli": 0.0721, "nli_whole": 0.015, "ms": {"numbers": 1.34, "nli": 2418.5, "judge": 4176}, "judge": 0.0}
+{"id": "dev-unit-38", "numbers": false, "why": "0.05 fm^2 against 0.05 fm: different unit", "nli": 0.0014, "nli_whole": 0.0008, "ms": {"numbers": 0.75, "nli": 208.1, "judge": 2680}, "judge": 0.0}
+{"id": "dev-unit-44", "numbers": false, "why": "0.4 fm^2 against 0.4 fm: different unit", "nli": 0.0016, "nli_whole": 0.0015, "ms": {"numbers": 0.77, "nli": 480.5, "judge": 3044}, "judge": 0.0}
+{"id": "dev-verbatim-05", "numbers": true, "why": "4 numbers matched", "nli": 0.9923, "nli_whole": 0.1057, "ms": {"numbers": 2.09, "nli": 978.7, "judge": 6363}, "judge": 1.0}
+{"id": "dev-verbatim-11", "numbers": true, "why": "1 number matched", "nli": 0.9853, "nli_whole": 0.0002, "ms": {"numbers": 1.62, "nli": 731.5, "judge": 5713}, "judge": 1.0}
+{"id": "dev-verbatim-17", "numbers": true, "why": "1 number matched", "nli": 0.9765, "nli_whole": 0.9612, "ms": {"numbers": 1.02, "nli": 423.6, "judge": 3320}, "judge": 1.0}
+{"id": "dev-verbatim-23", "numbers": true, "why": "1 number matched", "nli": 0.9865, "nli_whole": 0.8374, "ms": {"numbers": 1.82, "nli": 360.4, "judge": 3476}, "judge": 1.0}
+{"id": "dev-verbatim-29", "numbers": true, "why": "2 numbers matched", "nli": 0.9952, "nli_whole": 0.0004, "ms": {"numbers": 2.55, "nli": 1363.5, "judge": 6877}, "judge": 0.0}
+{"id": "dev-verbatim-35", "numbers": true, "why": "1 number matched", "nli": 0.9929, "nli_whole": 0.0097, "ms": {"numbers": 1.52, "nli": 613.6, "judge": 5299}, "judge": 0.0}
+{"id": "dev-verbatim-41", "numbers": true, "why": "1 number matched", "nli": 0.9924, "nli_whole": 0.0096, "ms": {"numbers": 1.07, "nli": 450.9, "judge": 4815}, "judge": 1.0}
+{"id": "dev-verbatim-words-02", "numbers": true, "why": "1 number matched", "nli": 0.9958, "nli_whole": 0.9449, "ms": {"numbers": 2.33, "nli": 766.0, "judge": 5875}, "judge": 1.0}
+{"id": "dev-verbatim-words-08", "numbers": true, "why": "1 number matched", "nli": 0.9962, "nli_whole": 0.654, "ms": {"numbers": 1.8, "nli": 628.2, "judge": 4274}, "judge": 0.0}
+{"id": "dev-verbatim-words-14", "numbers": true, "why": "1 number matched", "nli": 0.9888, "nli_whole": 0.0026, "ms": {"numbers": 0.97, "nli": 505.4, "judge": 3739}, "judge": 0.0}
+{"id": "dev-verbatim-words-20", "numbers": true, "why": "3 numbers matched", "nli": 0.9938, "nli_whole": 0.0526, "ms": {"numbers": 2.27, "nli": 536.2, "judge": 4866}, "judge": 1.0}
+{"id": "dev-verbatim-words-26", "numbers": true, "why": "1 number matched", "nli": 0.9724, "nli_whole": 0.0002, "ms": {"numbers": 1.0, "nli": 198.5, "judge": 3038}, "judge": 0.0}
+{"id": "dev-verbatim-words-32", "numbers": true, "why": "no numbers to check", "nli": 0.9928, "nli_whole": 0.0003, "ms": {"numbers": 0.66, "nli": 435.2, "judge": 3201}, "judge": 1.0}
+{"id": "dev-verbatim-words-38", "numbers": true, "why": "no numbers to check", "nli": 0.9959, "nli_whole": 0.2004, "ms": {"numbers": 2.05, "nli": 3205.1, "judge": 5014}, "judge": 0.0}
+{"id": "dev-verbatim-words-44", "numbers": true, "why": "no numbers to check", "nli": 0.9975, "nli_whole": 0.9773, "ms": {"numbers": 0.96, "nli": 994.3, "judge": 4054}, "judge": 1.0}
+{"id": "dev-wording-05", "numbers": true, "why": "2 numbers matched", "nli": 0.0007, "nli_whole": 0.0007, "ms": {"numbers": 2.02, "nli": 1635.3, "judge": 5826}, "judge": 0.0}
+{"id": "dev-wording-11", "numbers": true, "why": "no numbers to check", "nli": 0.9955, "nli_whole": 0.1879, "ms": {"numbers": 0.72, "nli": 972.0, "judge": 3252}, "judge": 0.0}
+{"id": "dev-wording-17", "numbers": true, "why": "6 numbers matched", "nli": 0.0046, "nli_whole": 0.0025, "ms": {"numbers": 1.43, "nli": 718.1, "judge": 4276}, "judge": 0.0}
+{"id": "dev-wording-23", "numbers": true, "why": "2 numbers matched", "nli": 0.9893, "nli_whole": 0.0715, "ms": {"numbers": 1.09, "nli": 1953.6, "judge": 4883}, "judge": 0.0}
+{"id": "dev-wording-29", "numbers": true, "why": "no numbers to check", "nli": 0.0001, "nli_whole": 0.0001, "ms": {"numbers": 1.14, "nli": 2387.0, "judge": 4438}, "judge": 0.0}
+{"id": "dev-wording-35", "numbers": true, "why": "no numbers to check", "nli": 0.9927, "nli_whole": 0.0018, "ms": {"numbers": 1.27, "nli": 1572.8, "judge": 4623}, "judge": 0.0}
+{"id": "dev-wording-41", "numbers": true, "why": "no numbers to check", "nli": 0.0125, "nli_whole": 0.0009, "ms": {"numbers": 1.21, "nli": 2074.2, "judge": 4700}, "judge": 0.0}
+{"id": "test-converted-02", "numbers": true, "why": "7 numbers matched", "nli": 0.0759, "nli_whole": 0.0003, "ms": {"numbers": 1.7, "nli": 743.7, "judge": 5255}, "judge": 0.0}
+{"id": "test-converted-08", "numbers": true, "why": "2 numbers matched", "nli": 0.001, "nli_whole": 0.0002, "ms": {"numbers": 0.93, "nli": 632.2, "judge": 3805}, "judge": 0.0}
+{"id": "test-converted-14", "numbers": true, "why": "4 numbers matched", "nli": 0.0084, "nli_whole": 0.0018, "ms": {"numbers": 1.31, "nli": 422.4, "judge": 4513}, "judge": 0.0}
+{"id": "test-converted-20", "numbers": true, "why": "5 numbers matched", "nli": 0.611, "nli_whole": 0.611, "ms": {"numbers": 1.35, "nli": 252.5, "judge": 4068}, "judge": 0.0}
+{"id": "test-converted-26", "numbers": true, "why": "2 numbers matched", "nli": 0.9483, "nli_whole": 0.145, "ms": {"numbers": 1.18, "nli": 598.8, "judge": 4783}, "judge": 0.0}
+{"id": "test-converted-32", "numbers": true, "why": "1 number matched", "nli": 0.0013, "nli_whole": 0.0006, "ms": {"numbers": 1.77, "nli": 1005.4, "judge": 6468}, "judge": 0.0}
+{"id": "test-converted-38", "numbers": true, "why": "1 number matched", "nli": 0.1651, "nli_whole": 0.0052, "ms": {"numbers": 0.93, "nli": 420.1, "judge": 4043}, "judge": 0.0}
+{"id": "test-converted-44", "numbers": true, "why": "3 numbers matched", "nli": 0.8741, "nli_whole": 0.001, "ms": {"numbers": 1.5, "nli": 573.5, "judge": 5589}, "judge": 0.0}
+{"id": "test-digit-05", "numbers": false, "why": "0.9989(12) [35] against 0.9998(12) [35]: inside the error bar, but not the reported value", "nli": 0.9947, "nli_whole": 0.8151, "ms": {"numbers": 1.61, "nli": 976.5, "judge": 5142}, "judge": 0.0}
+{"id": "test-digit-11", "numbers": false, "why": "0.021 is not in the source", "nli": 0.0009, "nli_whole": 0.0009, "ms": {"numbers": 1.49, "nli": 1558.1, "judge": 5335}, "judge": 0.0}
+{"id": "test-digit-17", "numbers": false, "why": "53(13) MeV is not in the source", "nli": 0.001, "nli_whole": 0.0003, "ms": {"numbers": 1.01, "nli": 658.0, "judge": 3787}, "judge": 0.0}
+{"id": "test-digit-23", "numbers": false, "why": "0.42 against 0.35(20): inside the error bar, but not the reported value", "nli": 0.1095, "nli_whole": 0.1095, "ms": {"numbers": 1.52, "nli": 699.3, "judge": 5339}, "judge": 0.0}
+{"id": "test-digit-29", "numbers": false, "why": "22.67228 is not in the source; hskip-22.67228pt is not named in the cited passage", "nli": 0.9875, "nli_whole": 0.0054, "ms": {"numbers": 5.46, "nli": 1605.3, "judge": 11931}, "judge": 0.0}
+{"id": "test-digit-35", "numbers": false, "why": "2.1 fm is not in the source", "nli": 0.0012, "nli_whole": 0.0008, "ms": {"numbers": 0.84, "nli": 205.6, "judge": 3205}, "judge": 0.0}
+{"id": "test-digit-41", "numbers": false, "why": "3.0 GeV2 is not in the source; GeV2 is not named in the cited passage", "nli": 0.9506, "nli_whole": 0.0571, "ms": {"numbers": 1.83, "nli": 562.6, "judge": 4295}, "judge": 0.0}
+{"id": "test-error-size-02", "numbers": false, "why": "0.055(19)(1)_CC against 0.055(9)(1)_CC: different uncertainty", "nli": 0.0069, "nli_whole": 0.0042, "ms": {"numbers": 0.77, "nli": 558.5, "judge": 3053}, "judge": 0.0}
+{"id": "test-error-size-08", "numbers": false, "why": "-0.0050(9)(4) against -0.0050(4)(4): different uncertainty", "nli": 0.4042, "nli_whole": 0.0178, "ms": {"numbers": 1.86, "nli": 1588.0, "judge": 6042}, "judge": 0.0}
+{"id": "test-error-size-14", "numbers": false, "why": "0.271(49) against 0.271(37): different uncertainty", "nli": 0.0134, "nli_whole": 0.0085, "ms": {"numbers": 1.35, "nli": 568.5, "judge": 3975}, "judge": 0.0}
+{"id": "test-error-size-20", "numbers": false, "why": "0.37(7) against 0.37(14): different uncertainty", "nli": 0.0381, "nli_whole": 0.0381, "ms": {"numbers": 1.65, "nli": 4591.1, "judge": 5877}, "judge": 0.0}
+{"id": "test-error-size-26", "numbers": false, "why": "0.9981(19) against 0.9981(9): different uncertainty", "nli": 0.0118, "nli_whole": 0.0004, "ms": {"numbers": 1.37, "nli": 1071.8, "judge": 4746}, "judge": 0.0}
+{"id": "test-error-size-32", "numbers": false, "why": "68.85(29)_stat(39)_syst(15)_scale[45] against 68.85(14)_stat(39)_syst(15)_scale[45]: different uncertainty", "nli": 0.903, "nli_whole": 0.0026, "ms": {"numbers": 1.79, "nli": 2867.4, "judge": 5724}, "judge": 0.0}
+{"id": "test-in-error-bar-01", "numbers": false, "why": "0.9988(9) against 0.9981(9): inside the error bar, but not the reported value", "nli": 0.1933, "nli_whole": 0.0008, "ms": {"numbers": 1.4, "nli": 1064.0, "judge": 4736}, "judge": 0.0}
+{"id": "test-in-error-bar-07", "numbers": false, "why": "-0.0002(25)_stat(41)_syst(5)_scale[49] against 0.0013(25)_stat(41)_syst(5)_scale[49]: inside the error bar, but not the reported value", "nli": 0.0122, "nli_whole": 0.0008, "ms": {"numbers": 1.11, "nli": 614.4, "judge": 3982}, "judge": 0.0}
+{"id": "test-in-error-bar-13", "numbers": false, "why": "69.05(34) against 69.27(34): inside the error bar, but not the reported value", "nli": 0.0067, "nli_whole": 0.0067, "ms": {"numbers": 1.48, "nli": 2803.0, "judge": 4910}, "judge": 0.0}
+{"id": "test-in-error-bar-19", "numbers": false, "why": "495.003(10) MeV against 495.011(10) MeV: inside the error bar, but not the reported value", "nli": 0.9962, "nli_whole": 0.4384, "ms": {"numbers": 2.44, "nli": 1208.7, "judge": 8356}, "judge": 0.0}
+{"id": "test-in-error-bar-25", "numbers": false, "why": "3.456(57) [33] is not in the source", "nli": 0.0035, "nli_whole": 0.0035, "ms": {"numbers": 1.68, "nli": 785.3, "judge": 5576}, "judge": 0.0}
+{"id": "test-in-error-bar-31", "numbers": false, "why": "-0.183(48) fm2 against -0.147(48) fm^2: inside the error bar, but not the reported value", "nli": 0.0017, "nli_whole": 0.0005, "ms": {"numbers": 1.26, "nli": 1307.3, "judge": 4396}, "judge": 0.0}
+{"id": "test-other-quantity-01", "numbers": true, "why": "9 numbers matched", "nli": 0.0405, "nli_whole": 0.0029, "ms": {"numbers": 1.99, "nli": 1311.9, "judge": 7321}, "judge": 0.0}
+{"id": "test-other-value-00", "numbers": true, "why": "1 number matched", "nli": 0.0009, "nli_whole": 0.0005, "ms": {"numbers": 1.88, "nli": 1798.8, "judge": 6708}, "judge": 0.0}
+{"id": "test-other-value-06", "numbers": false, "why": "0.271(37) against 0.271(37): belongs to another quantity", "nli": 0.8639, "nli_whole": 0.8639, "ms": {"numbers": 1.18, "nli": 1030.2, "judge": 3736}, "judge": 0.0}
+{"id": "test-other-value-12", "numbers": false, "why": "157.2(5) MeV against 157.2(5) MeV: belongs to another quantity", "nli": 0.982, "nli_whole": 0.5553, "ms": {"numbers": 2.43, "nli": 1880.6, "judge": 7907}, "judge": 0.0}
+{"id": "test-other-value-18", "numbers": false, "why": "(423.2 ± 4.2_stat ± 3.4_syst) × 10^-10 against (423.2 ± 4.2_stat ± 3.4_syst) × 10^-10: belongs to another quantity", "nli": 0.9896, "nli_whole": 0.0006, "ms": {"numbers": 2.14, "nli": 2140.9, "judge": 7293}, "judge": 0.0}
+{"id": "test-other-value-24", "numbers": false, "why": "13.857(14)_stat(78)_syst(7)_scale[81] against 13.857(14)_stat(78)_syst(7)_scale[81]: belongs to another quantity", "nli": 0.0014, "nli_whole": 0.0002, "ms": {"numbers": 1.33, "nli": 1403.6, "judge": 4464}, "judge": 0.0}
+{"id": "test-plus-minus-03", "numbers": true, "why": "1 number matched", "nli": 0.0099, "nli_whole": 0.005, "ms": {"numbers": 1.58, "nli": 1589.2, "judge": 6162}, "judge": 0.0}
+{"id": "test-plus-minus-09", "numbers": true, "why": "1 number matched", "nli": 0.0035, "nli_whole": 0.0035, "ms": {"numbers": 1.46, "nli": 1044.9, "judge": 4928}, "judge": 0.0}
+{"id": "test-plus-minus-15", "numbers": true, "why": "1 number matched", "nli": 0.0024, "nli_whole": 0.001, "ms": {"numbers": 1.13, "nli": 313.9, "judge": 4062}, "judge": 0.0}
+{"id": "test-rounded-01", "numbers": true, "why": "6 numbers matched", "nli": 0.9886, "nli_whole": 0.0139, "ms": {"numbers": 1.41, "nli": 333.2, "judge": 4029}, "judge": 0.0}
+{"id": "test-rounded-07", "numbers": true, "why": "1 number matched", "nli": 0.9834, "nli_whole": 0.0007, "ms": {"numbers": 1.73, "nli": 582.9, "judge": 5219}, "judge": 0.0}
+{"id": "test-rounded-13", "numbers": true, "why": "5 numbers matched", "nli": 0.9871, "nli_whole": 0.0013, "ms": {"numbers": 1.37, "nli": 613.4, "judge": 4396}, "judge": 0.0}
+{"id": "test-sign-04", "numbers": false, "why": "-0.330GeV against 0.330GeV: opposite sign", "nli": 0.045, "nli_whole": 0.0004, "ms": {"numbers": 1.42, "nli": 367.9, "judge": 4548}, "judge": 0.0}
+{"id": "test-sign-10", "numbers": false, "why": "-2.0 fm against 2.0 fm: opposite sign", "nli": 0.0167, "nli_whole": 0.0051, "ms": {"numbers": 1.4, "nli": 2130.8, "judge": 4647}, "judge": 0.0}
+{"id": "test-sign-16", "numbers": false, "why": "-42.2(2.4) MeV against 42.2(2.4) MeV: opposite sign", "nli": 0.9867, "nli_whole": 0.0004, "ms": {"numbers": 1.88, "nli": 1567.4, "judge": 6232}, "judge": 0.0}
+{"id": "test-sign-22", "numbers": false, "why": "-0.395 against 0.395: opposite sign", "nli": 0.0103, "nli_whole": 0.002, "ms": {"numbers": 0.75, "nli": 284.3, "judge": 2897}, "judge": 0.0}
+{"id": "test-sign-28", "numbers": false, "why": "-4.4 against 4.4: opposite sign", "nli": 0.0253, "nli_whole": 0.0039, "ms": {"numbers": 1.43, "nli": 1095.6, "judge": 4918}, "judge": 0.0}
+{"id": "test-sign-34", "numbers": false, "why": "-236.60(79)_stat(1.13)_syst[1.38] against 236.60(79)_stat(1.13)_syst[1.38]: opposite sign", "nli": 0.9499, "nli_whole": 0.0037, "ms": {"numbers": 1.56, "nli": 1116.3, "judge": 5942}, "judge": 0.0}
+{"id": "test-sign-40", "numbers": false, "why": "-7.64 against 7.64: opposite sign", "nli": 0.0003, "nli_whole": 0.0003, "ms": {"numbers": 1.53, "nli": 1097.2, "judge": 4788}, "judge": 0.0}
+{"id": "test-unit-01", "numbers": false, "why": "2 MeV is not in the source", "nli": 0.9854, "nli_whole": 0.0031, "ms": {"numbers": 0.93, "nli": 1102.6, "judge": 3995}, "judge": 0.0}
+{"id": "test-unit-07", "numbers": false, "why": "990 GeV against 990 MeV: different power of ten", "nli": 0.9785, "nli_whole": 0.0004, "ms": {"numbers": 1.63, "nli": 2507.8, "judge": 5313}, "judge": 0.0}
+{"id": "test-unit-13", "numbers": false, "why": "600 GeV is not in the source", "nli": 0.9938, "nli_whole": 0.9306, "ms": {"numbers": 1.59, "nli": 802.2, "judge": 5124}, "judge": 0.0}
+{"id": "test-unit-19", "numbers": false, "why": "-0.58(16) GeV against -0.58(16) MeV: different power of ten", "nli": 0.0626, "nli_whole": 0.0003, "ms": {"numbers": 1.53, "nli": 1263.7, "judge": 4944}, "judge": 0.0}
+{"id": "test-unit-25", "numbers": false, "why": "2 MeV is not in the source", "nli": 0.0635, "nli_whole": 0.0635, "ms": {"numbers": 0.55, "nli": 135.1, "judge": 2972}, "judge": 0.0}
+{"id": "test-unit-31", "numbers": false, "why": "0.3 fm^2 against 0.3 fm: different unit", "nli": 0.0041, "nli_whole": 0.0018, "ms": {"numbers": 0.99, "nli": 754.3, "judge": 4200}, "judge": 0.0}
+{"id": "test-unit-37", "numbers": false, "why": "1968.47 GeV against 1968.47 MeV: different power of ten", "nli": 0.0789, "nli_whole": 0.0031, "ms": {"numbers": 1.81, "nli": 4327.5, "judge": 6026}, "judge": 0.0}
+{"id": "test-unit-43", "numbers": false, "why": "340 GeV against 340 MeV: different power of ten", "nli": 0.3086, "nli_whole": 0.0002, "ms": {"numbers": 1.07, "nli": 490.6, "judge": 3405}, "judge": 0.0}
+{"id": "test-verbatim-04", "numbers": true, "why": "5 numbers matched", "nli": 0.9812, "nli_whole": 0.0007, "ms": {"numbers": 2.14, "nli": 1115.5, "judge": 6846}, "judge": 0.0}
+{"id": "test-verbatim-10", "numbers": true, "why": "5 numbers matched", "nli": 0.9953, "nli_whole": 0.2397, "ms": {"numbers": 2.38, "nli": 1665.0, "judge": 8754}, "judge": 1.0}
+{"id": "test-verbatim-16", "numbers": true, "why": "2 numbers matched", "nli": 0.9729, "nli_whole": 0.0021, "ms": {"numbers": 3.07, "nli": 1058.9, "judge": 6319}, "judge": 1.0}
+{"id": "test-verbatim-22", "numbers": true, "why": "1 number matched", "nli": 0.9838, "nli_whole": 0.0002, "ms": {"numbers": 1.4, "nli": 343.6, "judge": 4037}, "judge": 1.0}
+{"id": "test-verbatim-28", "numbers": true, "why": "5 numbers matched", "nli": 0.9617, "nli_whole": 0.0065, "ms": {"numbers": 1.88, "nli": 352.1, "judge": 3890}, "judge": 1.0}
+{"id": "test-verbatim-34", "numbers": true, "why": "1 number matched", "nli": 0.9969, "nli_whole": 0.0117, "ms": {"numbers": 2.23, "nli": 930.9, "judge": 5863}, "judge": 1.0}
+{"id": "test-verbatim-40", "numbers": true, "why": "5 numbers matched", "nli": 0.9862, "nli_whole": 0.3982, "ms": {"numbers": 2.9, "nli": 828.5, "judge": 6123}, "judge": 1.0}
+{"id": "test-verbatim-words-01", "numbers": true, "why": "no numbers to check", "nli": 0.996, "nli_whole": 0.9916, "ms": {"numbers": 1.55, "nli": 1430.0, "judge": 4284}, "judge": 1.0}
+{"id": "test-verbatim-words-07", "numbers": true, "why": "1 number matched", "nli": 0.9916, "nli_whole": 0.0045, "ms": {"numbers": 3.27, "nli": 595.6, "judge": 5254}, "judge": 1.0}
+{"id": "test-verbatim-words-13", "numbers": true, "why": "2 numbers matched", "nli": 0.9928, "nli_whole": 0.0011, "ms": {"numbers": 1.4, "nli": 1249.4, "judge": 5173}, "judge": 1.0}
+{"id": "test-verbatim-words-19", "numbers": true, "why": "2 numbers matched", "nli": 0.9977, "nli_whole": 0.7054, "ms": {"numbers": 1.57, "nli": 744.4, "judge": 5188}, "judge": 0.0}
+{"id": "test-verbatim-words-25", "numbers": true, "why": "7 numbers matched", "nli": 0.9954, "nli_whole": 0.001, "ms": {"numbers": 1.75, "nli": 779.3, "judge": 5513}, "judge": 0.0}
+{"id": "test-verbatim-words-31", "numbers": true, "why": "1 number matched", "nli": 0.9855, "nli_whole": 0.0156, "ms": {"numbers": 1.54, "nli": 1616.8, "judge": 5126}, "judge": 1.0}
+{"id": "test-verbatim-words-37", "numbers": true, "why": "no numbers to check", "nli": 0.9957, "nli_whole": 0.0016, "ms": {"numbers": 0.96, "nli": 795.9, "judge": 3554}, "judge": 1.0}
+{"id": "test-verbatim-words-43", "numbers": true, "why": "1 number matched", "nli": 0.9944, "nli_whole": 0.7668, "ms": {"numbers": 1.65, "nli": 1172.2, "judge": 4308}, "judge": 1.0}
+{"id": "test-wording-04", "numbers": true, "why": "3 numbers matched", "nli": 0.9908, "nli_whole": 0.001, "ms": {"numbers": 1.57, "nli": 367.0, "judge": 4456}, "judge": 0.0}
+{"id": "test-wording-10", "numbers": true, "why": "no numbers to check", "nli": 0.0095, "nli_whole": 0.0003, "ms": {"numbers": 0.82, "nli": 691.8, "judge": 4517}, "judge": 0.0}
+{"id": "test-wording-16", "numbers": true, "why": "1 number matched", "nli": 0.9961, "nli_whole": 0.9961, "ms": {"numbers": 1.5, "nli": 1120.4, "judge": 5139}, "judge": 0.0}
+{"id": "test-wording-22", "numbers": true, "why": "1 number matched", "nli": 0.0008, "nli_whole": 0.0008, "ms": {"numbers": 1.32, "nli": 506.2, "judge": 5325}, "judge": 0.0}
+{"id": "test-wording-28", "numbers": true, "why": "1 number matched", "nli": 0.0162, "nli_whole": 0.01, "ms": {"numbers": 0.94, "nli": 249.3, "judge": 3704}, "judge": 0.0}
+{"id": "test-wording-34", "numbers": true, "why": "4 numbers matched", "nli": 0.0022, "nli_whole": 0.0017, "ms": {"numbers": 1.61, "nli": 746.4, "judge": 5620}, "judge": 0.0}
+{"id": "test-wording-40", "numbers": false, "why": "22.76228 is not in the source; hskip-22.76228pt is not named in the cited passage", "nli": 0.9874, "nli_whole": 0.0054, "ms": {"numbers": 5.61, "nli": 1764.2, "judge": 8061}, "judge": 0.0}
