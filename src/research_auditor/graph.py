@@ -226,7 +226,7 @@ class Auditor:
         return {
             "labels": labels,
             "reports": reports,
-            "missing": got.missing.strip(),
+            "missing": _said(got.missing),
             "history": [*msgs, {"role": "assistant", "content": got.model_dump_json()}],
             "trace": [
                 *s["trace"],
@@ -319,7 +319,7 @@ class Auditor:
             return {"trace": [*s["trace"], t.event("cover", error=str(e))]}
         state: State = {"trace": [*s["trace"], t.event("cover", usage, answered=got.answered, missing=got.missing)]}
         if not got.answered:
-            state["missing"] = got.missing.strip() or missing or "the passages found do not answer the question"
+            state["missing"] = _said(got.missing) or missing or "the passages found do not answer the question"
             state["reports"] = s["reports"]
         else:
             state["missing"] = ""
@@ -406,6 +406,12 @@ class Auditor:
 
 
 # --------------------------------------------------------------------------- helpers
+
+
+def _said(missing: str) -> str:
+    """Small models write "None" where the schema asks for an empty string."""
+    m = missing.strip()
+    return "" if re.fullmatch(r"(?:none|nothing|no missing|n/?a|null|-)?\.?", m, re.I) else m
 
 
 def _plain(r: ClaimReport) -> list[str]:
