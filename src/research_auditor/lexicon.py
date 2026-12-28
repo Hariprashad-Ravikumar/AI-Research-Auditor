@@ -44,7 +44,13 @@ _FLAVOUR = [
 ]
 
 
-_WANTS_VALUE = re.compile(r"\b(?:what|which|give|compare|value|how (?:much|many|does|do|large|big))\b", re.I)
+_TYPED = re.compile(r"(?<![A-Za-z])(alpha|sigma|theta|omega|mu|pi)(?=_|[A-Z]\b|N\b|\b)|(?<=_)(pi|mu|Omega)", re.I)
+_LETTER = {"alpha": "α", "sigma": "σ", "theta": "θ", "omega": "Ω", "mu": "μ", "pi": "π"}
+
+
+def typed(text: str) -> str:
+    """People type sigma_piN and M_pi. The papers have σ_{π N} and M_π."""
+    return _TYPED.sub(lambda m: _LETTER[m[0].lower()], text)
 
 
 @dataclass(frozen=True)
@@ -88,12 +94,13 @@ class Lexicon:
         return out
 
     def asked(self, question: str) -> set[Concept]:
-        """The quantities whose value a question wants."""
-        return {c for *_, c in self.mentions(question)} if _WANTS_VALUE.search(question) else set()
+        """The quantities whose value a question wants. Naming one is enough, unless the question asks why."""
+        return set() if re.search(r"\bwhy\b", question, re.I) else {c for *_, c in self.mentions(typed(question))}
 
     def expand(self, query: str) -> list[str]:
         """Extra search terms: the symbol when the query uses the words, and the other way round."""
         extra = []
+        query = typed(query)
         for name, symbol in _SEARCH_SYMBOLS.items():
             if name in self.table and (self._re[name].search(query) or self._words[name].search(query)):
                 extra += [symbol, name]

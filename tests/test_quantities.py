@@ -138,7 +138,7 @@ def test_total_error_in_brackets():
 def test_total_error_first():
     q = one("g_T = 1.0264[77]_tot(53)_stat(13)_a(46)_FV(01)_χ(28)_ex(04)_re")
     assert q.total_error == D("0.0077") and len(q.errors) == 6
-    assert check("1.0264(77)", q.text)[0].ok
+    assert check("1.0264(77)", q.text)[0].ok and check(q.text, "1.0264(77)")[0].ok
 
 
 def test_symbol_with_two_values_in_the_source():

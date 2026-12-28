@@ -427,6 +427,7 @@ NO_ANSWER = re.compile(
 
 def clean(text: str) -> str:
     """Drop passage labels the model copied into its sentence, and turn stray LaTeX into plain text."""
+    text = re.sub(r",\s*P\d+(?=\))", "", text)
     text = re.sub(r",?\s*(?:according to|as (?:stated|given) in|in) P\d+\b", "", text)
     text = re.sub(r"\s*[\[(]\s*P\d+(?:\s*(?:,|and|;)\s*P\d+)*\s*[\])]", "", text)
     text = re.sub(r"\$([^$]{1,200})\$", lambda m: to_text(m[1]), text)

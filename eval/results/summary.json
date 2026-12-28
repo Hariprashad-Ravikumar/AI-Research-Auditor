@@ -1,6 +1,6 @@
 {
  "answers": {
-  "qwen3.5-4b": {
+  "gemma-4-e4b": {
    "loop": {
     "n": 12,
     "right": 10,
@@ -8,15 +8,15 @@
      0.552,
      0.953
     ],
-    "wrong": 1,
+    "wrong": 0,
     "wrong_ci": [
-     0.015,
-     0.354
+     0.0,
+     0.243
     ],
     "answerable": {
      "right": 7,
-     "partial": 0,
-     "wrong": 1,
+     "partial": 1,
+     "wrong": 0,
      "refused": 1
     },
     "by_type": {
@@ -42,17 +42,19 @@
      8
     ],
     "evidence_shown": [
-     7,
+     8,
      9
     ],
-    "seconds_median": 71.8,
-    "seconds_p90": 105.3,
-    "tokens_mean": 2820,
-    "calls_mean": 2,
-    "sentences_removed": 1,
+    "seconds_median": 129.0,
+    "seconds_p90": 162.6,
+    "tokens_mean": 3384,
+    "calls_mean": 2.67,
+    "sentences_removed": 0,
     "errors": 0
-   },
-   "plain": {
+   }
+  },
+  "qwen3.5-4b": {
+   "loop": {
     "n": 12,
     "right": 10,
     "right_ci": [
@@ -96,22 +98,12 @@
      7,
      9
     ],
-    "seconds_median": 49.7,
-    "seconds_p90": 54.2,
-    "tokens_mean": 2050,
-    "calls_mean": 1,
-    "sentences_removed": 0,
+    "seconds_median": 79.2,
+    "seconds_p90": 154.9,
+    "tokens_mean": 3929,
+    "calls_mean": 2.5,
+    "sentences_removed": 13,
     "errors": 0
-   },
-   "paired": {
-    "loop_better": [],
-    "plain_better": [],
-    "p_right": 1.0,
-    "wrong_avoided": [],
-    "wrong_added": [
-     "M07"
-    ],
-    "p_wrong": 1.0
    }
   }
  },

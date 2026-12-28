@@ -14,7 +14,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from research_auditor.gates import Thresholds
+from research_auditor.gates import Thresholds, number_gate
 from research_auditor.graph import NO_ANSWER
 from research_auditor.ingest.arxiv import load
 from research_auditor.quantities import compare, parse
@@ -170,6 +170,9 @@ def score_claims(name: str) -> Row:
     rows = [{**gold[i], **m} for i, m in merged.items()]
     if not rows:
         return {}
+    passages = {p.id: p for f in (ROOT / "data/corpus").glob("*.json") for p in load(f)[1]}
+    for r in rows:  # plain code, so score the version in this commit and not the one that was recorded
+        r["numbers"] = number_gate(r["claim"], [passages[i] for i in r["passage"].split(",")])[0].ok
     th = Thresholds()
 
     def gate(r: Row) -> bool:

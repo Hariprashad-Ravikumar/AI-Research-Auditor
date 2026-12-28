@@ -3,6 +3,7 @@ import json
 import pytest
 
 from fakes import small_store
+from research_auditor.lexicon import Lexicon
 from research_auditor.prompts import show
 from research_auditor.store import tokenize
 from research_auditor.tools import LocalTools, MCPTools, build_server
@@ -42,6 +43,14 @@ def test_search_finds_exact_terms():
     assert s.search("the of and") == []
     assert s.search('"; DROP TABLE fts; --') is not None
     assert tokenize("g_A = 1.246(28)") == ["gxa", "1x246", "1x246x28x"]
+
+
+def test_typed_symbols_match_the_papers():
+    lex = Lexicon()
+    assert tokenize("σ_{π N}") == tokenize("sigma_piN") == ["sigmaxpin"]
+    assert {str(c) for c in lex.asked("What sigma_piN do they find?")} == {"pion-nucleon sigma term"}
+    assert {str(c) for c in lex.asked("isovector tensor charge from the blending method")} == {"tensor charge (u-d)"}
+    assert lex.asked("Why is the tensor charge hard to compute?") == set()
 
 
 def test_search_prefers_passages_that_give_the_value():

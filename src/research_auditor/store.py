@@ -45,6 +45,7 @@ _STOP = frozenset(
 def tokenize(text: str) -> list[str]:
     """Words, symbols and numbers as safe index terms. `g_A` and `1.246(28)` each stay one term."""
     out = []
+    text = re.sub(r"_\{([^{}]{1,12})\}", lambda m: "_" + m[1].replace(" ", ""), text)  # σ_{π N} and sigma_piN agree
     for m in _TOKEN.finditer(text):
         t = "".join(_GREEK.get(ch, ch) for ch in m[0]).lower()
         if t in _STOP:

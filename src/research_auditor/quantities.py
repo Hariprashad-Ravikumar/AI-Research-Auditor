@@ -355,6 +355,8 @@ def _errors_agree(c: Quantity, s: Quantity, factor: Decimal) -> Verdict | None:
         q = min(c.quantum, Decimal(1).scaleb(int(a.normalize().as_tuple().exponent))) if a else c.quantum
         return _rounds_to(b, a, q) or abs(a - b) <= c.quantum / 2
 
+    if len(se) == 1 and c.total is not None and close(c.total, se[0].size):
+        return Verdict.COMBINED
     if len(ce) == len(se):
         if all(close(a.plus, b.plus) and close(a.minus, b.minus) for a, b in zip(ce, se, strict=True)):
             swapped = any(a.label and b.label and a.label != b.label for a, b in zip(ce, se, strict=True))
