@@ -1,0 +1,30 @@
+# `docker compose up viewer` opens the recorded runs and downloads no models.
+# `docker compose --profile live up` adds a local model (about 3 GB) and answers new questions.
+services:
+  viewer:
+    build: .
+    ports: ["127.0.0.1:8765:8765"]
+  live:
+    profiles: [live]
+    build: .
+    command: ["/app/.venv/bin/research-auditor", "serve", "--host", "0.0.0.0", "--live"]
+    ports: ["127.0.0.1:8766:8765"]
+    environment:
+      AUDITOR_BASE_URL: http://llm:8080/v1
+      AUDITOR_MODEL: qwen3.5-4b
+    volumes: ["encoders:/home/auditor/.cache"]
+    depends_on:
+      llm: { condition: service_healthy }
+  llm:
+    profiles: [live]
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-hf", "unsloth/Qwen3.5-4B-GGUF:Q4_K_M", "--no-mmproj", "-c", "12288", "-np", "1", "--jinja", "--host", "0.0.0.0", "--port", "8080"]
+    environment: { LLAMA_CACHE: /models }
+    volumes: ["models:/models"]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 10s
+      retries: 120
+volumes:
+  models:
+  encoders:

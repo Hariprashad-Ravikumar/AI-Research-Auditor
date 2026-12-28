@@ -22,7 +22,7 @@ let data, state = { model: "", q: "", type: "" };
 // g_A^{u-d} becomes sub- and superscripts. Works on the plain-text form, so it needs no math library.
 function rich(text) {
   const out = [];
-  const re = /([_^])(\{[^{}]*\}|[-+]?\w+)/g;
+  const re = /([_^])(\{[^{}]*\}|[-+]?[\p{L}\p{N}]+)/gu;
   let i = 0, m;
   while ((m = re.exec(text))) {
     out.push(text.slice(i, m.index), el(m[1] === "_" ? "sub" : "sup", {}, m[2].replace(/^\{|\}$/g, "")));
@@ -60,7 +60,7 @@ function showSource(id, span) {
   const here = span && span.passage === id ? span : { start: -1, end: -1 };
   const anchor = id.split(":")[1].split("~")[0];
   const href = /^https:\/\/arxiv\.org\//.test(paper.url) ? `${paper.url}#${anchor}` : null;
-  box.append(el("p", { class: "paper" }, paper.title), el("p", { class: "where" }, `${paper.authors}, section “${p.section_title}”`));
+  box.append(el("p", { class: "paper" }, paper.title), el("p", { class: "where" }, `${paper.authors}${p.section_title ? `, section “${p.section_title}”` : ""}`));
   if (p.grid?.length) {
     const spans = p.row_spans || [];
     const caption = p.segs.reduce((acc, s) => { if (acc.n < (spans.find((r) => r[1] > r[0]) || [0])[0]) { acc.out.push(s); acc.n += s.at(-1).length; } return acc; }, { n: 0, out: [] }).out;
@@ -109,11 +109,21 @@ function bars(num) {
     row(a, 12, "the sentence", num.claim, "var(--bad)"), row(b, 34, "the paper", num.source, "var(--good)")));
 }
 
+// "2611.14103:S4.SS5.p8~2" reads as "2026, sec. 4.5".
+function place(id) {
+  const [paper, anchor] = id.split(":");
+  const year = `20${paper.slice(0, 2)}`;
+  const table = /\.T(\d+)/.exec(anchor), sec = /^S(\d+)(?:\.SS(\d+))?/.exec(anchor), app = /^A(\d+)/.exec(anchor);
+  const at = anchor.startsWith("abstract") ? "abstract" : table ? `Table ${table[1]}`
+    : sec && sec[1] !== "0" ? `sec. ${sec[1]}${sec[2] ? `.${sec[2]}` : ""}` : app ? `app. ${"ABCDEFGH"[app[1] - 1] || app[1]}` : "text";
+  return `${year}, ${at}`;
+}
+
 function claimBox(c, i, verdicts) {
   const cites = c.cites.map((id) => {
     const p = data.passages[id];
     if (!p) return el("span", { class: "cite wrong-t" }, "no such passage");
-    const name = `${(data.papers[p.paper]?.short || p.paper)} ${p.kind === "table" ? "table" : p.section === "abstract" ? "abstract" : "§"}`.trim();
+    const name = `${data.papers[p.paper]?.short || p.paper} ${place(id)}`;
     return el("button", { class: "cite", type: "button", "aria-pressed": "false", onclick: (e) => {
       document.querySelectorAll(".cite[aria-pressed=true]").forEach((x) => x.setAttribute("aria-pressed", "false"));
       e.currentTarget.setAttribute("aria-pressed", "true");

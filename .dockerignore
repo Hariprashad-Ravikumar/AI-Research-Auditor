@@ -1,0 +1,6 @@
+.git
+.venv
+.cache
+eval/results/raw
+tests
+**/__pycache__

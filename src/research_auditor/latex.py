@@ -103,6 +103,8 @@ _SPACES = {
 }
 _WRAPPERS = {
     "mathrm",
+    "cal",
+    "mathbbm",
     "text",
     "textrm",
     "mathbf",
