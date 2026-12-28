@@ -1,5 +1,539 @@
 {
- "final": {},
+ "final": {
+  "gemma-4-e4b": {
+   "loop": {
+    "n": 40,
+    "right": 31,
+    "right_ci": [
+     0.625,
+     0.877
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.088
+    ],
+    "partial": 0,
+    "refused": 9,
+    "right_by_type": {
+     "lookup": [
+      4,
+      8
+     ],
+     "buried": [
+      8,
+      12
+     ],
+     "multihop": [
+      9,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     21,
+     21
+    ],
+    "evidence_shown": [
+     27,
+     30
+    ],
+    "seconds_median": 52.7,
+    "seconds_p90": 134.3,
+    "tokens_mean": 3016,
+    "calls_mean": 1.7,
+    "sentences_shown": 53,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "loop-second-look": {
+    "n": 40,
+    "right": 31,
+    "right_ci": [
+     0.625,
+     0.877
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.088
+    ],
+    "partial": 0,
+    "refused": 9,
+    "right_by_type": {
+     "lookup": [
+      4,
+      8
+     ],
+     "buried": [
+      8,
+      12
+     ],
+     "multihop": [
+      9,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     21,
+     21
+    ],
+    "evidence_shown": [
+     29,
+     30
+    ],
+    "seconds_median": 81.8,
+    "seconds_p90": 140.9,
+    "tokens_mean": 4188,
+    "calls_mean": 2.2,
+    "sentences_shown": 53,
+    "sentences_removed": 0,
+    "errors": 1
+   },
+   "plain": {
+    "n": 40,
+    "right": 31,
+    "right_ci": [
+     0.625,
+     0.877
+    ],
+    "wrong": 1,
+    "wrong_ci": [
+     0.004,
+     0.129
+    ],
+    "partial": 1,
+    "refused": 7,
+    "right_by_type": {
+     "lookup": [
+      6,
+      8
+     ],
+     "buried": [
+      8,
+      12
+     ],
+     "multihop": [
+      7,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     21,
+     23
+    ],
+    "evidence_shown": [
+     28,
+     30
+    ],
+    "seconds_median": 47.4,
+    "seconds_p90": 87.8,
+    "tokens_mean": 2720,
+    "calls_mean": 1,
+    "sentences_shown": 47,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "rerank": {
+    "n": 40,
+    "right": 32,
+    "right_ci": [
+     0.652,
+     0.895
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.088
+    ],
+    "partial": 0,
+    "refused": 8,
+    "right_by_type": {
+     "lookup": [
+      5,
+      8
+     ],
+     "buried": [
+      8,
+      12
+     ],
+     "multihop": [
+      9,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     22,
+     22
+    ],
+    "evidence_shown": [
+     27,
+     30
+    ],
+    "seconds_median": 48.1,
+    "seconds_p90": 102.9,
+    "tokens_mean": 2787,
+    "calls_mean": 1,
+    "sentences_shown": 43,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "paired": {
+    "plain -> loop": {
+     "newly_right": [
+      "F03",
+      "F21",
+      "F26"
+     ],
+     "no_longer_right": [
+      "F05",
+      "F09",
+      "F17"
+     ],
+     "p_right": 1.0,
+     "wrong_avoided": [
+      "F01"
+     ],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    },
+    "rerank -> loop": {
+     "newly_right": [
+      "F21"
+     ],
+     "no_longer_right": [
+      "F17",
+      "F27"
+     ],
+     "p_right": 1.0,
+     "wrong_avoided": [],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    },
+    "plain -> rerank": {
+     "newly_right": [
+      "F03",
+      "F26",
+      "F27"
+     ],
+     "no_longer_right": [
+      "F05",
+      "F09"
+     ],
+     "p_right": 1.0,
+     "wrong_avoided": [
+      "F01"
+     ],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    },
+    "loop-second-look -> loop": {
+     "newly_right": [],
+     "no_longer_right": [],
+     "p_right": 1.0,
+     "wrong_avoided": [],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    }
+   }
+  },
+  "qwen3.5-4b": {
+   "loop": {
+    "n": 40,
+    "right": 37,
+    "right_ci": [
+     0.801,
+     0.974
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.088
+    ],
+    "partial": 0,
+    "refused": 3,
+    "right_by_type": {
+     "lookup": [
+      8,
+      8
+     ],
+     "buried": [
+      9,
+      12
+     ],
+     "multihop": [
+      10,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     27,
+     27
+    ],
+    "evidence_shown": [
+     27,
+     30
+    ],
+    "seconds_median": 75.1,
+    "seconds_p90": 159.4,
+    "tokens_mean": 3134,
+    "calls_mean": 1.88,
+    "sentences_shown": 44,
+    "sentences_removed": 1,
+    "errors": 0
+   },
+   "loop-second-look": {
+    "n": 40,
+    "right": 39,
+    "right_ci": [
+     0.871,
+     0.996
+    ],
+    "wrong": 0,
+    "wrong_ci": [
+     0.0,
+     0.088
+    ],
+    "partial": 0,
+    "refused": 1,
+    "right_by_type": {
+     "lookup": [
+      8,
+      8
+     ],
+     "buried": [
+      11,
+      12
+     ],
+     "multihop": [
+      10,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     29,
+     29
+    ],
+    "evidence_shown": [
+     29,
+     30
+    ],
+    "seconds_median": 99.6,
+    "seconds_p90": 202.6,
+    "tokens_mean": 3798,
+    "calls_mean": 2.25,
+    "sentences_shown": 46,
+    "sentences_removed": 1,
+    "errors": 0
+   },
+   "plain": {
+    "n": 40,
+    "right": 37,
+    "right_ci": [
+     0.801,
+     0.974
+    ],
+    "wrong": 1,
+    "wrong_ci": [
+     0.004,
+     0.129
+    ],
+    "partial": 1,
+    "refused": 1,
+    "right_by_type": {
+     "lookup": [
+      8,
+      8
+     ],
+     "buried": [
+      10,
+      12
+     ],
+     "multihop": [
+      9,
+      10
+     ],
+     "unanswerable": [
+      10,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     10,
+     10
+    ],
+    "answered_and_right": [
+     27,
+     29
+    ],
+    "evidence_shown": [
+     28,
+     30
+    ],
+    "seconds_median": 67.1,
+    "seconds_p90": 137.5,
+    "tokens_mean": 2707,
+    "calls_mean": 1,
+    "sentences_shown": 47,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "rerank": {
+    "n": 40,
+    "right": 35,
+    "right_ci": [
+     0.739,
+     0.945
+    ],
+    "wrong": 1,
+    "wrong_ci": [
+     0.004,
+     0.129
+    ],
+    "partial": 1,
+    "refused": 3,
+    "right_by_type": {
+     "lookup": [
+      8,
+      8
+     ],
+     "buried": [
+      9,
+      12
+     ],
+     "multihop": [
+      9,
+      10
+     ],
+     "unanswerable": [
+      9,
+      10
+     ]
+    },
+    "unanswerable_refused": [
+     9,
+     10
+    ],
+    "answered_and_right": [
+     26,
+     28
+    ],
+    "evidence_shown": [
+     27,
+     30
+    ],
+    "seconds_median": 66.7,
+    "seconds_p90": 154.5,
+    "tokens_mean": 2846,
+    "calls_mean": 1.02,
+    "sentences_shown": 40,
+    "sentences_removed": 0,
+    "errors": 0
+   },
+   "paired": {
+    "plain -> loop": {
+     "newly_right": [
+      "F26"
+     ],
+     "no_longer_right": [
+      "F02"
+     ],
+     "p_right": 1.0,
+     "wrong_avoided": [
+      "F01"
+     ],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    },
+    "rerank -> loop": {
+     "newly_right": [
+      "F26",
+      "F37"
+     ],
+     "no_longer_right": [],
+     "p_right": 0.5,
+     "wrong_avoided": [
+      "F37"
+     ],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    },
+    "plain -> rerank": {
+     "newly_right": [],
+     "no_longer_right": [
+      "F02",
+      "F37"
+     ],
+     "p_right": 0.5,
+     "wrong_avoided": [
+      "F01"
+     ],
+     "wrong_added": [
+      "F37"
+     ],
+     "p_wrong": 1.0
+    },
+    "loop-second-look -> loop": {
+     "newly_right": [],
+     "no_longer_right": [
+      "F01",
+      "F02"
+     ],
+     "p_right": 0.5,
+     "wrong_avoided": [],
+     "wrong_added": [],
+     "p_wrong": 1.0
+    }
+   }
+  }
+ },
  "development": {
   "test": {
    "gemma-4-e4b": {
@@ -2494,6 +3028,60 @@
    }
   }
  },
+ "final_first_key": {
+  "gemma-4-e4b": {
+   "loop": {
+    "right": 31,
+    "partial": 0,
+    "wrong": 0,
+    "refused": 9
+   },
+   "loop-second-look": {
+    "right": 31,
+    "partial": 0,
+    "wrong": 0,
+    "refused": 9
+   },
+   "plain": {
+    "right": 31,
+    "partial": 1,
+    "wrong": 1,
+    "refused": 7
+   },
+   "rerank": {
+    "right": 31,
+    "partial": 1,
+    "wrong": 0,
+    "refused": 8
+   }
+  },
+  "qwen3.5-4b": {
+   "loop": {
+    "right": 36,
+    "partial": 1,
+    "wrong": 0,
+    "refused": 3
+   },
+   "loop-second-look": {
+    "right": 38,
+    "partial": 1,
+    "wrong": 0,
+    "refused": 1
+   },
+   "plain": {
+    "right": 37,
+    "partial": 1,
+    "wrong": 1,
+    "refused": 1
+   },
+   "rerank": {
+    "right": 34,
+    "partial": 2,
+    "wrong": 1,
+    "refused": 3
+   }
+  }
+ },
  "first_run_first_key": {
   "gemma-4-e4b": {
    "loop": {
@@ -4248,7 +4836,7 @@
     "I06": {
      "hit": true,
      "seen": true,
-     "status": "refused"
+     "status": "answered"
     }
    },
    "plain": {
@@ -4294,7 +4882,7 @@
     "I03": {
      "hit": false,
      "seen": false,
-     "status": "refused"
+     "status": "answered"
     },
     "I05": {
      "hit": false,

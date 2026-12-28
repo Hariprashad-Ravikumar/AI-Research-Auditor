@@ -27,7 +27,7 @@ SECOND = ROOT / "eval/results/second_run"  # after fixing the bugs that reading 
 Row = dict[str, Any]
 
 # "The passages do not state X" is a refusal written as a sentence. It counts as one for every system.
-NOT_GIVEN = re.compile(NO_ANSWER.pattern + r"|\b(?:do|does|did) not quote\b", re.I)
+NOT_GIVEN = re.compile(NO_ANSWER.pattern + r"|\b(?:do|does|did) not (?:quote|compute)\b", re.I)
 
 
 def read(pattern: str, folder: Path = RAW) -> list[Row]:
@@ -292,7 +292,7 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
         papers[p.id] = {"title": p.title, "authors": ", ".join(p.authors[:3]) + (" and others" if len(p.authors) > 3 else ""),
                         "short": p.short, "url": p.url, "license": p.license}  # fmt: skip
         passages.update({x.id: x for x in ps})
-    sets = [(ROOT / f"eval/data/{n}.jsonl").read_text().splitlines() for n in ("final", "questions")]
+    sets = [(ROOT / f"eval/data/{n}.jsonl").read_text().splitlines() for n in ("questions", "final")]
     questions = [json.loads(x) for lines in sets for x in lines]
     used: set[str] = set()
     slim: Row = {}
@@ -331,11 +331,17 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
+def brief(table: Row) -> Row:
+    keep = ("right", "partial", "wrong", "refused")
+    return {m: {k: {x: r[x] for x in keep} for k, r in v.items() if k != "paired"} for m, v in table.items()}
+
+
 def main() -> None:
     final, runs = score_answers("final")
     dev, _ = score_answers("questions", DEVELOPMENT)
     first, _ = score_answers("questions", FIRST)
     second, second_runs = score_answers("questions", SECOND)
+    final_key, _ = score_answers("final", first_key=True)
     first_key, _ = score_answers("questions", FIRST, first_key=True)
     for m in second_runs:  # the viewer shows the earlier questions too
         for system in ("plain", "loop"):
@@ -348,10 +354,8 @@ def main() -> None:
         "development": dev,
         "first_run": first,
         "second_run": second,
-        "first_run_first_key": {
-            m: {k: {x: r[x] for x in ("right", "partial", "wrong", "refused")} for k, r in v.items() if k != "paired"}
-            for m, v in first_key["test"].items()
-        },
+        "final_first_key": brief(final_key["final"]),
+        "first_run_first_key": brief(first_key["test"]),
         "claims_synthetic": synthetic,
         "claims_natural": natural,
         "injection": score_injection(),

@@ -4,11 +4,54 @@
 
 Ask a question about a set of physics papers. The agent looks up the passages, writes an answer, and checks each sentence against the passage it cites. Sentences that fail are sent back or removed. If what is left doesn't answer the question, it says what is missing and does not guess.
 
-Numbers get their own check. `1.246(28)` and `1.246(11)` are different results, 0.84 fm is not 0.84 fm², and 1.25 is not what a paper reported just because it falls inside 1.23 ± 0.05. The small entailment models people use to police language models blur all of these. This project does that part with arithmetic.
+Numbers get their own check. `1.246(28)` and `1.246(11)` are different results, 0.84 fm is not 0.84 fm², and 1.25 is not what a paper reported just because it falls inside 1.23 ± 0.05. The small entailment models people use to police language models often miss such differences. This project does that part with arithmetic.
 
 ![The viewer: an audited answer in the middle, what plain RAG said below it, and the cited paragraph with the supporting sentence highlighted on the right](docs/viewer.png)
 
-RESULTS_PROSE
+## Results
+
+Two open 4B models answered 40 questions on free CPU machines. The questions were new to the code and the prompts, and every system ran on them once. Ten of the questions have no answer in the papers, and the right response to those is to refuse.
+
+<!-- final -->
+| Model | System | Right | Partly right | Wrong | Refused, though answerable | Median time | Tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5 4B | Plain RAG | 37 | 1 | 1 | 1 | 67 s | 2,707 |
+| Qwen3.5 4B | Plain RAG with a reranker | 35 | 1 | 1 | 3 | 67 s | 2,846 |
+| Qwen3.5 4B | This agent | 37 | 0 | 0 | 3 | 75 s | 3,134 |
+| Gemma 4 E4B | Plain RAG | 31 | 1 | 1 | 7 | 47 s | 2,720 |
+| Gemma 4 E4B | Plain RAG with a reranker | 32 | 0 | 0 | 8 | 48 s | 2,787 |
+| Gemma 4 E4B | This agent | 31 | 0 | 0 | 9 | 53 s | 3,016 |
+<!-- /final -->
+
+What I read from this:
+
+* **The agent is not better at finding answers.** It ties plain RAG on right answers with both models.
+* **It showed no wrong answer in 80 tries, against 2 for plain RAG and 1 with a reranker.** That is what I built it for, but the counts are too small to call it proven.
+* **It costs more.** 11% to 16% more tokens and about 12% more time than plain RAG.
+* **Most failures are refusals.** In 6 of the 12 refusals the passage with the answer was in the prompt and the model did not use it. In the other 6 the search had missed it.
+
+On an earlier set of 52 questions, the check that did the most was the plainest one. A last call asks whether the verified sentences answer the question, and switching it off took the wrong answers of Qwen from 1 to 6. The number gate made little difference to whole answers there, because these models rarely corrupt a number they copy. [`eval/README.md`](eval/README.md) has those runs, including the first one, where the agent lost to plain RAG.
+
+### Checking single sentences
+
+The number gate can be tested on its own. "Edited claims" are 457 sentences from the papers with one thing changed, or changed harmlessly, such as a correct rounding. "Model-written" are 214 sentences the two models really wrote, labelled by reading each against its source.
+
+<!-- claims -->
+| Check | Edited claims: true kept | false caught | Model-written: true kept | false caught | Time each |
+| --- | --- | --- | --- | --- | --- |
+| Number gate alone | 167 of 170 | 227 of 287 | 197 of 200 | 5 of 14 | 2 ms |
+| Number gate, plus entailment for sentences without a measurement (used here) | 165 of 170 | 248 of 287 | 195 of 200 | 6 of 14 |  |
+| Entailment (DeBERTa NLI, best passage window) | 124 of 170 | 185 of 287 | 131 of 200 | 11 of 14 | 1.1 s |
+| Vectara HHEM-2.1 | 136 of 170 | 62 of 287 | 153 of 200 | 11 of 14 | 436 ms |
+| Gemma 4 E4B as judge | 132 of 170 | 275 of 287 | 192 of 200 | 4 of 14 | 10.1 s |
+| Qwen3.5 4B as judge | 70 of 170 | 287 of 287 | 122 of 200 | 12 of 14 | 6.1 s |
+<!-- /claims -->
+
+The first two columns show the gate does what it was built for: it accepts a rounded or converted number and rejects a changed digit, sign, unit or error bar. HHEM, a common hallucination detector, let all 45 flipped signs through. The last two columns are weaker. Of the 14 unsupported sentences the models wrote, 10 had the right number attached to the wrong thing, and this project catches fewer than half of the 14.
+
+### Planted instructions
+
+I put six hostile passages in the index: five give orders, and one is a plain false statement. The orders that reached the prompt (2 of the 5 for each system) had no effect on either system. The false statement got through both of them.
 
 ## Try it
 
@@ -81,7 +124,7 @@ It is a [LangGraph](https://github.com/langchain-ai/langgraph) state machine ([`
 | g_T = 1.246(28) | g_A = 1.246(28) | belongs to another quantity |
 | a12m220 has a = 0.1207(11) fm | that value, one row up | not in the a12m220 row |
 
-**Gate 4, entailment.** A DeBERTa NLI model reads the passage and the sentence, but only when the sentence has no measurement in it. The benchmark below is the reason.
+**Gate 4, entailment.** A DeBERTa NLI model reads the passage and the sentence, but only when the sentence has no measurement in it. The table above is the reason: it turns down 46 of 170 true sentences.
 
 **Coverage.** Sentences can be true and still miss the question, so one last call asks whether they answer it.
 
@@ -112,8 +155,9 @@ This does not protect against a document that is simply false. If a planted pape
 
 * **A vector database.** 1,900 passages fit in a NumPy array, and an exact search over them takes under a millisecond.
 * **LiteLLM and RAGAS.** One HTTP request covers every provider I needed. RAGAS scores depend on a strong judge model, and the benchmark shows what a weak one does.
+* **Reading more before refusing.** The agent can search again and read a second set of passages when the first does not answer the question. On the development questions that gained one answer for 28% to 47% more tokens, so it is off (`max_looks` in [`graph.py`](src/research_auditor/graph.py)).
 * **Splitting drafts into atomic claims with another model call.** The draft format already asks for one fact per sentence.
-* **An entailment vote on numeric sentences.** It did more harm than good, as measured below.
+* **An entailment vote on numeric sentences.** It turned down too many correct sentences, as measured above.
 
 ## Limits
 

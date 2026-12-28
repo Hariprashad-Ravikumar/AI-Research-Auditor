@@ -16,6 +16,11 @@ jobs:
       - run: uv run ruff check .
       - run: uv run mypy
       - run: uv run pytest -q
+      - name: The published numbers follow from the raw outputs
+        env: { PYTHONPATH: "src:." }
+        run: |
+          uv run python eval/check_questions.py && uv run python eval/score.py > /dev/null && uv run python eval/report.py
+          git diff --exit-code --stat
   # What the README promises to a stranger: a clone opens the recorded runs with no key and no model.
   demo:
     runs-on: ubuntu-latest

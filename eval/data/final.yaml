@@ -1,4 +1,5 @@
 # The final question set, written after the agent was changed on the basis of questions.yaml and run once.
+# One accepted form (`also`, F22) was added after the run: the question did not say which fit it meant.
 # F01 to F30 are about passages drawn at random by eval/sample_passages.py. Same format as questions.yaml.
 
 - {id: F01, type: buried, paper: "2507.20910", q: "In the electromagnetic form factor paper by Alexandrou et al., what proton magnetic moment does the dipole fit without a^2 dependence give?", need: [{value: "2.551(27)"}], trap: ["2.66(12)"]}
@@ -23,7 +24,7 @@
 - {id: F20, type: lookup, paper: "2412.01535", q: "According to the ETMC proceedings on nucleon charges, how many ensembles did the NME collaboration use for the isovector charges?", need: [{text: "\\bseven\\b|\\b7\\b"}]}
 
 - {id: F21, type: multihop, paper: "2612.28805", q: "What are the bare charm quark masses a mu_c of the B and the D ensembles in the ETMC quark mass paper?", need: [{value: "0.23219(83)"}, {value: "0.16445(52)"}]}
-- {id: F22, type: multihop, paper: "2507.20910,2603.26591", q: "Compare the neutron electric radius squared from the Galster-like fit of the electromagnetic form factor paper with the strange electric radius squared at Q^2_cut = 0.40 GeV^2 from the strange form factor paper.", need: [{value: "-0.147(48) fm^2", alt: ["-0.147(48)"]}, {value: "-0.0060(17) fm^2", alt: ["-0.0060(17)"]}]}
+- {id: F22, type: multihop, paper: "2507.20910,2603.26591", q: "Compare the neutron electric radius squared from the Galster-like fit of the electromagnetic form factor paper with the strange electric radius squared at Q^2_cut = 0.40 GeV^2 from the strange form factor paper.", need: [{value: "-0.147(48) fm^2", alt: ["-0.147(48)"]}, {value: "-0.0060(17) fm^2", alt: ["-0.0060(17)"], also: ["-0.0052(10)"]}]}
 - {id: F23, type: multihop, paper: "2507.20910", q: "What are the flavor nonsinglet and singlet vector renormalization factors for the cC211.060.80 ensemble?", need: [{value: "0.7354(2)"}, {value: "0.7357(5)"}]}
 - {id: F24, type: multihop, paper: "2509.14367", q: "What are the physical values of v_Omega and s_Omega in the Omega baryon scale-setting paper?", need: [{value: "0.16869(9)"}, {value: "0.18175(9)"}]}
 - {id: F25, type: multihop, paper: "2612.28805", q: "What are the final light quark mass m_ud and charm quark mass m_c of the ETMC renormalisation paper?", need: [{value: "3.363(71) MeV"}, {value: "983(17) MeV"}]}
