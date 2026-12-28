@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
-from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 
 HBARC_MEV_FM = Decimal("197.3269804")  # CODATA 2018
@@ -91,6 +91,7 @@ class Quantity:
     value: Decimal
     quantum: Decimal  # size of one unit in the last written digit
     errors: tuple[Err, ...] = ()
+    total: Decimal | None = None  # quoted total error, if the paper gives one
     unit: Unit | None = None
     symbol: str = ""
     text: str = ""
@@ -103,6 +104,8 @@ class Quantity:
     def total_error(self) -> Decimal | None:
         if not self.errors:
             return None
+        if self.total is not None:
+            return self.total
         return sum((e.size**2 for e in self.errors), Decimal(0)).sqrt()
 
     @property
@@ -115,12 +118,14 @@ class Quantity:
 
 _NUM = r"\d+(?:[,\u2009 ](?=\d{3}(?!\d)))?\d*(?:\.\d+)?|\.\d+"
 _SIGN = r"(?:(?<![\w)\]}.])[-−–+]\s?)?"
-_LABEL = (r"(?:\s*[_^]\{{?\(?(?P<l{n}>[A-Za-z][A-Za-z ,.+/ε-]*)\)?\}}?|\s*\[(?P<m{n}>[A-Za-z]{{3,5}})\]"
+_LABEL = (r"(?:\s*[_^](?:\{{\(?(?P<l{n}>[A-Za-z][A-Za-z ,.+/ε-]*)\)?\}}|(?P<k{n}>[A-Za-z]{{1,12}}))|\s*\[(?P<m{n}>[A-Za-z]{{3,5}})\]"
           r"|\s*\((?P<n{n}>stat|sys|syst|total|tot)\.?\))?")
 _PAREN = "".join(rf"(?:\s?\((?P<e{n}>\d+(?:\.\d+)?)\)" + _LABEL.format(n=n) for n in range(1, 6)) + ")?" * 5
 _POW = r"(?:\s*(?:[×x*]|·)\s*10\^?\{?(?P<x>[-−+]?\s?\d+|[⁻]?[¹²³⁴⁵⁶⁷⁸⁹⁰]+)\}?)"
 
-_PLAIN = re.compile(rf"(?P<v>{_SIGN}(?:{_NUM})){_PAREN}{_POW}?")
+# Some papers append the total in square brackets, as in 1.4555(47)(32)[57].
+_TOTAL = r"(?:(?<=[)a-z}])\s?\[(?P<total>\d+(?:\.\d+)?)\](?!\s*[,;.]?\s*\[))?"
+_PLAIN = re.compile(rf"(?P<v>{_SIGN}(?:{_NUM})){_PAREN}{_TOTAL}{_POW}?")
 _PMS = "".join(
     rf"(?:\s*(?:±|\+/-|\+-)\s*(?P<e{n}>{_NUM})" + _LABEL.format(n=n) for n in range(1, 4)) + ")?" * 2 + ")"
 _PM = re.compile(
@@ -173,7 +178,7 @@ def _norm_label(s: str | None) -> str:
 
 def _labels(m: re.Match[str], n: int) -> str:
     g = m.groupdict()
-    return _norm_label(g.get(f"l{n}") or g.get(f"m{n}") or g.get(f"n{n}"))
+    return _norm_label(g.get(f"l{n}") or g.get(f"k{n}") or g.get(f"m{n}") or g.get(f"n{n}"))
 
 
 def parse(text: str) -> list[Quantity]:
@@ -187,7 +192,7 @@ def parse(text: str) -> list[Quantity]:
             return False
         return not check_blocked or not any(x <= a < y for x, y in blocked)
 
-    def add(m: re.Match[str], errors: tuple[Err, ...], raw: str) -> None:
+    def add(m: re.Match[str], errors: tuple[Err, ...], raw: str, total: Decimal | None = None) -> None:
         start = m.start("v")
         exp = _power(m.groupdict().get("x"))
         unit, end = _read_unit(text, m.end())
@@ -204,6 +209,7 @@ def parse(text: str) -> list[Quantity]:
             value=value,
             quantum=_quantum(raw).scaleb(exp),
             errors=tuple(Err(e.plus.scaleb(exp), e.minus.scaleb(exp), e.label) for e in errors),
+            total=total.scaleb(exp) if total is not None else None,
             unit=unit,
             symbol=sym["s"].strip("⟨|([{") if sym else "",
             text=text[m.start():end].strip(),
@@ -236,7 +242,8 @@ def parse(text: str) -> list[Quantity]:
                 break
             size = _dec(e) if "." in e else _dec(e) * _quantum(m["v"])
             errs_.append(Err(size, size, _labels(m, n)))
-        add(m, tuple(errs_), m["v"])
+        total = m["total"] if has_err else None
+        add(m, tuple(errs_), m["v"], (_dec(total) if "." in total else _dec(total) * _quantum(m["v"])) if total else None)
     for m in _BARE_POW.finditer(text):
         if free(m.start(), m.end(), check_blocked=False):
             v = Decimal(1).scaleb(_power(m["x"])) * (-1 if m["s"] else 1)
@@ -301,16 +308,16 @@ class Match:
     def explain(self) -> str:
         if self.source is None:
             return f"{self.claim.text} is {self.verdict}"
+        if self.verdict is Verdict.WRONG_SYMBOL and self.source.symbol == self.claim.symbol:
+            return f"the source gives {self.claim.symbol} = {self.source.text}, not {self.claim.text}"
         if self.ok:
             return f"{self.claim.text} matches {self.source.text} ({self.verdict})"
         return f"{self.claim.text} against {self.source.text}: {self.verdict}"
 
 
 def _rounds_to(src: Decimal, claim: Decimal, quantum: Decimal) -> bool:
-    if quantum <= 0:
-        return src == claim
-    return any(src.quantize(quantum, rounding=r) == claim.quantize(quantum, rounding=r)
-               for r in (ROUND_HALF_UP, ROUND_HALF_EVEN))
+    """True if writing `src` to the claim's last digit gives `claim`. Ties may go either way."""
+    return abs(src - claim) <= quantum / 2
 
 
 def _sig(d: Decimal) -> str:
@@ -319,6 +326,8 @@ def _sig(d: Decimal) -> str:
 
 def _errors_agree(c: Quantity, s: Quantity, factor: Decimal) -> Verdict | None:
     """Compare uncertainties after moving the source into the claim's units. None means they agree."""
+    if c.total is not None and s.total is not None and abs(c.total - s.total * factor) > c.quantum / 2:
+        return Verdict.WRONG_ERROR
     if not c.errors or not s.errors:
         return None if not c.errors else Verdict.WRONG_ERROR
     ce = [e for e in c.errors]
@@ -336,7 +345,7 @@ def _errors_agree(c: Quantity, s: Quantity, factor: Decimal) -> Verdict | None:
         return Verdict.WRONG_ERROR
     if len(ce) == 1:
         total = sum((e.size**2 for e in se), Decimal(0)).sqrt()
-        if close(ce[0].size, total):
+        if close(ce[0].size, total) or (s.total is not None and close(ce[0].size, s.total * factor)):
             return Verdict.COMBINED
         if any(close(ce[0].size, e.size) for e in se):
             named = next((e for e in se if ce[0].label and e.label == ce[0].label and close(ce[0].size, e.size)), None)
@@ -413,6 +422,7 @@ def check(claim: str | Iterable[Quantity], source: str | Iterable[Quantity]) -> 
     cq = parse(claim) if isinstance(claim, str) else list(claim)
     sq = parse(source) if isinstance(source, str) else list(source)
     out: list[Match] = []
+    assigned = [s for s in sq if s.symbol and s.errors]
     for c in cq:
         best: tuple[tuple[int, int, int], Quantity | None, Verdict] = ((99, 9, 9), None, Verdict.ABSENT)
         for s in sq:
@@ -422,6 +432,10 @@ def check(claim: str | Iterable[Quantity], source: str | Iterable[Quantity]) -> 
             rank = _unit_ranked(c, s, v)
             if rank < best[0]:
                 best = (rank, s, v)
+        if best[1] is not None and best[2].ok and c.symbol and c.errors and not best[1].symbol:
+            own = [s for s in assigned if s.symbol == c.symbol]
+            if own and not any(compare(c, s).ok for s in own):
+                best = (best[0], own[0], Verdict.WRONG_SYMBOL)
         out.append(Match(c, best[1], best[2]))
     return out
 

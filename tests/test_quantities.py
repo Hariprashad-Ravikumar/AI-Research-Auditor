@@ -100,3 +100,17 @@ def test_tension():
 ])
 def test_latex(src, out):
     assert to_text(src) == out
+
+
+def test_total_error_in_brackets():
+    q = one("w_0 M_Ω = 1.4555(47)(32)[57]")
+    assert q.total_error == D("0.0057")
+    assert check("1.4555(57)", "1.4555(47)(32)[57]")[0].verdict is V.COMBINED
+    assert check("0.1409(60)_{stat}(38)_{syst}[69]", "0.1409(60)_{stat}(38)_{syst}[69]")[0].verdict is V.EXACT
+
+
+def test_symbol_with_two_values_in_the_source():
+    src = "We find σ_πN = 41.9(8.1) MeV. An earlier review quotes 60.9(6.5) MeV."
+    assert check("σ_πN = 41.9(8.1) MeV", src)[0].ok
+    m = check("σ_πN = 60.9(6.5) MeV", src)[0]
+    assert m.verdict is V.WRONG_SYMBOL and "the source gives σ_πN = 41.9(8.1) MeV" in m.explain()

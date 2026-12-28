@@ -197,8 +197,21 @@ def _header_rows(grid: list[list[list[Segment]]]) -> int:
     return min(1, len(grid))
 
 
+def _clip(segs: list[Segment], limit: int) -> list[Segment]:
+    """A caption, cut at a segment edge if it is long. The full caption stays on the page it came from."""
+    out: list[Segment] = []
+    size = 0
+    for s in segs:
+        if size + len(s[-1]) > limit and s[0] == "t":
+            out.append(["t", s[1][: max(0, limit - size)].rsplit(" ", 1)[0] + " ..."])
+            break
+        out.append(list(s))
+        size += len(s[-1])
+    return out
+
+
 def _table_passages(grid: list[list[list[Segment]]], caption: list[Segment], pid: str, base: dict[str, Any],
-                    rows_per: int = 8) -> list[Passage]:
+                    budget: int = 1300) -> list[Passage]:
     """One passage per block of rows. Every cell repeats its column header, so units survive retrieval."""
     nh = _header_rows(grid)
     width = len(grid[0]) if grid else 0
@@ -210,11 +223,20 @@ def _table_passages(grid: list[list[list[Segment]]], caption: list[Segment], pid
             if t and t not in parts:
                 parts.append(t)
         heads.append(" ".join(parts))
-    out: list[Passage] = []
     body = grid[nh:] or grid
-    for n, k in enumerate(range(0, len(body), rows_per)):
-        block = body[k:k + rows_per]
-        segs: list[Segment] = [*(list(s) for s in caption)]
+    head_len = sum(len(h) + 2 for h in heads)
+    blocks: list[list[list[list[Segment]]]] = [[]]
+    size = 0
+    for row in body:
+        n = head_len + sum(len(seg_text(c)) + 2 for c in row)
+        if blocks[-1] and size + n > budget:
+            blocks.append([])
+            size = 0
+        blocks[-1].append(row)
+        size += n
+    out: list[Passage] = []
+    for n, block in enumerate(blocks):
+        segs = _clip(caption, 420)
         _push(segs, " ")
         spans: list[tuple[int, int]] = [(0, 0)] * nh
         for row in block:
@@ -226,10 +248,11 @@ def _table_passages(grid: list[list[list[Segment]]], caption: list[Segment], pid
                     _push(segs, f"{heads[c]}: ")
                 segs.extend(list(s) for s in cell)
                 _push(segs, "; ")
-            segs[-1][1] = segs[-1][1].rstrip("; ") if segs[-1][0] == "t" else segs[-1][1]
+            if segs[-1][0] == "t":
+                segs[-1][1] = segs[-1][1].rstrip("; ")
             _push(segs, ". ")
             spans.append((start, len(seg_text(segs)) - 1))
-        out.append(Passage(id=pid + (f"~{n + 1}" if len(body) > rows_per else ""), kind="table",
+        out.append(Passage(id=pid + (f"~{n + 1}" if len(blocks) > 1 else ""), kind="table",
                            segs=segs, grid=grid[:nh] + block, row_spans=spans, **base))
     return out
 
