@@ -27,7 +27,7 @@ def holders(item: dict, passages) -> list[str]:
         else:
             hit = any(
                 all(m.ok or (m.claim.is_count and m.source) for m in check(v, p.text)) and parse(v)
-                for v in [item["value"], *item.get("alt", [])]
+                for v in [item["value"], *item.get("alt", []), *item.get("also", [])]
             )
         if hit:
             out.append(p.id)
@@ -40,6 +40,11 @@ def main() -> int:
     for q in yaml.safe_load((ROOT / "eval/data/questions.yaml").read_text()):
         papers = set(q.get("paper", "").split(","))
         q["evidence"] = [holders(it, [p for p in passages if p.paper in papers]) for it in q.get("need", [])]
+        for it in q.get("need", []):  # forms added later have to be printed in the paper
+            for v in it.get("also", []):
+                if not holders({"value": v}, [p for p in passages if p.paper in papers]):
+                    bad += 1
+                    print("NOT PRINTED", q["id"], v)
         if q["type"] != "unanswerable" and not all(q["evidence"]):
             bad += 1
             print("NO EVIDENCE", q["id"], [n for n, e in zip(q["need"], q["evidence"], strict=True) if not e])

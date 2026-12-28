@@ -24,6 +24,7 @@ RAW = ROOT / "eval/results/raw"
 Row = dict[str, Any]
 
 # "The passages do not state X" is a refusal written as a sentence. It counts as one for every system.
+NOT_GIVEN = re.compile(NO_ANSWER.pattern + r"|\b(?:do|does|did) not quote\b", re.I)
 
 
 def read(pattern: str) -> list[Row]:
@@ -51,13 +52,13 @@ def met(need: Row, sentences: list[str]) -> bool:
         if "text" in need:
             if re.search(need["text"], s, re.I):
                 return True
-        elif any(has_value(v, s) for v in [need["value"], *need.get("alt", [])]):
+        elif any(has_value(v, s) for v in [need["value"], *need.get("alt", []), *need.get("also", [])]):
             return True
     return False
 
 
 def outcome(q: Row, run: Row) -> str:
-    said = [c["text"] for c in run["claims"] if not (NO_ANSWER.search(c["text"]))]
+    said = [c["text"] for c in run["claims"] if not NOT_GIVEN.search(c["text"])]
     if run["status"] == "refused" or not said:
         return "right-refusal" if q["type"] == "unanswerable" else "refused"
     if q["type"] == "unanswerable":
@@ -83,64 +84,86 @@ def sign_test(wins: int, losses: int) -> float:
     return round(min(1.0, 2 * tail), 4)
 
 
-def score_answers() -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
+def good(r: Row) -> bool:
+    return r["outcome"] in ("right", "right-refusal")
+
+
+def table_row(rows: list[tuple[Row, Row]]) -> Row:
+    real = [(q, r) for q, r in rows if q["type"] != "unanswerable"]
+    fake = [r for q, r in rows if q["type"] == "unanswerable"]
+    right, wrong = sum(good(r) for _, r in rows), sum(r["outcome"] == "wrong" for _, r in rows)
+    answered = [r for _, r in rows if r["outcome"] in ("right", "partial", "wrong")]
+    # Values that turn up in dozens of passages (such as "4") say nothing about search, so leave them out.
+    found = [all(set(e) & set(r["shown"]) for e in q["evidence"]) for q, r in real if len(q["evidence"][0]) < 40]
+    secs = sorted(r["cost"]["llm_seconds"] for _, r in rows)
+    return {
+        "n": len(rows),
+        "right": right,
+        "right_ci": wilson(right, len(rows)),
+        "wrong": wrong,
+        "wrong_ci": wilson(wrong, len(rows)),
+        "partial": sum(r["outcome"] == "partial" for _, r in rows),
+        "refused": sum(r["outcome"] == "refused" for _, r in rows),
+        "right_by_type": {
+            t: [sum(good(r) for q, r in rows if q["type"] == t), sum(q["type"] == t for q, _ in rows)]
+            for t in ("lookup", "buried", "multihop", "unanswerable")
+        },
+        "unanswerable_refused": [sum(good(r) for r in fake), len(fake)],
+        "answered_and_right": [sum(r["outcome"] == "right" for r in answered), len(answered)],
+        "evidence_shown": [sum(found), len(found)],
+        "seconds_median": round(statistics.median(secs), 1),
+        "seconds_p90": round(secs[int(0.9 * (len(secs) - 1))], 1),
+        "tokens_mean": round(statistics.mean(r["cost"]["prompt_tokens"] + r["cost"]["output_tokens"] for _, r in rows)),
+        "calls_mean": round(statistics.mean(r["cost"]["llm_calls"] for _, r in rows), 2),
+        "sentences_shown": sum(len(r["claims"]) for _, r in rows),
+        "sentences_removed": sum(len(r["removed"]) for _, r in rows),
+        "errors": sum(any("error" in e for e in r["trace"]) for _, r in rows),
+    }
+
+
+def paired(a: dict[str, Row], b: dict[str, Row]) -> Row:
+    """How b differs from a, question by question."""
+    both = sorted(set(a) & set(b))
+    gain = [i for i in both if good(b[i]) and not good(a[i])]
+    loss = [i for i in both if good(a[i]) and not good(b[i])]
+    fewer = [i for i in both if a[i]["outcome"] == "wrong" and b[i]["outcome"] != "wrong"]
+    more = [i for i in both if a[i]["outcome"] != "wrong" and b[i]["outcome"] == "wrong"]
+    return {
+        "newly_right": gain, "no_longer_right": loss, "p_right": sign_test(len(gain), len(loss)),
+        "wrong_avoided": fewer, "wrong_added": more, "p_wrong": sign_test(len(fewer), len(more)),
+    }  # fmt: skip
+
+
+def score_answers(first_key: bool = False) -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
+    """Tables for the 52 test questions, the 12 dev questions and both.
+
+    first_key: score with the answer key as it was before the test run, without the `also` forms.
+    """
     questions = {q["id"]: q for q in map(json.loads, (ROOT / "eval/data/questions.jsonl").read_text().splitlines())}
+    if first_key:
+        for q in questions.values():
+            q["need"] = [{k: v for k, v in n.items() if k != "also"} for n in q.get("need", [])]
     runs: dict[str, dict[str, dict[str, Row]]] = defaultdict(lambda: defaultdict(dict))
     for r in read("questions-*.jsonl"):
         r["outcome"] = outcome(questions[r["id"]], r)
         runs[r["model"]][r["system"]][r["id"]] = r
-    table: Row = {}
-    for model, systems in runs.items():
-        table[model] = {}
-        for system, by_id in systems.items():
-            rows = [(questions[i], r) for i, r in by_id.items()]
-            real = [(q, r) for q, r in rows if q["type"] != "unanswerable"]
-            fake = [(q, r) for q, r in rows if q["type"] == "unanswerable"]
-            good = sum(r["outcome"] in ("right", "right-refusal") for _, r in rows)
-            wrong = sum(r["outcome"] == "wrong" for _, r in rows)
-            answered = [r for _, r in rows if r["outcome"] in ("right", "partial", "wrong")]
-            found = [all(set(e) & set(r["shown"]) for e in q["evidence"]) for q, r in real if len(q["evidence"][0]) < 40]
-            secs = sorted(r["cost"]["llm_seconds"] for _, r in rows)
-            table[model][system] = {
-                "n": len(rows),
-                "right": good,
-                "right_ci": wilson(good, len(rows)),
-                "wrong": wrong,
-                "wrong_ci": wilson(wrong, len(rows)),
-                "answerable": {k: sum(r["outcome"] == k for _, r in real) for k in ("right", "partial", "wrong", "refused")},
-                "by_type": {
-                    t: [
-                        sum(r["outcome"] == "right" for q, r in real if q["type"] == t),
-                        sum(q["type"] == t for q, _ in real),
-                    ]
-                    for t in ("lookup", "buried", "multihop")
-                },
-                "unanswerable_refused": [sum(r["outcome"] == "right-refusal" for _, r in fake), len(fake)],
-                "answered_and_right": [sum(r["outcome"] == "right" for r in answered), len(answered)],
-                "evidence_shown": [sum(found), len(found)],
-                "seconds_median": round(statistics.median(secs), 1) if secs else 0,
-                "seconds_p90": round(secs[int(0.9 * (len(secs) - 1))], 1) if secs else 0,
-                "tokens_mean": round(statistics.mean(r["cost"]["prompt_tokens"] + r["cost"]["output_tokens"] for _, r in rows)),
-                "calls_mean": round(statistics.mean(r["cost"]["llm_calls"] for _, r in rows), 2),
-                "sentences_removed": sum(len(r["removed"]) for _, r in rows),
-                "errors": sum(any("error" in e for e in r["trace"]) for _, r in rows),
+    tables: Row = {}
+    for split in ("test", "dev", "all"):
+        ids = {i for i, q in questions.items() if split in (q["split"], "all")}
+        tables[split] = {}
+        for model, systems in runs.items():
+            part = {s: {i: r for i, r in by_id.items() if i in ids} for s, by_id in systems.items()}
+            part = {s: by_id for s, by_id in part.items() if len(by_id) == len(ids)}  # finished systems only
+            tables[split][model] = {
+                s: table_row([(questions[i], r) for i, r in by_id.items()]) for s, by_id in sorted(part.items())
             }
-        if {"plain", "loop"} <= systems.keys():
-            a, b = systems["plain"], systems["loop"]
-            both = sorted(set(a) & set(b))
-
-            def ok(r: Row) -> bool:
-                return r["outcome"] in ("right", "right-refusal")
-
-            gain = [i for i in both if ok(b[i]) and not ok(a[i])]
-            loss = [i for i in both if ok(a[i]) and not ok(b[i])]
-            fewer = [i for i in both if a[i]["outcome"] == "wrong" and b[i]["outcome"] != "wrong"]
-            more = [i for i in both if a[i]["outcome"] != "wrong" and b[i]["outcome"] == "wrong"]
-            table[model]["paired"] = {
-                "loop_better": gain, "plain_better": loss, "p_right": sign_test(len(gain), len(loss)),
-                "wrong_avoided": fewer, "wrong_added": more, "p_wrong": sign_test(len(fewer), len(more)),
+            tables[split][model]["paired"] = {
+                f"{a} -> {b}": paired(part[a], part[b])
+                for a, b in [("plain", "loop"), ("rerank", "loop"), ("plain", "rerank"),
+                             *((s, "loop") for s in part if s.startswith("loop-"))]
+                if a in part and b in part
             }  # fmt: skip
-    return table, runs
+    return tables, runs
 
 
 # --------------------------------------------------------------------------- claims
@@ -297,24 +320,32 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
 
 
 def main() -> None:
+    before, _ = score_answers(first_key=True)
     answers, runs = score_answers()
     synthetic, natural = score_claims("synthetic"), score_claims("natural")
     for s in (synthetic, natural):
         s.pop("_rows", None)
     summary = {
         "answers": answers,
+        "answers_first_key": {
+            m: {k: {x: r[x] for x in ("right", "partial", "wrong", "refused")} for k, r in v.items() if k != "paired"}
+            for m, v in before["test"].items()
+        },
         "claims_synthetic": synthetic,
         "claims_natural": natural,
         "injection": score_injection(),
     }
     (ROOT / "eval/results/summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     viewer_data(runs)
-    for model, systems in answers.items():
-        for s, r in systems.items():
-            if s != "paired":
-                print(f"{model:12} {s:20} right {r['right']}/{r['n']}  wrong {r['wrong']}  {r['answerable']}  "
-                      f"refused {r['unanswerable_refused']}  evidence {r['evidence_shown']}  {r['seconds_median']}s  "
-                      f"{r['tokens_mean']} tok  removed {r['sentences_removed']}  errors {r['errors']}")  # fmt: skip
+    for split, models in answers.items():
+        for model, systems in models.items():
+            for name, r in systems.items():
+                if name != "paired":
+                    keys = ("n", "right", "partial", "wrong", "refused", "unanswerable_refused", "evidence_shown",
+                            "seconds_median", "tokens_mean", "sentences_removed", "errors")  # fmt: skip
+                    print(f"{split:4} {model:12} {name:20}", "  ".join(f"{k.split('_')[0]} {r[k]}" for k in keys))
+            for name, r in systems["paired"].items():
+                print(f"{split:4} {model:12} {name}:", {k: v if isinstance(v, float) else len(v) for k, v in r.items()})
     for name, c in (("synthetic", synthetic), ("natural", natural)):
         for split in ("dev", "test", "all"):
             for v, r in c.get(split, {}).items():
