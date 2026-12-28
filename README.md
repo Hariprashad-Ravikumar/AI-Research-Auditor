@@ -32,11 +32,11 @@ What I read from this:
 * **It costs more.** 11% to 16% more tokens and about 12% more time than plain RAG.
 * **Most failures are refusals.** In 6 of the 12 refusals the passage with the answer was in the prompt and the model did not use it. In the other 6 the search had missed it.
 
-On an earlier set of 52 questions, the check that did the most was the plainest one. A last call asks whether the verified sentences answer the question, and switching it off took the wrong answers of Qwen from 1 to 6. The number gate made little difference to whole answers there, because these models rarely corrupt a number they copy. [`eval/README.md`](eval/README.md) has those runs, including the first one, where the agent lost to plain RAG.
+My first set had 64 questions: 12 to tune on and 52 to test on. On those 52, the check that did the most was the plainest one. A last call asks whether the verified sentences answer the question, and switching it off took the wrong answers of Qwen from 1 to 6. The number gate made little difference to whole answers there, because these models rarely corrupt a number they copy. [`eval/README.md`](eval/README.md) has those runs, including the first one, where the agent lost to plain RAG.
 
 ### Checking single sentences
 
-The number gate can be tested on its own. "Edited claims" are 457 sentences from the papers with one thing changed, or changed harmlessly, such as a correct rounding. "Model-written" are 214 sentences the two models really wrote, labelled by reading each against its source.
+The number gate can be tested on its own. "Edited claims" are 457 sentences from the papers with one thing changed, or changed harmlessly, such as a correct rounding. "Model-written" are sentences the two models really wrote, labelled by reading each against its source. There were 218, and I left out 4 where it is unclear whether the source supports them, which leaves 214.
 
 <!-- claims -->
 | Check | Edited claims: true kept | false caught | Model-written: true kept | false caught | Time each |
