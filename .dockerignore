@@ -1,6 +1,6 @@
 .git
 .venv
 .cache
-eval/results/raw
+eval/results
 tests
 **/__pycache__

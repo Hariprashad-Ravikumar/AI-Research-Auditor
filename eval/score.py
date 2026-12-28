@@ -21,14 +21,15 @@ from research_auditor.quantities import compare, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "eval/results/raw"
+FIRST = ROOT / "eval/results/first_run"  # before the bugs that reading its outputs turned up were fixed
 Row = dict[str, Any]
 
 # "The passages do not state X" is a refusal written as a sentence. It counts as one for every system.
 NOT_GIVEN = re.compile(NO_ANSWER.pattern + r"|\b(?:do|does|did) not quote\b", re.I)
 
 
-def read(pattern: str) -> list[Row]:
-    return [json.loads(x) for f in sorted(RAW.glob(pattern)) for x in f.read_text().splitlines()]
+def read(pattern: str, folder: Path = RAW) -> list[Row]:
+    return [json.loads(x) for f in sorted(folder.glob(pattern)) for x in f.read_text().splitlines()]
 
 
 # --------------------------------------------------------------------------- answers
@@ -134,7 +135,7 @@ def paired(a: dict[str, Row], b: dict[str, Row]) -> Row:
     }  # fmt: skip
 
 
-def score_answers(first_key: bool = False) -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
+def score_answers(folder: Path = RAW, first_key: bool = False) -> tuple[Row, dict[str, dict[str, dict[str, Row]]]]:
     """Tables for the 52 test questions, the 12 dev questions and both.
 
     first_key: score with the answer key as it was before the test run, without the `also` forms.
@@ -144,7 +145,7 @@ def score_answers(first_key: bool = False) -> tuple[Row, dict[str, dict[str, dic
         for q in questions.values():
             q["need"] = [{k: v for k, v in n.items() if k != "also"} for n in q.get("need", [])]
     runs: dict[str, dict[str, dict[str, Row]]] = defaultdict(lambda: defaultdict(dict))
-    for r in read("questions-*.jsonl"):
+    for r in read("questions-*.jsonl", folder):
         r["outcome"] = outcome(questions[r["id"]], r)
         runs[r["model"]][r["system"]][r["id"]] = r
     tables: Row = {}
@@ -324,16 +325,18 @@ def viewer_data(runs: dict[str, dict[str, dict[str, Row]]]) -> None:
 
 
 def main() -> None:
-    before, _ = score_answers(first_key=True)
+    first, _ = score_answers(FIRST)
+    first_key, _ = score_answers(FIRST, first_key=True)
     answers, runs = score_answers()
     synthetic, natural = score_claims("synthetic"), score_claims("natural")
     for s in (synthetic, natural):
         s.pop("_rows", None)
     summary = {
         "answers": answers,
-        "answers_first_key": {
+        "first_run": first,
+        "first_run_first_key": {
             m: {k: {x: r[x] for x in ("right", "partial", "wrong", "refused")} for k, r in v.items() if k != "paired"}
-            for m, v in before["test"].items()
+            for m, v in first_key["test"].items()
         },
         "claims_synthetic": synthetic,
         "claims_natural": natural,
@@ -341,7 +344,7 @@ def main() -> None:
     }
     (ROOT / "eval/results/summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     viewer_data(runs)
-    for split, models in answers.items():
+    for split, models in [*answers.items(), ("1st", first["test"])]:
         for model, systems in models.items():
             for name, r in systems.items():
                 if name != "paired":
