@@ -68,7 +68,9 @@ class ChatModel:
         """
 
         def env(key: str, default: str = "") -> str:
-            return (role and os.environ.get(f"AUDITOR_{role.upper()}_{key}")) or os.environ.get(f"AUDITOR_{key}", default)
+            return (role and os.environ.get(f"AUDITOR_{role.upper()}_{key}")) or os.environ.get(
+                f"AUDITOR_{key}", default
+            )
 
         url = env("BASE_URL", "http://localhost:11434/v1")
         local = bool(re.match(r"https?://(localhost|127\.|host\.docker\.internal|llm\b)", url))
@@ -104,8 +106,12 @@ class ChatModel:
         t0 = time.perf_counter()
         for attempt in range(4):
             try:
-                r = httpx.post(f"{self.base_url}/chat/completions", json={**body, **self.extra}, headers=headers,
-                               timeout=self.timeout)
+                r = httpx.post(
+                    f"{self.base_url}/chat/completions",
+                    json={**body, **self.extra},
+                    headers=headers,
+                    timeout=self.timeout,
+                )
             except httpx.TransportError as e:
                 if attempt == 3:
                     raise LLMError(f"cannot reach {self.base_url}: {e}") from e
@@ -122,8 +128,9 @@ class ChatModel:
         text = data["choices"][0]["message"].get("content") or ""
         u = data.get("usage") or {}
         usage = Usage(1, u.get("prompt_tokens", 0), u.get("completion_tokens", 0), round(time.perf_counter() - t0, 3))
-        self._remember({"key": key, "text": text, "in": usage.prompt_tokens, "out": usage.output_tokens,
-                        "s": usage.seconds})
+        self._remember(
+            {"key": key, "text": text, "in": usage.prompt_tokens, "out": usage.output_tokens, "s": usage.seconds}
+        )
         return text, usage
 
     def ask(self, messages: list[Message], schema: type[T], *, max_tokens: int = 700) -> tuple[T, Usage]:
@@ -131,25 +138,40 @@ class ChatModel:
         total = Usage()
         msgs = list(messages)
         for attempt in range(2):
-            text, usage = self._post({
-                "model": self.name, "messages": msgs, "temperature": 0, "max_tokens": max_tokens,
-                "response_format": {"type": "json_schema", "json_schema": {
-                    "name": schema.__name__, "strict": True, "schema": _strict(schema.model_json_schema())}}})
+            text, usage = self._post(
+                {
+                    "model": self.name,
+                    "messages": msgs,
+                    "temperature": 0,
+                    "max_tokens": max_tokens,
+                    "response_format": {
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": schema.__name__,
+                            "strict": True,
+                            "schema": _strict(schema.model_json_schema()),
+                        },
+                    },
+                }
+            )
             total.add(usage)
             try:
                 return schema.model_validate_json(_json_part(text)), total
             except ValidationError as e:
                 if attempt:
                     raise LLMError(f"{self.name} did not return valid {schema.__name__} JSON") from e
-                msgs = [*messages, {"role": "assistant", "content": text[:2000]},
-                        {"role": "user", "content": "That was not valid JSON for the schema. Return only the JSON."}]
+                msgs = [
+                    *messages,
+                    {"role": "assistant", "content": text[:2000]},
+                    {"role": "user", "content": "That was not valid JSON for the schema. Return only the JSON."},
+                ]
         raise AssertionError  # pragma: no cover
 
 
 def _json_part(text: str) -> str:
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
     a, b = text.find("{"), text.rfind("}")
-    return text[a:b + 1] if a >= 0 < b else text
+    return text[a : b + 1] if a >= 0 < b else text
 
 
 def _strict(schema: dict[str, Any]) -> dict[str, Any]:

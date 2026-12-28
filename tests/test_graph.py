@@ -1,0 +1,107 @@
+import pytest
+
+from fakes import Overlap, ScriptedLLM, small_store
+from research_auditor.graph import Auditor, Config, route_question
+from research_auditor.tools import LocalTools
+
+GOOD = {"text": "The isovector axial charge is 1.246(28).", "passages": ["P1"]}
+YES = {"answered": True, "missing": ""}
+
+
+def auditor(llm, **cfg):
+    return Auditor(
+        LocalTools(small_store()), llm, relevance=Overlap(flip=True), entailment=Overlap(), config=Config(**cfg)
+    )
+
+
+def test_verified_answer():
+    out = auditor(ScriptedLLM(Draft=[{"claims": [GOOD], "missing": ""}], Coverage=[YES])).ask(
+        "What is the isovector axial charge?"
+    )
+    assert out["status"] == "answered"
+    claim = out["claims"][0]
+    assert claim["cites"] == ["2401.00001:S1.p1"]
+    p = out["passages"][claim["span"]["passage"]]
+    assert "1.246(28)" in p["segs"][0][1][claim["span"]["start"] : claim["span"]["end"]]
+    assert out["cost"]["llm_calls"] == 2
+
+
+def test_wrong_number_is_sent_back_and_fixed():
+    bad = {**GOOD, "text": "The isovector axial charge is 1.426(28)."}
+    llm = ScriptedLLM(Draft=[{"claims": [bad], "missing": ""}], Repair=[{"claims": [GOOD]}], Coverage=[YES])
+    out = auditor(llm).ask("What is the isovector axial charge?")
+    assert [c["text"] for c in out["claims"]] == [GOOD["text"]]
+    assert out["repairs"] == 1 and "not in the source" in out["removed"][0]["problems"][0]
+    feedback = next(m for name, m in llm.seen if name == "Repair")[-1]["content"]
+    assert "1.426(28)" in feedback and "2401.00001:S1.p1" not in feedback
+
+
+def test_stubborn_model_ends_in_refusal():
+    bad = [{"text": f"The isovector axial charge is 1.{n}(28).", "passages": ["P1"]} for n in (311, 322, 333, 344)]
+    llm = ScriptedLLM(Draft=[{"claims": bad[:1], "missing": ""}], Repair=[{"claims": [b]} for b in bad[1:]])
+    out = auditor(llm).ask("What is the isovector axial charge?")
+    assert out["status"] == "refused" and out["claims"] == [] and out["repairs"] == 2
+    assert len(out["removed"]) == 3 and out["missing"]
+
+
+def test_wrong_label_is_corrected_without_a_model():
+    out = auditor(ScriptedLLM(Draft=[{"claims": [{**GOOD, "passages": ["P2"]}], "missing": ""}], Coverage=[YES])).ask(
+        "What is the isovector axial charge?"
+    )
+    assert out["claims"][0]["cites"] == ["2401.00001:S1.p1"] and out["repairs"] == 0
+
+
+def test_invented_citation_never_ships():
+    llm = ScriptedLLM(
+        Draft=[{"claims": [{"text": "Lattice QCD is fun.", "passages": ["P9"]}], "missing": ""}],
+        Repair=[{"claims": []}],
+    )
+    out = auditor(llm).ask("What is the isovector axial charge?")
+    assert out["status"] == "refused" and "was not retrieved" in out["removed"][0]["problems"][0]
+
+
+def test_true_but_beside_the_point_is_a_refusal():
+    llm = ScriptedLLM(
+        Draft=[{"claims": [GOOD], "missing": ""}], Coverage=[{"answered": False, "missing": "the scalar charge"}]
+    )
+    out = auditor(llm).ask("What is the isovector scalar charge?")
+    assert out["status"] == "refused" and out["missing"] == "the scalar charge"
+
+
+def test_rewrites_are_bounded():
+    llm = ScriptedLLM(
+        Plan=[{"parts": ["zzz qqqq"]}], Rewrite=[{"query": "yyyy wwww"}], Draft=[{"claims": [], "missing": "x"}]
+    )
+    out = auditor(llm, relevance=0.9).ask("Compare zzz and qqqq?")
+    assert out["rewrites"] == 2 and out["status"] == "refused" and out["missing"] == "x"
+
+
+def test_two_results_get_a_tension_from_code():
+    claims = [
+        {"text": "Clover fermions give an isovector tensor charge of 0.989(32).", "passages": ["P1", "P2", "P3"]},
+        {"text": "Twisted mass gives an isovector tensor charge of 0.936(25).", "passages": ["P1", "P2", "P3"]},
+    ]
+    llm = ScriptedLLM(
+        Plan=[{"parts": ["tensor charge clover", "tensor charge twisted mass"]}],
+        Draft=[{"claims": claims, "missing": ""}],
+        Coverage=[YES],
+    )
+    out = auditor(llm).ask("Do the two tensor charge results agree?")
+    assert out["status"] == "answered", out["removed"]
+    assert out["agreement"][0]["sigma"] == 1.31
+
+
+@pytest.mark.parametrize(
+    "q,route",
+    [
+        ("What is the axial charge in the clover paper?", "lookup"),
+        ("How do the clover and twisted mass tensor charges compare?", "loop"),
+    ],
+)
+def test_router(q, route):
+    assert route_question(q) == route
+
+
+def test_model_failure_is_a_refusal_not_a_crash():
+    out = auditor(ScriptedLLM()).ask("What is the isovector axial charge?")
+    assert out["status"] == "refused"

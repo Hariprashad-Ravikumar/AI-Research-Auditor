@@ -35,8 +35,9 @@ def client() -> httpx.Client:
 
 def fetch_metadata(arxiv_id: str, http: httpx.Client) -> dict[str, Any]:
     """Title, authors and licence from arXiv's OAI-PMH interface, the only one that states the licence."""
-    r = http.get(OAI, params={"verb": "GetRecord", "identifier": f"oai:arXiv.org:{arxiv_id}",
-                              "metadataPrefix": "arXiv"})
+    r = http.get(
+        OAI, params={"verb": "GetRecord", "identifier": f"oai:arXiv.org:{arxiv_id}", "metadataPrefix": "arXiv"}
+    )
     r.raise_for_status()
     soup = BeautifulSoup(r.content, "xml")
     meta = soup.find("arXiv")
@@ -54,8 +55,15 @@ def record(meta: Tag) -> dict[str, Any]:
     for a in meta.find_all("author"):
         fore, last = a.find("forenames"), a.find("keyname")
         authors.append(" ".join(x.get_text(strip=True) for x in (fore, last) if x))
-    return {"id": get("id"), "title": get("title"), "authors": authors, "license": get("license"),
-            "created": get("created"), "categories": get("categories"), "abstract": get("abstract")}
+    return {
+        "id": get("id"),
+        "title": get("title"),
+        "authors": authors,
+        "license": get("license"),
+        "created": get("created"),
+        "categories": get("categories"),
+        "abstract": get("abstract"),
+    }
 
 
 # --------------------------------------------------------------------------- HTML to segments
@@ -210,8 +218,9 @@ def _clip(segs: list[Segment], limit: int) -> list[Segment]:
     return out
 
 
-def _table_passages(grid: list[list[list[Segment]]], caption: list[Segment], pid: str, base: dict[str, Any],
-                    budget: int = 1300) -> list[Passage]:
+def _table_passages(
+    grid: list[list[list[Segment]]], caption: list[Segment], pid: str, base: dict[str, Any], budget: int = 1300
+) -> list[Passage]:
     """One passage per block of rows. Every cell repeats its column header, so units survive retrieval."""
     nh = _header_rows(grid)
     width = len(grid[0]) if grid else 0
@@ -252,8 +261,16 @@ def _table_passages(grid: list[list[list[Segment]]], caption: list[Segment], pid
                 segs[-1][1] = segs[-1][1].rstrip("; ")
             _push(segs, ". ")
             spans.append((start, len(seg_text(segs)) - 1))
-        out.append(Passage(id=pid + (f"~{n + 1}" if len(blocks) > 1 else ""), kind="table",
-                           segs=segs, grid=grid[:nh] + block, row_spans=spans, **base))
+        out.append(
+            Passage(
+                id=pid + (f"~{n + 1}" if len(blocks) > 1 else ""),
+                kind="table",
+                segs=segs,
+                grid=grid[:nh] + block,
+                row_spans=spans,
+                **base,
+            )
+        )
     return out
 
 
@@ -281,8 +298,16 @@ def parse_html(html: str | bytes, paper: Paper) -> list[Passage]:
         for t in abstract.find_all(class_="ltx_title"):
             t.decompose()
         for i, piece in enumerate(_split(_join_numbers(_segments(abstract)))):
-            out.append(Passage(f"{paper.id}:abstract" + (f"~{i + 1}" if i else ""), paper.id, "abstract", "Abstract",
-                               "abstract", piece))
+            out.append(
+                Passage(
+                    f"{paper.id}:abstract" + (f"~{i + 1}" if i else ""),
+                    paper.id,
+                    "abstract",
+                    "Abstract",
+                    "abstract",
+                    piece,
+                )
+            )
         abstract.decompose()
 
     seen: set[str] = set()
@@ -304,8 +329,14 @@ def parse_html(html: str | bytes, paper: Paper) -> list[Passage]:
                 continue
             pieces = _split(segs)
             for i, piece in enumerate(pieces):
-                out.append(Passage(f"{paper.id}:{anchor}" + (f"~{i + 1}" if len(pieces) > 1 else ""),
-                                   kind="text", segs=piece, **base))
+                out.append(
+                    Passage(
+                        f"{paper.id}:{anchor}" + (f"~{i + 1}" if len(pieces) > 1 else ""),
+                        kind="text",
+                        segs=piece,
+                        **base,
+                    )
+                )
         elif el.name == "figure" and cls & {"ltx_table", "ltx_figure"}:
             if el.find_parent("figure"):
                 continue
@@ -333,16 +364,30 @@ def fetch_paper(arxiv_id: str, http: httpx.Client) -> tuple[Paper, list[Passage]
     m = re.search(rf"{re.escape(arxiv_id)}(v\d+)", r.text)
     version = m.group(1) if m else ""
     title = to_text(meta["title"]) if "\\" in meta["title"] else meta["title"].replace("$", "")
-    paper = Paper(arxiv_id, version, title, meta["authors"], meta["license"], f"https://arxiv.org/html/{arxiv_id}{version}",
-                  meta["created"], meta["abstract"])
+    paper = Paper(
+        arxiv_id,
+        version,
+        title,
+        meta["authors"],
+        meta["license"],
+        f"https://arxiv.org/html/{arxiv_id}{version}",
+        meta["created"],
+        meta["abstract"],
+    )
     return paper, parse_html(r.content, paper)
 
 
 def save(paper: Paper, passages: list[Passage], folder: Path) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{paper.id.replace('/', '_')}.json"
-    path.write_text(json.dumps({"paper": paper.__dict__, "passages": [p.to_json() for p in passages]},
-                               ensure_ascii=False, separators=(",", ":")) + "\n")
+    path.write_text(
+        json.dumps(
+            {"paper": paper.__dict__, "passages": [p.to_json() for p in passages]},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        + "\n"
+    )
     return path
 
 

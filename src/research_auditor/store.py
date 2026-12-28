@@ -20,12 +20,25 @@ from .lexicon import Lexicon
 from .models.scorers import Embedder
 from .passages import Paper, Passage
 
-_GREEK = dict(zip("αβγδεζηθκλμνξπρστφχψωΓΔΘΛΞΠΣΦΨΩℓ", (
-    "alpha beta gamma delta epsilon zeta eta theta kappa lambda mu nu xi pi rho sigma tau phi chi psi omega "
-    "gamma delta theta lambda xi pi sigma phi psi omega ell").split(), strict=True))
+_GREEK = dict(
+    zip(
+        "αβγδεζηθκλμνξπρστφχψωΓΔΘΛΞΠΣΦΨΩℓ",
+        re.split(
+            r"\s+",
+            "alpha beta gamma delta epsilon zeta eta theta kappa lambda mu nu xi pi rho sigma tau phi chi psi omega "
+            "gamma delta theta lambda xi pi sigma phi psi omega ell",
+        ),
+        strict=True,
+    )
+)
 _TOKEN = re.compile(r"\d[\d.]*(?:\(\d[\d.]*\))+|[A-Za-zα-ωΑ-Ωℓ]+_\{?[A-Za-zα-ω0-9]+|\d+\.\d+|[A-Za-zα-ωΑ-Ωℓ]+\d*|\d+")
-_STOP = set("a an and are as at be by for from has have how in is it its of on or that the their them these this to was "
-            "we were what when where which who with do does did than then into paper report reported value".split())
+_STOP = frozenset(
+    re.split(
+        r"\s+",
+        "a an and are as at be by for from has have how in is it its of on or that the their them these this to was we "
+        "were what when where which who with do does did than then into paper report reported value",
+    )
+)
 
 
 def tokenize(text: str) -> list[str]:
@@ -51,8 +64,15 @@ class Hit:
 class Store:
     """Papers and passages, with keyword, vector and metadata lookup."""
 
-    def __init__(self, papers: Sequence[Paper], passages: Sequence[Passage], *, embedder: Embedder | None = None,
-                 lexicon: Lexicon | None = None, vectors: np.ndarray | None = None) -> None:
+    def __init__(
+        self,
+        papers: Sequence[Paper],
+        passages: Sequence[Passage],
+        *,
+        embedder: Embedder | None = None,
+        lexicon: Lexicon | None = None,
+        vectors: np.ndarray | None = None,
+    ) -> None:
         self.papers = {p.id: p for p in papers}
         self.passages = list(passages)
         self.by_id = {p.id: i for i, p in enumerate(self.passages)}
@@ -63,12 +83,17 @@ class Store:
         self.vectors = vectors
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("CREATE VIRTUAL TABLE fts USING fts5(body, tokenize='porter ascii')")
-        self.db.executemany("INSERT INTO fts(rowid, body) VALUES (?, ?)",
-                            ((i, " ".join(tokenize(self.context(p)))) for i, p in enumerate(self.passages)))
-        self.db.execute("CREATE TABLE papers(id TEXT PRIMARY KEY, title TEXT, authors TEXT, published TEXT, "
-                        "license TEXT, url TEXT)")
-        self.db.executemany("INSERT INTO papers VALUES (?,?,?,?,?,?)", (
-            (p.id, p.title, "; ".join(p.authors), p.published, p.license, p.url) for p in papers))
+        self.db.executemany(
+            "INSERT INTO fts(rowid, body) VALUES (?, ?)",
+            ((i, " ".join(tokenize(self.context(p)))) for i, p in enumerate(self.passages)),
+        )
+        self.db.execute(
+            "CREATE TABLE papers(id TEXT PRIMARY KEY, title TEXT, authors TEXT, published TEXT, license TEXT, url TEXT)"
+        )
+        self.db.executemany(
+            "INSERT INTO papers VALUES (?,?,?,?,?,?)",
+            ((p.id, p.title, "; ".join(p.authors), p.published, p.license, p.url) for p in papers),
+        )
 
     # ---- loading
 
@@ -146,8 +171,9 @@ class Store:
     def list_papers(self, text: str = "") -> list[dict[str, str]]:
         like = f"%{text}%"
         cols = ("id", "title", "authors", "published", "license", "url")
-        rows = self.db.execute(f"SELECT {', '.join(cols)} FROM papers WHERE title LIKE ? OR authors LIKE ? ORDER BY id",
-                               (like, like))
+        rows = self.db.execute(
+            f"SELECT {', '.join(cols)} FROM papers WHERE title LIKE ? OR authors LIKE ? ORDER BY id", (like, like)
+        )
         return [dict(zip(cols, r, strict=True)) for r in rows]
 
 

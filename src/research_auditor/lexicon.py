@@ -61,8 +61,7 @@ class Concept:
 class Lexicon:
     def __init__(self, table: dict[str, tuple[str, str]] | None = None) -> None:
         self.table = LATTICE_QCD if table is None else table
-        self._re = {name: re.compile(f"(?:{sym})|(?:\\b{words}\\b)")
-                    for name, (sym, words) in self.table.items()}
+        self._re = {name: re.compile(f"(?:{sym})|(?:\\b{words}\\b)") for name, (sym, words) in self.table.items()}
         self._words = {name: re.compile(rf"\b{words}\b", re.I) for name, (_, words) in self.table.items()}
 
     def mentions(self, text: str) -> list[tuple[int, int, Concept]]:
@@ -71,10 +70,10 @@ class Lexicon:
         for name in self.table:
             for rx in (self._re[name], self._words[name]):
                 for m in rx.finditer(text):
-                    near = text[max(0, m.start() - 28):m.end() + 14]
-                    symbol_tail = text[m.start():m.end() + 14].split(" = ")[0].split(": ")[0]
+                    near = text[max(0, m.start() - 28) : m.end() + 14]
+                    symbol_tail = text[m.start() : m.end() + 14].split(" = ")[0].split(": ")[0]
                     flavour = next((f for f, p in _FLAVOUR if re.search(p, symbol_tail)), "")
-                    if not flavour and rx is self._words[name]:
+                    if not flavour and self._words[name].fullmatch(m[0]):
                         flavour = next((f for f, p in _FLAVOUR if re.search(p, near)), "")
                     found.setdefault((m.start(), m.end()), Concept(name, flavour))
         items = sorted(((a, b, c) for (a, b), c in found.items()), key=lambda t: (t[0], -t[1]))
@@ -95,7 +94,15 @@ class Lexicon:
 
 
 _SEARCH_SYMBOLS = {
-    "axial charge": "g_A", "tensor charge": "g_T", "scalar charge": "g_S", "pion-nucleon sigma term": "σ_{πN}",
-    "strange sigma term": "σ_s", "neutron EDM": "d_n", "hadronic vacuum polarization": "a_μ", "pion mass": "M_π",
-    "lattice spacing": "a [fm]", "strange quark mass": "m_s", "charm quark mass": "m_c",
+    "axial charge": "g_A",
+    "tensor charge": "g_T",
+    "scalar charge": "g_S",
+    "pion-nucleon sigma term": "σ_{πN}",
+    "strange sigma term": "σ_s",
+    "neutron EDM": "d_n",
+    "hadronic vacuum polarization": "a_μ",
+    "pion mass": "M_π",
+    "lattice spacing": "a [fm]",
+    "strange quark mass": "m_s",
+    "charm quark mass": "m_c",
 }

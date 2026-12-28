@@ -39,8 +39,13 @@ class Unit:
         return self.mass_dim == other.mass_dim and self.charge == other.charge
 
 
-_ENERGY = {"eV": Decimal("1e-6"), "keV": Decimal("1e-3"), "MeV": Decimal(1), "GeV": Decimal(1000),
-           "TeV": Decimal(1000000)}
+_ENERGY = {
+    "eV": Decimal("1e-6"),
+    "keV": Decimal("1e-3"),
+    "MeV": Decimal(1),
+    "GeV": Decimal(1000),
+    "TeV": Decimal(1000000),
+}
 _LENGTH = {"fm": Decimal(1), "cm": Decimal("1e13"), "nm": Decimal("1e6")}
 _UNIT = re.compile(
     r"[ \u00a0]*(?P<e>\|?e\|?[ ·*]*)?(?P<u>keV|MeV|GeV|TeV|eV|fm|cm|nm)(?![A-Za-z])"
@@ -118,21 +123,22 @@ class Quantity:
 
 _NUM = r"\d+(?:[,\u2009 ](?=\d{3}(?!\d)))?\d*(?:\.\d+)?|\.\d+"
 _SIGN = r"(?:(?<![\w)\]}.])[-−–+]\s?)?"
-_LABEL = (r"(?:\s*[_^](?:\{{\(?(?P<l{n}>[A-Za-z][A-Za-z ,.+/ε-]*)\)?\}}|(?P<k{n}>[A-Za-z]{{1,12}}))|\s*\[(?P<m{n}>[A-Za-z]{{3,5}})\]"
-          r"|\s*\((?P<n{n}>stat|sys|syst|total|tot)\.?\))?")
+_LABEL = (
+    r"(?:\s*[_^](?:\{{\(?(?P<l{n}>[A-Za-z][A-Za-z ,.+/ε-]*)\)?\}}|(?P<k{n}>[A-Za-z]{{1,12}}))"
+    r"|\s*\[(?P<m{n}>[A-Za-z]{{3,5}})\]|\s*\((?P<n{n}>stat|sys|syst|total|tot)\.?\))?"
+)
 _PAREN = "".join(rf"(?:\s?\((?P<e{n}>\d+(?:\.\d+)?)\)" + _LABEL.format(n=n) for n in range(1, 6)) + ")?" * 5
 _POW = r"(?:\s*(?:[×x*]|·)\s*10\^?\{?(?P<x>[-−+]?\s?\d+|[⁻]?[¹²³⁴⁵⁶⁷⁸⁹⁰]+)\}?)"
 
 # Some papers append the total in square brackets, as in 1.4555(47)(32)[57].
 _TOTAL = r"(?:(?<=[)a-z}])\s?\[(?P<total>\d+(?:\.\d+)?)\](?!\s*[,;.]?\s*\[))?"
 _PLAIN = re.compile(rf"(?P<v>{_SIGN}(?:{_NUM})){_PAREN}{_TOTAL}{_POW}?")
-_PMS = "".join(
-    rf"(?:\s*(?:±|\+/-|\+-)\s*(?P<e{n}>{_NUM})" + _LABEL.format(n=n) for n in range(1, 4)) + ")?" * 2 + ")"
-_PM = re.compile(
-    rf"(?P<open>[(\[]\s*)?(?P<v>{_SIGN}(?:{_NUM})){_PMS}(?(open)\s*[)\]])(?:{_POW})?")
+_PMS = "".join(rf"(?:\s*(?:±|\+/-|\+-)\s*(?P<e{n}>{_NUM})" + _LABEL.format(n=n) for n in range(1, 4)) + ")?" * 2 + ")"
+_PM = re.compile(rf"(?P<open>[(\[]\s*)?(?P<v>{_SIGN}(?:{_NUM})){_PMS}(?(open)\s*[)\]])(?:{_POW})?")
 _ASYM = re.compile(
     rf"(?P<v>{_SIGN}(?:{_NUM}))\s*(?:\^\{{?\+\s*(?P<up>{_NUM})\}}?\s*_\{{?[-−]\s*(?P<dn>{_NUM})\}}?"
-    rf"|_\{{?[-−]\s*(?P<dn2>{_NUM})\}}?\s*\^\{{?\+\s*(?P<up2>{_NUM})\}}?)(?:{_POW})?")
+    rf"|_\{{?[-−]\s*(?P<dn2>{_NUM})\}}?\s*\^\{{?\+\s*(?P<up2>{_NUM})\}}?)(?:{_POW})?"
+)
 _BARE_POW = re.compile(r"(?<![\w.])(?P<s>[-−]?)10\^?\{?(?P<x>[-−]\s?\d+|⁻[¹²³⁴⁵⁶⁷⁸⁹⁰]+)\}?")
 
 # Numbers that name something rather than measure it.
@@ -146,12 +152,17 @@ _NOT_A_QUANTITY = re.compile(
     r"|(?<=[A-Za-z])\d+|[_^]\{?[-−+]?\d+\}?"
 )
 _SYMBOL_BEFORE = re.compile(
-    r"(?P<s>[A-Za-zα-ωΑ-Ωℓ⟨|][^\s=≈≃~<>≤≥±;:,]{0,40}(?:\s?[/_^][^\s=]{1,20})?)\s*(?:=|≈|≃|~|≡|<|>|≤|≥|≲|≳)\s*$")
+    r"(?P<s>[A-Za-zα-ωΑ-Ωℓ⟨|][^\s=≈≃~<>≤≥±;:,]{0,40}(?:\s?[/_^][^\s=]{1,20})?)\s*(?:=|≈|≃|~|≡|<|>|≤|≥|≲|≳)\s*$"
+)
 _BOUND_BEFORE = re.compile(r"(<|≤|≲|>|≥|≳|\bless than|\bbelow|\bat most|\bup to|\bmore than|\babove|\bat least)\s*$")
 _APPROX_BEFORE = re.compile(r"(~|≈|≃|\babout|\baround|\broughly|\bapproximately|\bnearly|\bapprox\.?)\s*$")
 _LIST_GAP = re.compile(r"\s*(,|–|-|to|and|, and|or|,? respectively)?\s*")
-_WORDS = {w: i for i, w in enumerate(
-    ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"])}
+_WORDS = {
+    w: i
+    for i, w in enumerate(
+        ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+    )
+}
 _WORD = re.compile(r"\b(" + "|".join(list(_WORDS)[2:]) + r")\b", re.I)
 
 
@@ -202,7 +213,7 @@ def parse(text: str) -> list[Quantity]:
             value = _dec(raw).scaleb(exp)
         except InvalidOperation:  # pragma: no cover
             return
-        before = text[max(0, m.start() - 70):m.start()].rstrip("([ ")
+        before = text[max(0, m.start() - 70) : m.start()].rstrip("([ ")
         sym = _SYMBOL_BEFORE.search(before)
         bnd = _BOUND_BEFORE.search(before)
         q = Quantity(
@@ -212,7 +223,7 @@ def parse(text: str) -> list[Quantity]:
             total=total.scaleb(exp) if total is not None else None,
             unit=unit,
             symbol=sym["s"].strip("⟨|([{") if sym else "",
-            text=text[m.start():end].strip(),
+            text=text[m.start() : end].strip(),
             start=m.start(),
             end=end,
             bound="" if not bnd else (">" if bnd[1] in (">", "≥", "≳", "more than", "above", "at least") else "<"),
@@ -243,12 +254,17 @@ def parse(text: str) -> list[Quantity]:
             size = _dec(e) if "." in e else _dec(e) * _quantum(m["v"])
             errs_.append(Err(size, size, _labels(m, n)))
         total = m["total"] if has_err else None
-        add(m, tuple(errs_), m["v"], (_dec(total) if "." in total else _dec(total) * _quantum(m["v"])) if total else None)
+        add(
+            m,
+            tuple(errs_),
+            m["v"],
+            (_dec(total) if "." in total else _dec(total) * _quantum(m["v"])) if total else None,
+        )
     for m in _BARE_POW.finditer(text):
         if free(m.start(), m.end(), check_blocked=False):
             v = Decimal(1).scaleb(_power(m["x"])) * (-1 if m["s"] else 1)
             unit, end = _read_unit(text, m.end())
-            found.append(Quantity(v, v.copy_abs(), unit=unit, text=text[m.start():end], start=m.start(), end=end))
+            found.append(Quantity(v, v.copy_abs(), unit=unit, text=text[m.start() : end], start=m.start(), end=end))
             taken.append((m.start(), end))
     for m in _WORD.finditer(text):
         if free(m.start(), m.end()):
@@ -262,7 +278,7 @@ def parse(text: str) -> list[Quantity]:
 def _share_units(text: str, qs: list[Quantity]) -> list[Quantity]:
     """In `0.04, 0.06 and 0.09 fm` or `0.04–0.12 fm` the unit belongs to every number."""
     for i in range(len(qs) - 2, -1, -1):
-        gap = text[qs[i].end:qs[i + 1].start]
+        gap = text[qs[i].end : qs[i + 1].start]
         if qs[i].unit is None and qs[i + 1].unit and _LIST_GAP.fullmatch(gap):
             qs[i] = replace(qs[i], unit=qs[i + 1].unit)
     return qs

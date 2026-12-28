@@ -7,7 +7,7 @@ These models only read. They have no instruction-following behaviour, so a passa
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -47,9 +47,10 @@ class _Onnx:
 
         self.name = spec.repo.split("/")[-1]
         path = hf_hub_download(spec.repo, spec.file, revision=spec.revision)
-        self.tok = Tokenizer.from_file(hf_hub_download(spec.repo, "tokenizer.json", revision=spec.revision))
-        self.tok.enable_truncation(max_len, strategy="longest_first")
-        self.tok.enable_padding()
+        tok: Any = Tokenizer.from_file(hf_hub_download(spec.repo, "tokenizer.json", revision=spec.revision))
+        tok.enable_truncation(max_len, strategy="longest_first")
+        tok.enable_padding()
+        self.tok = tok
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         self.sess = ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
@@ -59,11 +60,13 @@ class _Onnx:
         order = sorted(range(len(items)), key=lambda i: len(str(items[i])))
         out: list[np.ndarray | None] = [None] * len(items)
         for k in range(0, len(items), batch):
-            idx = order[k:k + batch]
+            idx = order[k : k + batch]
             enc = self.tok.encode_batch([items[i] for i in idx])
-            feed = {"input_ids": np.array([e.ids for e in enc], dtype=np.int64),
-                    "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
-                    "token_type_ids": np.array([e.type_ids for e in enc], dtype=np.int64)}
+            feed = {
+                "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
+                "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
+                "token_type_ids": np.array([e.type_ids for e in enc], dtype=np.int64),
+            }
             res = self.sess.run(None, {k_: v for k_, v in feed.items() if k_ in self.inputs})[0]
             for j, i in enumerate(idx):
                 out[i] = res[j]

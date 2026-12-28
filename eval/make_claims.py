@@ -16,6 +16,7 @@ import random
 import re
 from collections.abc import Callable
 from decimal import Decimal
+from itertools import pairwise
 from pathlib import Path
 
 from research_auditor.ingest.arxiv import load
@@ -29,7 +30,7 @@ Edit = Callable[[str, Quantity, Passage, random.Random], str | None]
 
 
 def _swap(s: str, q: Quantity, new: str) -> str:
-    return s[: q.start] + new + s[q.end:]
+    return s[: q.start] + new + s[q.end :]
 
 
 def _digits(q: Quantity) -> int:
@@ -81,13 +82,13 @@ def digit(s: str, q: Quantity, p: Passage, r: random.Random) -> str | None:
     pos = [i for i, ch in enumerate(num) if ch.isdigit()]
     if len(pos) < 2:
         return None
-    pairs = [(i, j) for i, j in zip(pos, pos[1:], strict=False) if num[i] != num[j] and not (i == 0 and num[j] == "0")]
+    pairs = [(i, j) for i, j in pairwise(pos) if num[i] != num[j] and not (i == 0 and num[j] == "0")]
     if not pairs:
         return None
     i, j = r.choice(pairs)
     ch = list(num)
     ch[i], ch[j] = ch[j], ch[i]
-    return _swap(s, q, "".join(ch) + q.text[len(num):])
+    return _swap(s, q, "".join(ch) + q.text[len(num) :])
 
 
 def in_error_bar(s: str, q: Quantity, p: Passage, r: random.Random) -> str | None:
@@ -127,8 +128,15 @@ def other_value(s: str, q: Quantity, p: Passage, r: random.Random) -> str | None
     """Put in the value of a different quantity from the same passage."""
     if not q.errors:
         return None
-    pool = [o for o in parse(p.text) if o.errors and o.text != q.text and (o.unit is None) == (q.unit is None)
-            and o.value != q.value and o.text not in s]
+    pool = [
+        o
+        for o in parse(p.text)
+        if o.errors
+        and o.text != q.text
+        and (o.unit is None) == (q.unit is None)
+        and o.value != q.value
+        and o.text not in s
+    ]
     return _swap(s, q, r.choice(pool).text) if pool else None
 
 
@@ -152,12 +160,31 @@ def other_quantity(s: str, q: Quantity, p: Passage, r: random.Random) -> str | N
     return s.replace(a, b)
 
 
-WORDS = [("increases", "decreases"), ("decreases", "increases"), ("larger", "smaller"), ("smaller", "larger"),
-         ("higher", "lower"), ("lower", "higher"), ("positive", "negative"), ("negative", "positive"),
-         ("connected", "disconnected"), ("consistent with", "inconsistent with"), ("agree with", "disagree with"),
-         ("statistical", "systematic"), ("systematic", "statistical"), ("above", "below"), ("below", "above"),
-         ("is negligible", "is dominant"), ("strange", "charm"), ("heavier", "lighter"), ("continuum", "infinite-volume"),
-         ("before", "after"), ("with", "without"), ("quenched", "dynamical"), ("isovector", "isoscalar")]
+WORDS = [
+    ("increases", "decreases"),
+    ("decreases", "increases"),
+    ("larger", "smaller"),
+    ("smaller", "larger"),
+    ("higher", "lower"),
+    ("lower", "higher"),
+    ("positive", "negative"),
+    ("negative", "positive"),
+    ("connected", "disconnected"),
+    ("consistent with", "inconsistent with"),
+    ("agree with", "disagree with"),
+    ("statistical", "systematic"),
+    ("systematic", "statistical"),
+    ("above", "below"),
+    ("below", "above"),
+    ("is negligible", "is dominant"),
+    ("strange", "charm"),
+    ("heavier", "lighter"),
+    ("continuum", "infinite-volume"),
+    ("before", "after"),
+    ("with", "without"),
+    ("quenched", "dynamical"),
+    ("isovector", "isoscalar"),
+]
 
 
 def wording(s: str, q: Quantity | None, p: Passage, r: random.Random) -> str | None:
@@ -170,14 +197,28 @@ def wording(s: str, q: Quantity | None, p: Passage, r: random.Random) -> str | N
 
 
 TRUE: dict[str, Edit] = {"rounded": rounded, "plus-minus": plus_minus, "converted": converted}
-FALSE: dict[str, Edit] = {"digit": digit, "in-error-bar": in_error_bar, "error-size": error_size, "sign": sign,
-                          "unit": unit, "other-value": other_value, "other-quantity": other_quantity}
+FALSE: dict[str, Edit] = {
+    "digit": digit,
+    "in-error-bar": in_error_bar,
+    "error-size": error_size,
+    "sign": sign,
+    "unit": unit,
+    "other-value": other_value,
+    "other-quantity": other_quantity,
+}
 
 
 def usable(s: str) -> bool:
     words = s.split()
-    return 8 <= len(words) <= 60 and s[-1] == "." and s[0].isupper() and not re.search(
-        r"\b(Fig|Table|Eq|shown|see|panel|column|Ref|Refs|Sec|Appendix)\b|\?|^(This|These|It|They|Here|Hence|Thus)\b", s)
+    return (
+        8 <= len(words) <= 60
+        and s[-1] == "."
+        and s[0].isupper()
+        and not re.search(
+            r"\b(Fig|Table|Eq|shown|see|panel|column|Ref|Refs|Sec|Appendix)\b|\?|^(This|These|It|They|Here|Hence|Thus)\b",
+            s,
+        )
+    )
 
 
 def build(per_kind: int = 45, seed: int = 7) -> list[dict[str, str]]:
@@ -198,8 +239,9 @@ def build(per_kind: int = 45, seed: int = 7) -> list[dict[str, str]]:
                 item = {"passage": p.id, "split": split[f.stem], "original": s}
 
                 def put(kind: str, label: str, claim: str, item: dict[str, str] = item) -> None:
-                    buckets.setdefault((item["split"], kind), []).append({**item, "kind": kind, "label": label,
-                                                                          "claim": claim})
+                    buckets.setdefault((item["split"], kind), []).append(
+                        {**item, "kind": kind, "label": label, "claim": claim}
+                    )
 
                 qs = [q for q in parse(s) if q.errors or q.unit or q.quantum < 1]
                 if w := wording(s, None, p, r):

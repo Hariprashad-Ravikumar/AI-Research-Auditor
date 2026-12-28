@@ -1,0 +1,87 @@
+# Runs the benchmark on GitHub's free runners with open models, and commits the raw outputs.
+name: bench
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [smoke, claims, answers]
+      gguf:
+        description: Hugging Face repo and quantisation for llama.cpp
+        default: unsloth/Qwen3.5-4B-GGUF:Q4_K_M
+      name:
+        description: Short name used in the results
+        default: qwen3.5-4b
+      shards:
+        description: JSON list of shard numbers
+        default: "[0]"
+      args:
+        description: Extra arguments for the eval script
+        default: ""
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/hf
+      AUDITOR_BASE_URL: http://localhost:8080/v1
+      AUDITOR_MODEL: ${{ inputs.name }}
+      EXTRA: ${{ inputs.args }}
+      GGUF: ${{ inputs.gguf }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: .cache/hf
+          key: hf-${{ inputs.gguf }}-v1
+      - run: uv sync --all-extras
+      - name: Start llama.cpp
+        run: |
+          mkdir -p .cache/hf
+          docker run -d --name llm -p 8080:8080 -v "$PWD/.cache/hf:/hf" -e HF_HOME=/hf -e LLAMA_CACHE=/hf/llama \
+            ghcr.io/ggml-org/llama.cpp:server -hf "$GGUF" --no-mmproj -c 12288 -np 1 -t 4 \
+            --host 0.0.0.0 --port 8080 --alias "$AUDITOR_MODEL" --jinja
+          for i in $(seq 1 120); do curl -sf localhost:8080/health && break; sleep 5; done
+          docker logs llm 2>&1 | tail -5; lscpu | grep 'Model name'
+      - if: inputs.task == 'smoke'
+        run: uv run python scripts/smoke_models.py
+      - if: inputs.task == 'claims'
+        run: uv run python eval/run_claims.py $EXTRA
+      - if: inputs.task == 'answers'
+        run: uv run python eval/run_answers.py --shard ${{ matrix.shard }} --of ${{ strategy.job-total }} $EXTRA
+      - if: always()
+        run: docker logs llm 2>&1 | grep -E 'eval time|error' | tail -6; sudo chown -R "$USER" .cache || true
+      - if: inputs.task != 'smoke'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.task }}-${{ inputs.name }}-${{ matrix.shard }}
+          path: eval/results/raw
+  commit:
+    needs: run
+    if: inputs.task != 'smoke'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: eval/results/raw, merge-multiple: true }
+      - env:
+          AUTHOR: ${{ github.repository_owner }}
+          AUTHOR_ID: ${{ github.repository_owner_id }}
+          WHAT: ${{ inputs.task }} with ${{ inputs.name }}
+        run: |
+          git config user.name "Hariprashad Ravikumar"
+          git config user.email "${AUTHOR_ID}+${AUTHOR}@users.noreply.github.com"
+          git add eval/results/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "Benchmark outputs: $WHAT"
+          git pull --rebase && git push

@@ -24,7 +24,9 @@ from .quantities import Match, Quantity, Verdict, check, parse
 
 # Names like a09m130 or cB211.072.64. Letters and digits together, not a number with a unit.
 _IDENT = re.compile(r"\b(?=[A-Za-z.\-]*\d)(?=[\d.\-]*[A-Za-z])[A-Za-z][A-Za-z0-9]*(?:[.\-][A-Za-z0-9]+)*\b")
-_NOT_IDENT = re.compile(r"^(?:SU|SO|U|O|N|Nf|Q|x|L|T|b|P|Eq|Fig|Table|Ref|Sec|p|v|e|E|K|S|g|m|a|r|c|d|z|t)[\d.\-]*$|^\w\d$")
+_NOT_IDENT = re.compile(
+    r"^(?:SU|SO|U|O|N|Nf|Q|x|L|T|b|P|Eq|Fig|Table|Ref|Sec|p|v|e|E|K|S|g|m|a|r|c|d|z|t)[\d.\-]*$|^\w\d$"
+)
 
 
 @dataclass
@@ -65,8 +67,8 @@ def _attributed(text: str, q: Quantity, mentions: list[tuple[int, int, Concept]]
     if not before:
         return None
     _, end, concept = before[-1]
-    gap = text[end:q.start]
-    if len(gap) > 45 or any(end <= o.start < q.start for o in qs) or "respectively" in text[q.end:q.end + 120]:
+    gap = text[end : q.start]
+    if len(gap) > 45 or any(end <= o.start < q.start for o in qs) or "respectively" in text[q.end : q.end + 120]:
         return None
     if re.search(r"[.;]\s|,\s(?:and|while|but|whereas)\b", gap):
         return None
@@ -96,7 +98,8 @@ def check_numbers(claim: str, source: str, lexicon: Lexicon | None = None) -> li
         measured = bool(c.errors) or bool(c.unit) or c.quantum < 1
         if concept is None and len(subjects) == 1 and measured:
             concept = next(iter(subjects))
-        same, clash = [], []
+        same: list[Quantity] = []
+        clash: list[Quantity] = []
         for s in sq:
             sc = s_concept[s.start]
             (clash if concept and sc and concept.clashes(sc) else same).append(s)
@@ -107,8 +110,12 @@ def check_numbers(claim: str, source: str, lexicon: Lexicon | None = None) -> li
         other = check([c], clash)[0]
         if other.ok and other.source is not None:
             sc = s_concept[other.source.start]
-            out.append(NumberResult(Match(c, other.source, Verdict.WRONG_SYMBOL),
-                                    f"{c.text} is the {sc} in the source, not the {concept}"))
+            out.append(
+                NumberResult(
+                    Match(c, other.source, Verdict.WRONG_SYMBOL),
+                    f"{c.text} is the {sc} in the source, not the {concept}",
+                )
+            )
         else:
             out.append(NumberResult(min((best, other), key=lambda m: m.verdict.rank)))
     return out
@@ -128,8 +135,9 @@ def _scope(claim: str, p: Passage) -> tuple[str, str]:
     return p.text, ""
 
 
-def number_gate(claim: str, passages: list[Passage], lexicon: Lexicon | None = None,
-                context: str = "") -> tuple[Check, list[NumberResult]]:
+def number_gate(
+    claim: str, passages: list[Passage], lexicon: Lexicon | None = None, context: str = ""
+) -> tuple[Check, list[NumberResult]]:
     """`context` holds the paper and section titles, which may supply a name but not a value."""
     scopes = [_scope(claim, p) for p in passages]
     source = "\n".join(s for s, _ in scopes)
@@ -164,8 +172,9 @@ def windows(p: Passage) -> list[tuple[int, int]]:
     return [(spans[i][0], spans[i + 1][1]) for i in range(len(spans) - 1)] + spans
 
 
-def best_window(claim: str, passages: list[Passage], scorer: PairScorer | None,
-                results: list[NumberResult]) -> tuple[float | None, dict[str, Any] | None]:
+def best_window(
+    claim: str, passages: list[Passage], scorer: PairScorer | None, results: list[NumberResult]
+) -> tuple[float | None, dict[str, Any] | None]:
     """Entailment score of the best window, and the range worth highlighting."""
     texts = {m.match.source.text for m in results if m.ok and m.match.source}
     options: list[tuple[int, Passage, int, int]] = []
@@ -179,8 +188,10 @@ def best_window(claim: str, passages: list[Passage], scorer: PairScorer | None,
     if scorer is None:
         _, p, a, b = min(keep, key=lambda o: o[3] - o[2]) if top else keep[0]
         return None, {"passage": p.id, "start": a, "end": b}
-    pairs = [((p.text[: p.row_spans[-1][0]][:300] + " " if p.kind == "table" and a else "") + p.text[a:b], claim)
-             for _, p, a, b in keep]
+    pairs = [
+        ((p.text[: p.row_spans[-1][0]][:300] + " " if p.kind == "table" and a else "") + p.text[a:b], claim)
+        for _, p, a, b in keep
+    ]
     pairs += [(p.text, claim) for p in passages]
     scores = scorer.score(pairs)
     i = max(range(len(keep)), key=lambda j: scores[j])
@@ -196,9 +207,16 @@ class Thresholds:
     entail_with_numbers: float = 0.1  # lower bar when every number already matched its own quantity
 
 
-def audit_claim(text: str, cites: list[str], evidence: Mapping[str, Passage], *, scorer: PairScorer | None = None,
-                lexicon: Lexicon | None = None, thresholds: Thresholds | None = None,
-                context: Mapping[str, str] | None = None) -> ClaimReport:
+def audit_claim(
+    text: str,
+    cites: list[str],
+    evidence: Mapping[str, Passage],
+    *,
+    scorer: PairScorer | None = None,
+    lexicon: Lexicon | None = None,
+    thresholds: Thresholds | None = None,
+    context: Mapping[str, str] | None = None,
+) -> ClaimReport:
     """Run every gate on one sentence. Later gates are skipped once a citation is unusable."""
     th = thresholds or Thresholds()
     rep = ClaimReport(text, list(cites))
@@ -214,12 +232,23 @@ def audit_claim(text: str, cites: list[str], evidence: Mapping[str, Passage], *,
     ctx = " ".join((context or {}).get(p.paper, "") + " " + p.section_title for p in passages)
     num, results = number_gate(text, passages, lexicon, ctx)
     rep.checks.append(num)
-    rep.numbers = [{"claim": r.match.claim.text, "source": r.match.source.text if r.match.source else None,
-                    "verdict": str(r.match.verdict), "ok": r.ok, "note": r.reason} for r in results]
+    rep.numbers = [
+        {
+            "claim": r.match.claim.text,
+            "source": r.match.source.text if r.match.source else None,
+            "verdict": str(r.match.verdict),
+            "ok": r.ok,
+            "note": r.reason,
+        }
+        for r in results
+    ]
     rep.entailment, rep.span = best_window(text, passages, scorer, results)
     if rep.entailment is not None:
-        strong = num.ok and any(r.match.claim.errors or r.match.claim.unit or r.match.claim.quantum < 1 for r in results)
+        strong = num.ok and any(
+            r.match.claim.errors or r.match.claim.unit or r.match.claim.quantum < 1 for r in results
+        )
         bar = th.entail_with_numbers if strong else th.entail
-        rep.checks.append(Check("entailment", rep.entailment >= bar,
-                                f"entailment {rep.entailment:.2f}, needs {bar:.2f}"))
+        rep.checks.append(
+            Check("entailment", rep.entailment >= bar, f"entailment {rep.entailment:.2f}, needs {bar:.2f}")
+        )
     return rep
