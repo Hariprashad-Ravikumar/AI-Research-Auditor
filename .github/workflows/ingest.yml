@@ -1,0 +1,35 @@
+# Fetches papers from arXiv and commits the parsed passages, so the corpus can be rebuilt from scratch.
+name: ingest
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [papers, discover]
+        default: papers
+permissions:
+  contents: write
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.12" }
+      - run: uv sync
+      - if: inputs.task == 'discover'
+        run: uv run python scripts/discover.py 2023-12-01 data/open-hep-lat.tsv
+      - if: inputs.task == 'papers'
+        run: uv run python scripts/ingest.py
+      - name: Commit the result
+        env:
+          AUTHOR: ${{ github.repository_owner }}
+          AUTHOR_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "Hariprashad Ravikumar"
+          git config user.email "${AUTHOR_ID}+${AUTHOR}@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh ${{ inputs.task }} from arXiv"
+          git pull --rebase && git push
