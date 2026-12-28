@@ -15,8 +15,9 @@ from pathlib import Path
 
 import numpy as np
 
+from .gates import stated_concepts
 from .ingest.arxiv import load
-from .lexicon import Lexicon
+from .lexicon import Concept, Lexicon
 from .models.scorers import Embedder
 from .passages import Paper, Passage
 
@@ -81,6 +82,7 @@ class Store:
         self.embedder = embedder
         self.lexicon = lexicon or Lexicon()
         self.vectors = vectors
+        self._stated: dict[int, frozenset[Concept]] = {}
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("CREATE VIRTUAL TABLE fts USING fts5(body, tokenize='porter ascii')")
         self.db.executemany(
@@ -143,9 +145,29 @@ class Store:
         scores = self.vectors @ self.embedder.embed([query], query=True)[0]
         return [int(i) for i in np.argsort(-scores)[:k]]
 
+    def by_value(self, query: str, k: int, pool: int = 300) -> list[int]:
+        """Passages that report a value of the quantity the query asks for, in keyword order.
+
+        A paper talks about g_T on every page and gives it on two. Neither other ranking knows the difference.
+        """
+        wanted = self.lexicon.asked(query)
+        if not wanted:
+            return []
+        out = []
+        for i in self.keyword(query, pool):
+            if i not in self._stated:
+                self._stated[i] = stated_concepts(self.passages[i].text, self.lexicon)
+            if any(not w.clashes(c) for w in wanted for c in self._stated[i]):
+                out.append(i)
+        return out[:k]
+
     def search(self, query: str, k: int = 20, *, pool: int = 40, papers: Iterable[str] | None = None) -> list[Hit]:
-        """Reciprocal rank fusion of the two rankings. Works with keywords alone if there is no embedder."""
-        rankings = {"keyword": self.keyword(query, pool), "dense": self.dense(query, pool)}
+        """Reciprocal rank fusion of the rankings. Works without an embedder too."""
+        rankings = {
+            "keyword": self.keyword(query, pool),
+            "dense": self.dense(query, pool),
+            "value": self.by_value(query, pool),
+        }
         allowed = set(papers) if papers is not None else None
         score: dict[int, float] = {}
         ranks: dict[int, dict[str, int]] = {}

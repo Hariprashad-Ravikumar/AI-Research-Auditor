@@ -123,18 +123,18 @@ def check_numbers(claim: str, source: str, lexicon: Lexicon | None = None) -> li
     return out
 
 
-def states_value(text: str, wanted: set[Concept], lexicon: Lexicon) -> bool:
-    """Does the text give a measured value for one of these quantities?"""
+def stated_concepts(text: str, lexicon: Lexicon) -> frozenset[Concept]:
+    """The known quantities this text gives a measured value for."""
     mentions = lexicon.mentions(text)
-    if not any(not w.clashes(c) for w in wanted for *_, c in mentions):
-        return False
+    if not mentions:
+        return frozenset()
     qs = parse(text)
-    for q in qs:
-        if q.errors or q.unit:
-            c = _attributed(text, q, mentions, qs)
-            if c and any(not w.clashes(c) for w in wanted):
-                return True
-    return False
+    found = (_attributed(text, q, mentions, qs) for q in qs if q.errors or q.unit)
+    return frozenset(c for c in found if c)
+
+
+def states_value(text: str, wanted: set[Concept], lexicon: Lexicon) -> bool:
+    return any(not w.clashes(c) for c in stated_concepts(text, lexicon) for w in wanted)
 
 
 def _scope(claim: str, p: Passage) -> tuple[str, str]:

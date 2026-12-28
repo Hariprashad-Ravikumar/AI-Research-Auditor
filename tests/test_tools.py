@@ -44,6 +44,14 @@ def test_search_finds_exact_terms():
     assert tokenize("g_A = 1.246(28)") == ["gxa", "1x246", "1x246x28x"]
 
 
+def test_search_prefers_passages_that_give_the_value():
+    s = small_store()
+    assert {h.passage.id for h in s.search("What is the isovector tensor charge?") if "value" in h.ranks} == {
+        "2401.00001:S1.p2",
+        "2401.00002:S1.p1",
+    }
+
+
 def test_search_can_be_limited_to_a_paper():
     hits = small_store().search("tensor charge", papers=["2401.00002"])
     assert {h.passage.paper for h in hits} == {"2401.00002"}

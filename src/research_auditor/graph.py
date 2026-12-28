@@ -33,7 +33,7 @@ from .tools import Tools
 class Config:
     max_rewrites: int = 2
     max_repairs: int = 2
-    pool: int = 20  # passages to grade per part
+    pool: int = 40  # passages to grade per part
     keep: int = 6  # passages the writer sees
     relevance: float = 0.05  # calibrated in eval/README.md
     thresholds: Thresholds = field(default_factory=Thresholds)
@@ -70,9 +70,6 @@ _MULTI = re.compile(
     r"and (?:what|which|how|the)|as well as|which of|each|combine|ratio)\b",
     re.I,
 )
-
-
-_VALUE = re.compile(r"\b(?:what|which|give|compare|how (?:much|many|does|do|large|big))\b", re.I)
 
 
 def route_question(q: str) -> str:
@@ -173,7 +170,7 @@ class Auditor:
         depends on the passage giving one: a paragraph about g_T is not a paragraph that reports g_T."""
         assert self.relevance is not None
         got = self.relevance.score([(part, self._context(p)) for p in passages])
-        wanted = {c for *_, c in self.lex.mentions(part)} if _VALUE.search(part) else set()
+        wanted = self.lex.asked(part)
         if not wanted:
             return got
         return [v if states_value(p.text, wanted, self.lex) else v / 2 for v, p in zip(got, passages, strict=True)]
@@ -208,7 +205,7 @@ class Auditor:
             lists.append([i for _, i in sorted(zip(got, ids, strict=True), key=lambda x: -x[0])])
         out: list[str] = []
         for tier in zip(*lists, strict=True):
-            out += [i for i in tier if i not in out]
+            out += [i for i in dict.fromkeys(tier) if i not in out]
             if len(out) >= self.cfg.keep:
                 break
         return out[: self.cfg.keep]

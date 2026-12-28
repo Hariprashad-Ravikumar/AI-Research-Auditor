@@ -36,7 +36,7 @@ The same rules, prompt, output format, passages per prompt and model apply to ev
 
 ## The systems
 
-* `plain`: hybrid search, the top six passages, one model call. It is told to cite, to copy numbers
+* `plain`: the same search as the agent, the top six passages, one model call. It is told to cite, to copy numbers
   exactly and to say when something is missing, like the full agent.
 * `rerank`: the same, with a cross-encoder choosing the six passages.
 * `loop`: the full agent. `loop-no-*` switches one part off.
